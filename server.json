@@ -4,6 +4,13 @@
   "title": "FinImpulse",
   "description": "Global prices, fundamentals and holdings data for stocks, ETFs and funds, built for AI agents.",
   "websiteUrl": "https://finimpulse.com/mcp-server/",
+  "icons": [
+    {
+      "src": "https://finimpulse.com/wp-content/uploads/2026/01/cropped-favicon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/finimpulse/mcp-server-typescript",
     "source": "github"
