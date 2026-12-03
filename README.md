@@ -1,5 +1,7 @@
 # FinImpulse MCP Server
 
+[![M8ven Verified](https://m8ven.ai/badge/mcp/finimpulse-mcp-server-typescript-y3wojw?variant=verified&v=5e5fb67c56144db9d02973a3c1fb7fa4)](https://m8ven.ai/mcp/finimpulse-mcp-server-typescript-y3wojw?s=readme)
+
 A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that provides structured financial market data to AI systems and development tools through the [FinImpulse API](https://finimpulse.com/api/).
 
 It allows AI systems to access FinImpulse data — including stocks, ETFs, mutual funds, fundamentals, and market indicators — using a standardized MCP interface. The server acts as a bridge between the FinImpulse API and any MCP-compatible client, enabling LLMs and automation tools to retrieve financial data in a consistent format without building custom integrations.
@@ -400,4 +402,4 @@ FinImpulse does not provide investment recommendations and does not guarantee th
 
 ## License
 
-ISC
+ISC, see [LICENSE](LICENSE).
