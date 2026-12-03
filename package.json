@@ -1,6 +1,6 @@
 {
   "name": "finimpulse-mcp-server",
-  "version": "1.3.5",
+  "version": "1.3.6",
   "mcpName": "io.github.finimpulse/mcp-server",
   "description": "MCP server for FinImpulse financial market data API",
   "main": "build/index.js",
@@ -40,10 +40,10 @@
   "author": "FinImpulse",
   "license": "ISC",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.26.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
