@@ -37,9 +37,9 @@ String fields: like, not_like, contains, not_contains, startswith, endswith
 Example: [["actual", "=", 1.57], "and", ["surprise_pct", "<>", 4.52]]`
 	),
 	sort_by: z.array(z.object({
-		selector: z.string().describe('Field to sort by (e.g., date).'),
+		selector: z.string().describe('Field to sort by. Only "date" is supported.'),
 		desc: z.boolean().describe('true = descending, false = ascending.'),
-	})).optional().describe('Sort configuration. Example: [{"selector": "date", "desc": true}]'),
+	})).optional().describe('Sort configuration. Only "date" is supported. Example: [{"selector": "date", "desc": true}]'),
 	tag: z.string().max(255).optional()
 		.describe('User-defined request identifier returned in the response (max 255 characters).'),
 });

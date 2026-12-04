@@ -37,7 +37,7 @@ describe('get_holdings_top_holdings', () => {
 	});
 
 	it('returns top holdings for SPY', async () => {
-		const result = await holdingsTopHoldingsHandler({ symbol: 'SPY', limit: 5 }, client);
+		const result = await holdingsTopHoldingsHandler({ symbol: 'SPY' }, client);
 		assertSuccess(result.content[0].text as string);
 	});
 });
