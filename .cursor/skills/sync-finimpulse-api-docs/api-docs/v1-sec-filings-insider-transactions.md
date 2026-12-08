@@ -1,7 +1,7 @@
 ---
 title: SEC Form 4 Insider Transactions API
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-08
 endpoint: POST v1/sec-filings/insider-transactions
 auth: Bearer Token
 ---
@@ -422,7 +422,24 @@ req.end();
 
 ## Response
 
-The response contains pagination fields and a list of insider transaction and holding records.
+The response contains the filing fields, pagination fields, and a list of insider transaction and holding records of the filing.
+
+### Filing Fields
+
+
+- **cik**   
+     `string` — Central Index Key (CIK) of the company.
+- **symbol**   
+     `string` — Asset identifier (ticker symbol).
+- **accession_number**   
+     `string` — Unique SEC accession number.
+- **filing_date**   
+     `string` — Date the filing was submitted to the SEC (YYYY-MM-DD).
+- **form**   
+     `string` — SEC form type (4 or 4/A).
+- **filing_url**   
+     `string` — Direct link to the filing document.
+
 
 ### Pagination Fields
 
@@ -435,19 +452,9 @@ The response contains pagination fields and a list of insider transaction and ho
      `array` — Array of insider transaction and holding records.
 
 
-### Filing and Identification
+### Record Identification
 
 
-- **cik**   
-     `string` — Central Index Key (CIK) of the company.
-- **symbol**   
-     `string` — Asset identifier (ticker symbol).
-- **accession_number**   
-     `string` — Unique SEC accession number.
-- **filing_date**   
-     `string` — Date the filing was submitted to the SEC (YYYY-MM-DD).
-- **primary_document_url**   
-     `string` — Direct link to the filing document.
 - **transaction_id**   
      `string` — Unique record identifier.
 - **entry_index**   
@@ -481,8 +488,6 @@ The response contains pagination fields and a list of insider transaction and ho
     - `unknown`
 - **security_title**   
      `string` — Name of the security (e.g., Class A Common Stock).
-- **transaction_form_type**   
-     `string` — SEC form type (4 or 4/A).
 - **transaction_date**   
      `string` — Date of the transaction (YYYY-MM-DD).
 - **deemed_execution_date**   
@@ -553,13 +558,16 @@ The response contains pagination fields and a list of insider transaction and ho
 ```json
 {
     "result": {
+        "cik": "0001321655",
+        "symbol": "PLTR",
+        "accession_number": "0001823952-26-000024",
+        "filing_date": "2026-10-19",
+        "form": "4",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/1321655/000182395226000024/wk-form4_1792454773.xml",
         "total_count": 5,
         "items_count": 3,
         "items": [
             {
-                "cik": "0001321655",
-                "symbol": "PLTR",
-                "accession_number": "0001823952-26-000024",
                 "transaction_id": "e8663b18-81b9-06f1-0e7e-349ea2b472ce",
                 "entry_index": 6,
                 "owner_cik": "0001823952",
@@ -569,9 +577,7 @@ The response contains pagination fields and a list of insider transaction and ho
                 "security_title": "Class A Common Stock",
                 "conversion_or_exercise_price": null,
                 "transaction_date": "2026-10-15",
-                "filing_date": "2026-10-19",
                 "deemed_execution_date": null,
-                "transaction_form_type": "4",
                 "transaction_code": "S",
                 "equity_swap_involved": false,
                 "transaction_timeliness": null,
@@ -588,13 +594,9 @@ The response contains pagination fields and a list of insider transaction and ho
                 "value_owned_following_transaction": null,
                 "direct_or_indirect_ownership": "D",
                 "nature_of_ownership": null,
-                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $199.65 to $200.56. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price.",
-                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/1321655/000182395226000024/wk-form4_1792454773.xml"
+                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.\nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $199.65 to $200.56. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price."
             },
             {
-                "cik": "0001321655",
-                "symbol": "PLTR",
-                "accession_number": "0001823952-26-000024",
                 "transaction_id": "6557d874-cb75-362a-9b29-75ff04be3e32",
                 "entry_index": 5,
                 "owner_cik": "0001823952",
@@ -604,9 +606,7 @@ The response contains pagination fields and a list of insider transaction and ho
                 "security_title": "Class A Common Stock",
                 "conversion_or_exercise_price": null,
                 "transaction_date": "2026-10-15",
-                "filing_date": "2026-10-19",
                 "deemed_execution_date": null,
-                "transaction_form_type": "4",
                 "transaction_code": "S",
                 "equity_swap_involved": false,
                 "transaction_timeliness": null,
@@ -623,13 +623,9 @@ The response contains pagination fields and a list of insider transaction and ho
                 "value_owned_following_transaction": null,
                 "direct_or_indirect_ownership": "D",
                 "nature_of_ownership": null,
-                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $198.63 to $199.5814. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price.",
-                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/1321655/000182395226000024/wk-form4_1792454773.xml"
+                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.\nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $198.63 to $199.5814. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price."
             },
             {
-                "cik": "0001321655",
-                "symbol": "PLTR",
-                "accession_number": "0001823952-26-000024",
                 "transaction_id": "34d5c44c-ade0-4a9e-8372-3cf3dd7968c8",
                 "entry_index": 4,
                 "owner_cik": "0001823952",
@@ -639,9 +635,7 @@ The response contains pagination fields and a list of insider transaction and ho
                 "security_title": "Class A Common Stock",
                 "conversion_or_exercise_price": null,
                 "transaction_date": "2026-10-15",
-                "filing_date": "2026-10-19",
                 "deemed_execution_date": null,
-                "transaction_form_type": "4",
                 "transaction_code": "S",
                 "equity_swap_involved": false,
                 "transaction_timeliness": null,
@@ -658,8 +652,7 @@ The response contains pagination fields and a list of insider transaction and ho
                 "value_owned_following_transaction": null,
                 "direct_or_indirect_ownership": "D",
                 "nature_of_ownership": null,
-                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $197.61 to $198.6. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price.",
-                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/1321655/000182395226000024/wk-form4_1792454773.xml"
+                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.\nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $197.61 to $198.6. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price."
             }
         ]
     }

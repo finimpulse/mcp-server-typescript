@@ -1,10 +1,5 @@
 export interface SecFilingsInsiderTransactionsItem {
-	// Filing and identification
-	cik: string | null;
-	symbol: string | null;
-	accession_number: string | null;
-	filing_date: string | null;
-	primary_document_url: string | null;
+	// Record identification
 	transaction_id: string | null;
 	entry_index: number | null;
 
@@ -16,7 +11,6 @@ export interface SecFilingsInsiderTransactionsItem {
 	// Transaction details
 	transaction_type: 'non_derivative_transaction' | 'derivative_transaction' | 'non_derivative_holding' | 'derivative_holding' | 'unknown' | null;
 	security_title: string | null;
-	transaction_form_type: string | null;
 	transaction_date: string | null;
 	deemed_execution_date: string | null;
 	transaction_code: string | null;
@@ -44,6 +38,14 @@ export interface SecFilingsInsiderTransactionsItem {
 }
 
 export interface SecFilingsInsiderTransactionsResponse {
+	// Filing fields; cik, filing_date, form and filing_url are null when the filing is not found
+	cik: string | null;
+	symbol: string | null;
+	accession_number: string | null;
+	filing_date: string | null;
+	form: string | null;
+	filing_url: string | null;
+
 	total_count: number;
 	items_count: number;
 	items: SecFilingsInsiderTransactionsItem[];
