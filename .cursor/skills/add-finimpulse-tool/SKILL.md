@@ -88,7 +88,7 @@ The description is read by a model in a chat, not by a visitor of the docs site.
 
 Register in `src/tools/index.ts`: add the import and the `register...Tool(server, client)` call next to its group.
 
-Add the tool to `TOOL_DOCS_PAGES` in `src/http/docs-pages.ts`: `{tool: 'get_<name>', path: 'v1/<path>'}`, plus `units: true` if the docs page has a `## Units and Formats` section (`no_units_section` in the manifest does not list it). A test fails if a registered tool is missing there.
+Add the tool to `TOOL_DOCS_PAGES` in `src/http/docs-pages.ts`: `{tool: 'get_<name>', path: 'v1/<path>'}`. Run `sync_docs.py --no-fetch` afterwards: it adds `units: true` if the docs page has a `## Units and Formats` section. A test fails if a registered tool is missing there.
 
 ### Units and field meanings
 
@@ -134,10 +134,10 @@ npx vitest run tests/tools/<group>.test.ts tests/tools/docs.test.ts
 python3 .cursor/skills/sync-finimpulse-api-docs/scripts/sync_docs.py --no-fetch
 ```
 
-The endpoint must disappear from `missing` in `manifest.json`, and `docs_pages_missing`, `units_note_missing`, `units_note_stale` must be 0. `docs.test.ts` needs no token: it checks that every registered tool is in `TOOL_DOCS_PAGES`.
+The endpoint must disappear from `missing` in `manifest.json`, and `docs_pages_missing` must be 0. `docs.test.ts` needs no token: it checks that every registered tool is in `TOOL_DOCS_PAGES`.
 
 If the test fails because no token is configured, tell the user instead of skipping the test. If the API answers `40400 Not found` (HTTP 404), the endpoint is documented but not deployed yet: stop and report it to the user; do not change the test to pass.
 
 ## Updating an existing tool
 
-When a spec changed (see the sync skill, Step 2): update `schema.ts` / `types.ts` / the description to match, keep the tool name stable, then run Step 4. Check a changed field type against a real response (sandbox) before changing it; the docs are sometimes wrong. If the page gained or lost a `## Units and Formats` section, set or remove `units: true` in `TOOL_DOCS_PAGES`.
+When a spec changed (see the sync skill, Step 2): update `schema.ts` / `types.ts` / the description to match, keep the tool name stable, then run Step 4. Check a changed field type against a real response (sandbox) before changing it; the docs are sometimes wrong. The `units` flag in `TOOL_DOCS_PAGES` is set by the sync script, not by hand.

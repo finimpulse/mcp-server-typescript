@@ -1,7 +1,7 @@
 ---
 title: SEC Form 4 Insider Transactions API
 created: 2026-11-17
-updated: 2026-12-09
+updated: 2026-12-14
 endpoint: POST v1/sec-filings/insider-transactions
 auth: Bearer Token
 ---
@@ -42,7 +42,6 @@ Insider transaction data is updated daily with a one-day delay.
 
 - Data availability depends on SEC reporting requirements and the filings available for each company.
 - Historical depth varies by company. Records are available for all covered companies from 2015 onward, and earlier records are available for some companies.
-- For some companies, records are returned under the ticker of another security issued by the company, such as a preferred share or exchange-traded note, rather than the common stock ticker. The **cik** value identifies the company correctly, so use **cik** to look up a company.
 - A single filing may contain multiple transaction and holding records.
 - Some fields may be **null** if a specific value is not available for a given record or does not apply to its record type. This does not indicate an error.
 - **owner_name** is returned as reported in the filing, so letter case may vary between filings and affect filter results on this field.
@@ -461,8 +460,6 @@ The response contains filing metadata, pagination fields, and a list of insider 
 ### Record Fields
 
 
-- **transaction_id**   
-     `string` — Unique record identifier.
 - **entry_index**   
      `integer` — Position of the record within the filing among records of the same `transaction_type` (0-based).
 - **owner_cik**   
@@ -554,7 +551,6 @@ The response contains filing metadata, pagination fields, and a list of insider 
         "items_count": 3,
         "items": [
             {
-                "transaction_id": "e8663b18-81b9-06f1-0e7e-349ea2b472ce",
                 "entry_index": 6,
                 "owner_cik": "0001823952",
                 "owner_name": "Moore Alexander D.",
@@ -583,7 +579,6 @@ The response contains filing metadata, pagination fields, and a list of insider 
                 "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $199.65 to $200.56. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price."
             },
             {
-                "transaction_id": "6557d874-cb75-362a-9b29-75ff04be3e32",
                 "entry_index": 5,
                 "owner_cik": "0001823952",
                 "owner_name": "Moore Alexander D.",
@@ -612,7 +607,6 @@ The response contains filing metadata, pagination fields, and a list of insider 
                 "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $198.63 to $199.5814. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price."
             },
             {
-                "transaction_id": "34d5c44c-ade0-4a9e-8372-3cf3dd7968c8",
                 "entry_index": 4,
                 "owner_cik": "0001823952",
                 "owner_name": "Moore Alexander D.",

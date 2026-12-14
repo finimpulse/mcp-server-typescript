@@ -1,7 +1,7 @@
 ---
 title: SEC Form 8-K Current Reports API
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-14
 endpoint: POST v1/sec-filings/current-reports
 auth: Bearer Token
 ---
@@ -39,10 +39,12 @@ Current report data is updated daily with a one-day delay.
 
 ## Data Availability &amp; Limitations
 
-- Each request returns one filing. If the filing is not found, the endpoint returns **null**.
+- Each request returns one filing. If the filing is not found, the API returns status code 40400 (Not Found). This does not indicate an error.
 - Exhibits are returned as a list of numbers and descriptions. The content of exhibits, such as press releases filed as Exhibit 99.1, is not returned.
+- **exhibits** returns an empty array if the filing lists no exhibits.
 - Item text is extracted from the filing document and may retain formatting elements from the original, such as line breaks and page numbers.
 - Some fields may be **null** if a specific value is not available for a given filing. This does not indicate an error.
+- Some 8-K filings returned by the [SEC Filings &amp; Events API](https://developers.finimpulse.com/v1/events/) are not yet available in this endpoint. For these filings, the API returns status code 40400. This does not indicate an error.
 
 ## When to Use This Endpoint
 
@@ -256,83 +258,85 @@ The response is a single object containing filing metadata, the text of each rep
 
 
 ```json
-"result": {
-    "cik": "0000320193",
-    "symbol": "AAPL",
-    "accession_number": "0001140361-26-042798",
-    "form": "8-K",
-    "filing_date": "2026-11-09",
-    "report_date": "2026-11-05",
-    "primary_document": "ef20085077_8k.htm",
-    "primary_doc_description": null,
-    "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/0001140361-26-042798-index.htm",
-    "items": [
-      "8.01",
-      "9.01"
-    ],
-    "item_sections": [
-      {
-        "item": "8.01",
-        "title": "Other Events.",
-        "text": "On November 9, 2026, Apple Inc. (“Apple”) consummated the issuance and sale of $500,000,000 aggregate principal amount of its Floating Rate Notes due 2028 (the “2028 Floating Rate Notes”), $750,000,000 aggregate principal amount of its Floating Rate Notes due 2029 (the “2029 Floating Rate Notes”... inclusion within Exhibit 5.1."
-      },
-      {
-        "item": "9.01",
-        "title": "Financial Statements and Exhibits.",
-        "text": "..."
-      }
-    ],
-    "exhibits": [
-      {
-        "number": "1.1",
-        "description": "Underwriting Agreement, dated November 5, 2026, among Apple Inc. and Goldman Sachs & Co. LLC, BofA Securities, Inc., Deutsche Bank Securities Inc. and J.P. Morgan Securities LLC, as representatives of the several underwriters named therein"
-      },
-      {
-        "number": "4.1",
-        "description": "Officer’s Certificate of Apple Inc., dated November 9, 2026"
-      },
-      {
-        "number": "4.2",
-        "description": "Form of Global Note representing the 2028 Floating Rate Notes (included in Exhibit 4.1)"
-      },
-      {
-        "number": "4.3",
-        "description": "Form of Global Note representing the 2029 Floating Rate Notes (included in Exhibit 4.1)"
-      },
-      {
-        "number": "4.4",
-        "description": "Form of Global Note representing the 2028 Fixed Rate Notes (included in Exhibit 4.1)"
-      },
-      {
-        "number": "4.5",
-        "description": "Form of Global Note representing the 2029 Fixed Rate Notes (included in Exhibit 4.1)"
-      },
-      {
-        "number": "4.6",
-        "description": "Form of Global Note representing the 2031 Fixed Rate Notes (included in Exhibit 4.1)"
-      },
-      {
-        "number": "4.7",
-        "description": "Form of Global Note representing the 2033 Fixed Rate Notes (included in Exhibit 4.1)"
-      },
-      {
-        "number": "4.8",
-        "description": "Form of Global Note representing the 2036 Fixed Rate Notes (included in Exhibit 4.1)"
-      },
-      {
-        "number": "5.1",
-        "description": "Opinion of Latham & Watkins LLP"
-      },
-      {
-        "number": "23.1",
-        "description": "Consent of Latham & Watkins LLP (included in the opinion filed as Exhibit 5.1)"
-      },
-      {
-        "number": "104",
-        "description": "Inline XBRL for the cover page of this Current Report on Form 8-K"
-      }
-    ]
-},
+{
+    "result": {
+        "cik": "0000320193",
+        "symbol": "AAPL",
+        "accession_number": "0001140361-26-042798",
+        "form": "8-K",
+        "filing_date": "2026-11-09",
+        "report_date": "2026-11-05",
+        "primary_document": "ef20085077_8k.htm",
+        "primary_doc_description": null,
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/0001140361-26-042798-index.htm",
+        "items": [
+            "8.01",
+            "9.01"
+        ],
+        "item_sections": [
+            {
+                "item": "8.01",
+                "title": "Other Events.",
+                "text": "On November 9, 2026, Apple Inc. (“Apple”) consummated the issuance and sale of $500,000,000 aggregate principal amount of its Floating Rate Notes due 2028 (the “2028 Floating Rate Notes”), $750,000,000 aggregate principal amount of its Floating Rate Notes due 2029 (the “2029 Floating Rate Notes”), $1,000,000,000 aggregate principal amount of its 4.650% Notes due 2028 (the “2028 Fixed Rate Notes”), $1,000,000,000 aggregate principal amount of its 4.750% Notes due 2029 (the “2029 Fixed Rate Notes”), $1,000,000,000 aggregate principal amount of its 4.900% Notes due 2031 (the “2031 Fixed Rate Notes”), $1,250,000,000 aggregate principal amount of its 5.100% Notes due 2033 (the “2033 Fixed Rate Notes”) and $2,000,000,000 aggregate principal amount of its 5.350% Notes due 2036 (the “2036 Fixed Rate Notes” and, together with the 2028 Floating Rate Notes, the 2029 Floating Rate Notes, the 2028 Fixed Rate Notes, the 2029 Fixed Rate Notes, the 2031 Fixed Rate Notes and the 2033 Fixed Rate Notes, the “Notes”), pursuant to an underwriting agreement (the “Underwriting Agreement”) dated November 5, 2026 among Apple and Goldman Sachs & Co. LLC, BofA Securities, Inc., Deutsche Bank Securities Inc. and J.P. Morgan Securities LLC, as representatives of the several underwriters named therein.nnThe Notes are being issued pursuant to an indenture, dated as of November 1, 2024 (the “Indenture”), between Apple and The Bank of New York Mellon Trust Company, N.A., as trustee, together with the officer’s certificate, dated November 9, 2026 (the “Officer’s Certificate”), issued pursuant to the Indenture establishing the terms of each series of Notes.nnThe Notes are being issued pursuant to Apple’s Registration Statement on Form S-3 filed with the Securities and Exchange Commission and dated November 1, 2024 (Reg. No. 333-282937) (the “Registration Statement”).nnInterest on the 2028 Floating Rate Notes and the 2029 Floating Rate Notes will be paid quarterly in arrears on February 9, May 9, August 9 and November 9 of each year, beginning on February 9, 2027. Interest on the 2028 Fixed Rate Notes, the 2029 Fixed Rate Notes, the 2031 Fixed Rate Notes, the 2033 Fixed Rate Notes, and the 2036 Fixed Rate Notes will be paid semi-annually in arrears on May 9 and November 9 of each year, beginning on May 9, 2027.nnThe 2028 Floating Rate Notes will mature on November 9, 2028. The 2029 Floating Rate Notes will mature on November 9, 2029. The 2028 Fixed Rate Notes will mature on November 9, 2028. The 2029 Fixed Rate Notes will mature on November 9, 2029. The 2031 Fixed Rate Notes will mature on November 9, 2031. The 2033 Fixed Rate Notes will mature on November 9, 2033. The 2036 Fixed Rate Notes will mature on November 9, 2036.nnThe Notes will be Apple’s senior unsecured obligations and will rank equally with Apple’s other unsecured and unsubordinated debt from time to time outstanding.nnThe foregoing description of the Notes and related agreements is qualified in its entirety by the terms of the Underwriting Agreement, the Indenture and the Officer’s Certificate (including the forms of the Notes). Apple is furnishing the Underwriting Agreement and the Officer’s Certificate (including the forms of the Notes) attached hereto as Exhibits 1.1 and 4.1 through 4.8, respectively, and they are incorporated herein by reference. The Indenture is filed as Exhibit 4.1 to the Registration Statement. An opinion regarding the legality of the Notes is filed as Exhibit 5.1, and is incorporated by reference into the Registration Statement; and a consent relating to the incorporation of such opinion is incorporated by reference into the Registration Statement and is filed as Exhibit 23.1 by reference to its inclusion within Exhibit 5.1."
+            },
+            {
+                "item": "9.01",
+                "title": "Financial Statements and Exhibits.",
+                "text": "(d)nnExhibits.nn2nnExhibitnnNumbernnExhibit Descriptionnn1.1nnUnderwriting Agreement, dated November 5, 2026, among Apple Inc. and Goldman Sachs & Co. LLC, BofA Securities, Inc., Deutsche Bank Securities Inc. and J.P. Morgan Securities LLC, as representatives of the several underwriters named thereinnn4.1nnOfficer’s Certificate of Apple Inc., dated November 9, 2026nn4.2nnForm of Global Note representing the 2028 Floating Rate Notes (included in Exhibit 4.1)nn4.3nnForm of Global Note representing the 2029 Floating Rate Notes (included in Exhibit 4.1)nn4.4nnForm of Global Note representing the 2028 Fixed Rate Notes (included in Exhibit 4.1)nn4.5nnForm of Global Note representing the 2029 Fixed Rate Notes (included in Exhibit 4.1)nn4.6nnForm of Global Note representing the 2031 Fixed Rate Notes (included in Exhibit 4.1)nn4.7nnForm of Global Note representing the 2033 Fixed Rate Notes (included in Exhibit 4.1)nn4.8nnForm of Global Note representing the 2036 Fixed Rate Notes (included in Exhibit 4.1)nn5.1nnOpinion of Latham & Watkins LLPnn23.1nnConsent of Latham & Watkins LLP (included in the opinion filed as Exhibit 5.1)nn104nnInline XBRL for the cover page of this Current Report on Form 8-Knn3"
+            }
+        ],
+        "exhibits": [
+            {
+                "number": "1.1",
+                "description": "Underwriting Agreement, dated November 5, 2026, among Apple Inc. and Goldman Sachs & Co. LLC, BofA Securities, Inc., Deutsche Bank Securities Inc. and J.P. Morgan Securities LLC, as representatives of the several underwriters named therein"
+            },
+            {
+                "number": "4.1",
+                "description": "Officer’s Certificate of Apple Inc., dated November 9, 2026"
+            },
+            {
+                "number": "4.2",
+                "description": "Form of Global Note representing the 2028 Floating Rate Notes (included in Exhibit 4.1)"
+            },
+            {
+                "number": "4.3",
+                "description": "Form of Global Note representing the 2029 Floating Rate Notes (included in Exhibit 4.1)"
+            },
+            {
+                "number": "4.4",
+                "description": "Form of Global Note representing the 2028 Fixed Rate Notes (included in Exhibit 4.1)"
+            },
+            {
+                "number": "4.5",
+                "description": "Form of Global Note representing the 2029 Fixed Rate Notes (included in Exhibit 4.1)"
+            },
+            {
+                "number": "4.6",
+                "description": "Form of Global Note representing the 2031 Fixed Rate Notes (included in Exhibit 4.1)"
+            },
+            {
+                "number": "4.7",
+                "description": "Form of Global Note representing the 2033 Fixed Rate Notes (included in Exhibit 4.1)"
+            },
+            {
+                "number": "4.8",
+                "description": "Form of Global Note representing the 2036 Fixed Rate Notes (included in Exhibit 4.1)"
+            },
+            {
+                "number": "5.1",
+                "description": "Opinion of Latham & Watkins LLP"
+            },
+            {
+                "number": "23.1",
+                "description": "Consent of Latham & Watkins LLP (included in the opinion filed as Exhibit 5.1)"
+            },
+            {
+                "number": "104",
+                "description": "Inline XBRL for the cover page of this Current Report on Form 8-K"
+            }
+        ]
+    }
+}
 ```
 
 

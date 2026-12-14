@@ -120,9 +120,31 @@ def read_docs_pages() -> dict[str, bool]:
     return {normalize_path(path): bool(units) for path, units in entries}
 
 
+def sync_units_flags(endpoints: list[dict]) -> tuple[list[str], list[str]]:
+    """Set or drop `units: true` in TOOL_DOCS_PAGES so it matches the docs. Returns (set, dropped) slugs."""
+    has_units = {e["path"]: e["has_units"] for e in endpoints}
+    slug_of = {e["path"]: e["slug"] for e in endpoints}
+    flags_set, flags_dropped = [], []
+
+    def fix(m: re.Match) -> str:
+        tool, path, flag = m.group(1), m.group(2), bool(m.group(3))
+        want = has_units.get(normalize_path(path))
+        if want is None or want == flag:
+            return m.group(0)
+        (flags_set if want else flags_dropped).append(slug_of[normalize_path(path)])
+        return f"{{tool: '{tool}', path: '{path}'{', units: true' if want else ''}}}"
+
+    text = DOCS_PAGES_FILE.read_text()
+    new_text = re.sub(r"\{tool: '(\w+)', path: '([^']+)'(, units: true)?\}", fix, text)
+    if new_text != text:
+        DOCS_PAGES_FILE.write_text(new_text)
+    return flags_set, flags_dropped
+
+
 def build_manifest() -> dict:
     endpoints, no_endpoint = read_doc_endpoints()
     implemented = read_implemented()
+    units_flags_set, units_flags_dropped = sync_units_flags(endpoints)
     doc_paths = {e["path"] for e in endpoints}
 
     missing, skipped, covered = [], [], []
@@ -140,8 +162,6 @@ def build_manifest() -> dict:
     # TOOL_DOCS_PAGES drives the units note in responses and the tool names in get_api_docs.
     docs_pages = read_docs_pages()
     docs_pages_missing = sorted(p for p in implemented if p not in docs_pages)
-    units_note_missing = [e["slug"] for e in endpoints if e["has_units"] and docs_pages.get(e["path"]) is False]
-    units_note_stale = [e["slug"] for e in endpoints if not e["has_units"] and docs_pages.get(e["path"])]
 
     orphaned = [
         {"path": p, "handler": h}
@@ -159,8 +179,8 @@ def build_manifest() -> dict:
             "no_response_section": len(no_response),
             "no_units_section": len(no_units),
             "docs_pages_missing": len(docs_pages_missing),
-            "units_note_missing": len(units_note_missing),
-            "units_note_stale": len(units_note_stale),
+            "units_flags_set": len(units_flags_set),
+            "units_flags_dropped": len(units_flags_dropped),
         },
         "missing": missing,
         "orphaned_tools": orphaned,
@@ -169,8 +189,8 @@ def build_manifest() -> dict:
         "no_response_section": no_response,
         "no_units_section": no_units,
         "docs_pages_missing": docs_pages_missing,
-        "units_note_missing": units_note_missing,
-        "units_note_stale": units_note_stale,
+        "units_flags_set": units_flags_set,
+        "units_flags_dropped": units_flags_dropped,
         "implemented": sorted(covered),
     }
 
@@ -195,10 +215,10 @@ def main() -> None:
         print(f"  no '## {RESPONSE_HEADING}' heading: {slug}.md  (get_api_docs cannot cut the response section)")
     for path in manifest["docs_pages_missing"]:
         print(f"  not in TOOL_DOCS_PAGES: {path}  (add the tool to src/http/docs-pages.ts)")
-    for slug in manifest["units_note_missing"]:
-        print(f"  units section added: {slug}.md  (set units: true in src/http/docs-pages.ts)")
-    for slug in manifest["units_note_stale"]:
-        print(f"  units section removed: {slug}.md  (drop units: true in src/http/docs-pages.ts)")
+    for slug in manifest["units_flags_set"]:
+        print(f"  units section added: {slug}.md  (units: true set in src/http/docs-pages.ts)")
+    for slug in manifest["units_flags_dropped"]:
+        print(f"  units section removed: {slug}.md  (units: true dropped in src/http/docs-pages.ts)")
 
 
 if __name__ == "__main__":

@@ -1,18 +1,18 @@
 ---
 title: SEC Forms 10-K &amp; 10-Q Revenue Segments API
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-14
 endpoint: POST v1/sec-filings/revenue-segments
 auth: Bearer Token
 ---
 
 # SEC Forms 10-K &amp; 10-Q Revenue Segments API
 
-Returns revenue and operating income broken down by products, operating segments, and geographic regions from SEC Form 10-K and Form 10-Q filings. 
+Returns revenue by product, operating segment, and geographic region, and operating income by operating segment, from SEC Form 10-K and Form 10-Q filings. 
 
 **COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND NOT YET AVAILABLE.**
 
-This endpoint provides segment-level financial data from SEC 10-K and 10-Q filings and their amendments for stocks. The data includes revenue and operating income by product line, operating segment, and geographic region, as reported by the company for each period covered in the filing. Each request returns the records of a single filing, identified by its accession number.
+This endpoint provides segment-level financial data from SEC 10-K and 10-Q filings and their amendments for stocks. The data includes revenue by product line, operating segment, and geographic region, and operating income by operating segment, as reported by the company for each period covered in the filing. Each request returns the records of a single filing, identified by its accession number.
 
 Data source: SEC EDGAR, ingested directly.
 
@@ -43,8 +43,10 @@ Revenue segment data is updated daily with a one-day delay.
 - Breakdown items are defined by each company, and their names and composition may change between filings. The **member** value identifies the item as tagged in the filing's XBRL data.
 - The **category** value reflects how the company reports the breakdown. For example, operating segments defined by region may be returned with the **segment** category.
 - Fiscal years vary by company. As a result, period start and end dates may differ across companies for the same **fiscal_year**.
+- The same period can be returned in several filings, because 10-K and 10-Q filings also report figures for prior periods for comparison.
+- Breakdown items within a category may overlap. For example, a total such as Products may be returned alongside its components, so values within a category do not always add up to total revenue.
 - Some fields may be **null** if a specific value is not available for a given record. This does not indicate an error.
-- If no records match the request, the filing metadata fields contain only the values passed in the request, and other metadata fields return **null**.
+- If no records match the request, the filing metadata fields contain only the values passed in the request, and other metadata fields return **null**. **is_amendment** returns **false**.
 
 ## When to Use This Endpoint
 
@@ -459,85 +461,139 @@ The response contains filing metadata, pagination fields, and a list of revenue 
 
 
 ```json
-"result": {
-    "symbol": "AAPL",
-    "cik": "0000320193",
-    "accession_number": "0000320193-26-000026",
-    "form": "10-K",
-    "is_amendment": false,
-    "filing_date": "2026-11-03",
-    "report_period": "2026-09-26",
-    "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm",
-    "total_count": 5,
-    "items_count": 5,
-    "items": [
-      {
-        "start_date": "2025-09-28",
-        "end_date": "2026-09-26",
-        "fiscal_year": 2026,
-        "fiscal_period": "FY",
-        "period": "annual",
-        "currency": "USD",
-        "measure": "operating_income",
-        "category": "segment",
-        "member": "aapl:RestOfAsiaPacificSegmentMember",
-        "label": "Rest of Asia Pacific",
-        "value": 18386000000.0
-      },
-      {
-        "start_date": "2025-09-28",
-        "end_date": "2026-09-26",
-        "fiscal_year": 2026,
-        "fiscal_period": "FY",
-        "period": "annual",
-        "currency": "USD",
-        "measure": "operating_income",
-        "category": "segment",
-        "member": "aapl:JapanSegmentMember",
-        "label": "Japan",
-        "value": 14650000000.0
-      },
-      {
-        "start_date": "2025-09-28",
-        "end_date": "2026-09-26",
-        "fiscal_year": 2026,
-        "fiscal_period": "FY",
-        "period": "annual",
-        "currency": "USD",
-        "measure": "operating_income",
-        "category": "segment",
-        "member": "aapl:EuropeSegmentMember",
-        "label": "Europe",
-        "value": 58098000000.0
-      },
-      {
-        "start_date": "2025-09-28",
-        "end_date": "2026-09-26",
-        "fiscal_year": 2026,
-        "fiscal_period": "FY",
-        "period": "annual",
-        "currency": "USD",
-        "measure": "operating_income",
-        "category": "segment",
-        "member": "aapl:GreaterChinaSegmentMember",
-        "label": "Greater China",
-        "value": 35326000000.0
-      },
-      {
-        "start_date": "2025-09-28",
-        "end_date": "2026-09-26",
-        "fiscal_year": 2026,
-        "fiscal_period": "FY",
-        "period": "annual",
-        "currency": "USD",
-        "measure": "operating_income",
-        "category": "segment",
-        "member": "aapl:AmericasSegmentMember",
-        "label": "Americas",
-        "value": 86008000000.0
-      }
-    ]
-  },
+{
+    "result": {
+        "symbol": "AAPL",
+        "cik": "0000320193",
+        "accession_number": "0000320193-26-000026",
+        "form": "10-K",
+        "is_amendment": false,
+        "filing_date": "2026-11-03",
+        "report_period": "2026-09-26",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm",
+        "total_count": 9,
+        "items_count": 9,
+        "items": [
+            {
+                "start_date": "2025-09-28",
+                "end_date": "2026-09-26",
+                "fiscal_year": 2026,
+                "fiscal_period": "FY",
+                "period": "annual",
+                "currency": "USD",
+                "measure": "revenue",
+                "category": "product",
+                "member": "us-gaap:ProductMember",
+                "label": "Products",
+                "value": 355533000000
+            },
+            {
+                "start_date": "2025-09-28",
+                "end_date": "2026-09-26",
+                "fiscal_year": 2026,
+                "fiscal_period": "FY",
+                "period": "annual",
+                "currency": "USD",
+                "measure": "revenue",
+                "category": "product",
+                "member": "aapl:IPhoneMember",
+                "label": "iPhone",
+                "value": 254098000000
+            },
+            {
+                "start_date": "2025-09-28",
+                "end_date": "2026-09-26",
+                "fiscal_year": 2026,
+                "fiscal_period": "FY",
+                "period": "annual",
+                "currency": "USD",
+                "measure": "revenue",
+                "category": "geography",
+                "member": "aapl:OtherCountriesMember",
+                "label": "Other countries",
+                "value": 228710000000
+            },
+            {
+                "start_date": "2025-09-28",
+                "end_date": "2026-09-26",
+                "fiscal_year": 2026,
+                "fiscal_period": "FY",
+                "period": "annual",
+                "currency": "USD",
+                "measure": "revenue",
+                "category": "geography",
+                "member": "country:US",
+                "label": "U.S.",
+                "value": 167746000000
+            },
+            {
+                "start_date": "2025-09-28",
+                "end_date": "2026-09-26",
+                "fiscal_year": 2026,
+                "fiscal_period": "FY",
+                "period": "annual",
+                "currency": "USD",
+                "measure": "revenue",
+                "category": "product",
+                "member": "us-gaap:ServiceMember",
+                "label": "Services",
+                "value": 123301000000
+            },
+            {
+                "start_date": "2025-09-28",
+                "end_date": "2026-09-26",
+                "fiscal_year": 2026,
+                "fiscal_period": "FY",
+                "period": "annual",
+                "currency": "USD",
+                "measure": "revenue",
+                "category": "geography",
+                "member": "country:CN",
+                "label": "China",
+                "value": 82378000000
+            },
+            {
+                "start_date": "2025-09-28",
+                "end_date": "2026-09-26",
+                "fiscal_year": 2026,
+                "fiscal_period": "FY",
+                "period": "annual",
+                "currency": "USD",
+                "measure": "revenue",
+                "category": "product",
+                "member": "aapl:MacMember",
+                "label": "Mac",
+                "value": 37929000000
+            },
+            {
+                "start_date": "2025-09-28",
+                "end_date": "2026-09-26",
+                "fiscal_year": 2026,
+                "fiscal_period": "FY",
+                "period": "annual",
+                "currency": "USD",
+                "measure": "revenue",
+                "category": "product",
+                "member": "aapl:WearablesHomeandAccessoriesMember",
+                "label": "Wearables, Home and Accessories",
+                "value": 35577000000
+            },
+            {
+                "start_date": "2025-09-28",
+                "end_date": "2026-09-26",
+                "fiscal_year": 2026,
+                "fiscal_period": "FY",
+                "period": "annual",
+                "currency": "USD",
+                "measure": "revenue",
+                "category": "product",
+                "member": "aapl:IPadMember",
+                "label": "iPad",
+                "value": 27929000000
+            }
+        ]
+    }
+}
 ```
 
 

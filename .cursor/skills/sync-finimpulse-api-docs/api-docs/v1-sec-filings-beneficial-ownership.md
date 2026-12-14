@@ -1,7 +1,7 @@
 ---
 title: SEC Schedules 13D &amp; 13G Beneficial Ownership API
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-14
 endpoint: POST v1/sec-filings/beneficial-ownership
 auth: Bearer Token
 ---
@@ -33,7 +33,7 @@ To retrieve records from multiple filings, send a separate request for each acce
 
 ## Coverage
 
-Asset TypesStocksFiling TypesSCHEDULE 13D, SCHEDULE 13D/A, SCHEDULE 13G, SCHEDULE 13G/AGeographic CoverageU.S.-listed stocksHistorical Depth2015 to presentCoverage figures are approximate and may change over time.
+Asset TypesStocksFiling TypesSCHEDULE 13D, SCHEDULE 13D/A, SCHEDULE 13G, SCHEDULE 13G/AGeographic CoverageU.S.-listed stocksCoverage figures are approximate and may change over time.
 
 ## Data Freshness
 
@@ -44,8 +44,9 @@ Beneficial ownership data is updated daily with a one-day delay.
 - Each record represents one reporting person. A filing may name several reporting persons.
 - Reporting persons in the same filing may report the same shares, so share counts and percentages should not be added up across records.
 - **purpose_of_transaction** is returned for Schedule 13D filings only. **rule_filed_under** is returned for Schedule 13G filings only.
+- Data is currently available only for filings submitted as SCHEDULE 13D, SCHEDULE 13D/A, SCHEDULE 13G, and SCHEDULE 13G/A. Filings submitted in the earlier format as SC 13D, SC 13D/A, SC 13G, and SC 13G/A are not yet available.
 - Some fields may be **null** if a specific value is not available for a given record. This does not indicate an error.
-- If no records match the request, the filing metadata fields contain only the values passed in the request, and other metadata fields return **null**.
+- If no records match the request, all filing metadata fields return **null**, except **symbol** or **cik**, whichever is provided in the request.
 
 ## When to Use This Endpoint
 
@@ -381,8 +382,6 @@ The response contains filing metadata, pagination fields, and a list of reportin
      `string` — Date the filing was submitted to the SEC (YYYY-MM-DD).
 - **issuer_name**   
      `string` — Name of the issuer.
-- **issuer_cik**   
-     `string` — Central Index Key (CIK) of the issuer.
 - **issuer_cusip**   
      `string` — CUSIP identifier of the issuer's securities.
 - **security_class_title**   
@@ -445,42 +444,114 @@ The response contains filing metadata, pagination fields, and a list of reportin
 
 
 ```json
-"result": {
-    "symbol": "AFL",
-    "cik": "0000004977",
-    "accession_number": "0001104659-26-125904",
-    "form": "SCHEDULE 13G/A",
-    "filing_date": "2026-11-12",
-    "issuer_name": "Aflac Inc.",
-    "issuer_cik": "0000004977",
-    "issuer_cusip": "001055102",
-    "security_class_title": "Common Stock",
-    "filer_cik": "0001783464",
-    "filing_url": "https://www.sec.gov/Archives/edgar/data/4977/000110465926125904/0001104659-26-125904-index.htm",
-    "total_count": 5,
-    "items_count": 5,
-    "items": [
-      {
-        "reporting_person_name": "General Incorporated Association J&A Alliance",
-        "reporting_person_cik": null,
-        "type_of_reporting_person": "FI",
-        "citizenship_or_place_of_organization": "M0",
-        "is_amendment": true,
-        "amendment_number": 6,
-        "previous_accession_number": "0001104659-19-053183",
-        "event_date": "2026-11-10",
-        "sole_voting_power": 0.0,
-        "shared_voting_power": 50121329.0,
-        "sole_dispositive_power": 0.0,
-        "shared_dispositive_power": 0.0,
-        "aggregate_amount_beneficially_owned": 50121329.0,
-        "percent_of_class": 10.13,
-        "purpose_of_transaction": null,
-        "rule_filed_under": "Rule 13d-1(c)"
-      },
-      ...
-    ]
-},
+{
+    "result": {
+        "symbol": "AFL",
+        "cik": "0000004977",
+        "accession_number": "0001104659-26-125904",
+        "form": "SCHEDULE 13G/A",
+        "filing_date": "2026-11-12",
+        "issuer_name": "Aflac Inc.",
+        "issuer_cusip": "001055102",
+        "security_class_title": "Common Stock",
+        "filer_cik": "0001783464",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/4977/000110465926125904/0001104659-26-125904-index.htm",
+        "total_count": 5,
+        "items_count": 5,
+        "items": [
+            {
+                "reporting_person_name": "General Incorporated Association J&A Alliance",
+                "reporting_person_cik": null,
+                "type_of_reporting_person": "FI",
+                "citizenship_or_place_of_organization": "M0",
+                "is_amendment": true,
+                "amendment_number": 6,
+                "previous_accession_number": "0001104659-19-053183",
+                "event_date": "2026-11-10",
+                "sole_voting_power": 0,
+                "shared_voting_power": 50121329,
+                "sole_dispositive_power": 0,
+                "shared_dispositive_power": 0,
+                "aggregate_amount_beneficially_owned": 50121329,
+                "percent_of_class": 10.13,
+                "purpose_of_transaction": null,
+                "rule_filed_under": "Rule 13d-1(c)"
+            },
+            {
+                "reporting_person_name": "J&A Alliance Holdings Corporation",
+                "reporting_person_cik": null,
+                "type_of_reporting_person": "CO",
+                "citizenship_or_place_of_organization": "DE",
+                "is_amendment": true,
+                "amendment_number": 6,
+                "previous_accession_number": "0001104659-19-053183",
+                "event_date": "2026-11-10",
+                "sole_voting_power": 0,
+                "shared_voting_power": 50121329,
+                "sole_dispositive_power": 0,
+                "shared_dispositive_power": 50121329,
+                "aggregate_amount_beneficially_owned": 50121329,
+                "percent_of_class": 10.13,
+                "purpose_of_transaction": null,
+                "rule_filed_under": "Rule 13d-1(c)"
+            },
+            {
+                "reporting_person_name": "Japan Post Holdings Co., Ltd.",
+                "reporting_person_cik": null,
+                "type_of_reporting_person": "FI",
+                "citizenship_or_place_of_organization": "M0",
+                "is_amendment": true,
+                "amendment_number": 6,
+                "previous_accession_number": "0001104659-19-053183",
+                "event_date": "2026-11-10",
+                "sole_voting_power": 0,
+                "shared_voting_power": 0,
+                "sole_dispositive_power": 0,
+                "shared_dispositive_power": 50121329,
+                "aggregate_amount_beneficially_owned": 50121329,
+                "percent_of_class": 10.13,
+                "purpose_of_transaction": null,
+                "rule_filed_under": "Rule 13d-1(c)"
+            },
+            {
+                "reporting_person_name": "Kenji Sano",
+                "reporting_person_cik": null,
+                "type_of_reporting_person": "IN",
+                "citizenship_or_place_of_organization": "M0",
+                "is_amendment": true,
+                "amendment_number": 6,
+                "previous_accession_number": "0001104659-19-053183",
+                "event_date": "2026-11-10",
+                "sole_voting_power": 0,
+                "shared_voting_power": 50121329,
+                "sole_dispositive_power": 0,
+                "shared_dispositive_power": 0,
+                "aggregate_amount_beneficially_owned": 50121329,
+                "percent_of_class": 10.13,
+                "purpose_of_transaction": null,
+                "rule_filed_under": "Rule 13d-1(c)"
+            },
+            {
+                "reporting_person_name": "Tetsuya Numaguchi",
+                "reporting_person_cik": null,
+                "type_of_reporting_person": "IN",
+                "citizenship_or_place_of_organization": "M0",
+                "is_amendment": true,
+                "amendment_number": 6,
+                "previous_accession_number": "0001104659-19-053183",
+                "event_date": "2026-11-10",
+                "sole_voting_power": 0,
+                "shared_voting_power": 50121329,
+                "sole_dispositive_power": 0,
+                "shared_dispositive_power": 0,
+                "aggregate_amount_beneficially_owned": 50121329,
+                "percent_of_class": 10.13,
+                "purpose_of_transaction": null,
+                "rule_filed_under": "Rule 13d-1(c)"
+            }
+        ]
+    }
+}
 ```
 
 

@@ -1,7 +1,7 @@
 ---
 title: SEC Filings &amp; Events API for Stocks, ETFs &amp; Mutual Funds
 created: 2026-08-04
-updated: 2026-12-10
+updated: 2026-12-14
 endpoint: POST v1/sec-filings/events
 auth: Bearer Token
 ---
@@ -20,7 +20,7 @@ Data source: SEC EDGAR, ingested directly.
 
 To find a filer's CIK and retrieve the contents of individual filings, see these related endpoints:
 
-- **[SEC CIK Search API](https://developers.finimpulse.com/v1/sec-filings/cik/)** — Find the CIK of a company or another SEC filer by ticker or name, including filers without a ticker.
+- **[SEC CIK Search API](https://developers.finimpulse.com/v1/sec-filings/cik/)** — Find the CIK of a company or another SEC filer by ticker or name.
 - [**[**Insider Transactions API - Form 4**](https://developers.finimpulse.com/v1/sec-filings/insider-transactions/)**](https://developers.finimpulse.com/v1/sec-filings/insider-transactions/) — Retrieve transaction and holding records from Form 4 and Form 4/A filings.
 - [**Revenue Segments API - Forms 10-K &amp; 10-Q**](https://developers.finimpulse.com/v1/sec-filings/revenue-segments/) — Retrieve revenue and operating income by product, segment, and region from 10-K and 10-Q filings.
 - **[](https://developers.finimpulse.com/v1/sec-filings/current-reports/)[**Current Reports API - Form 8-K**](https://developers.finimpulse.com/v1/sec-filings/current-reports/)** — Retrieve the item text and exhibit list of Form 8-K and Form 8-K/A filings.
@@ -37,7 +37,7 @@ This endpoint is the starting point for requesting the contents of individual SE
 
 ## Coverage
 
-Asset TypesStocks, ETFs, mutual fundsAssets8,000+ (download the [list of covered symbols](https://developers.finimpulse.com/wp-content/uploads/2026/08/tickers_with_events.csv))Filings3.9 million+Filing Types487 SEC form types, including 10-K, 10-Q, 8-K, Form 4, 13F-HR, and Schedule 13D/13G (download the [list of form types with filing counts](https://developers.finimpulse.com/wp-content/uploads/2026/12/sec_forms.txt))Geographic CoverageCompanies from 60+ countriesHistorical Depth1994 to presentCoverage figures are approximate and may change over time.
+Asset TypesStocks, ETFs, mutual fundsAssets8,000+ (download the [list of covered symbols](https://developers.finimpulse.com/wp-content/uploads/2026/08/tickers_with_events.csv))Filings4.5 million+Filing Types487 SEC form types, including 10-K, 10-Q, 8-K, Form 4, 13F-HR, and Schedule 13D/13G (download the [list of form types with filing counts](https://developers.finimpulse.com/wp-content/uploads/2026/12/sec_forms.txt))Geographic CoverageCompanies from 60+ countriesHistorical Depth1994 to presentCoverage figures are approximate and may change over time.
 
 ## Data Freshness
 

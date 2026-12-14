@@ -1,7 +1,7 @@
 ---
 title: MCP Server for Financial Data
 created: 2026-04-21
-updated: 2026-12-07
+updated: 2026-12-14
 ---
 
 # MCP Server for Financial Data
@@ -36,7 +36,7 @@ The server sits between an AI client and the FinImpulse API:
 
 ![Diagram illustrating the FinImpulse MCP flow: an AI tool sends a natural language request to the FinImpulse MCP Server, which maps it to API endpoints and forwards a structured API call to the FinImpulse API. The API returns financial data, which is passed back to the AI tool as a structured response.](https://developers.finimpulse.com/wp-content/uploads/2026/04/mcp-flow-1024x523.webp)When an AI client issues a tool call, the MCP server processes the request, queries the appropriate FinImpulse API endpoint, and returns a structured response.
 
-This allows AI agents and development environments to retrieve market prices, financial statements, analyst coverage, ownership and fund holdings data, options, news, corporate events, and macroeconomic indicators through a standardized interface.
+This allows AI agents and development environments to retrieve market prices, financial statements, analyst coverage, ownership and fund holdings data, news, corporate events, and macroeconomic indicators through a standardized interface.
 
 ## Requirements
 
@@ -49,9 +49,9 @@ FinImpulse MCP supports two connection methods:
 
 ## Available Tools
 
-The server exposes 39 tools across 11 functional groups.
+The server exposes 36 tools across 11 functional groups.
 
-**Tool group****Description**Search &amp; DiscoveryAsset search across stocks, ETFs, mutual funds, and indicesPrice Data &amp; Exchange RatesCurrent market prices, historical prices with dividends, splits, and capital gains, historical currency exchange rates Asset Summary &amp; ProfileConsolidated asset snapshots, company and fund profilesNews, Events &amp; CalendarsFinancial news, SEC filings, earnings and IPO calendars, macroeconomic release calendarAnalyst &amp; Earnings DataEarnings and estimates, recommendation breakdowns, rating changes and price targets, analyst coverageOwnership &amp; Insider DataOwnership snapshots, institutional holders, fund holders, insider rosters and transactions, SEC Form 4 filing data Financial Statements &amp; ValuationIncome statement, balance sheet, cash flow, valuation measures, financial metrics and dividendsStatistics, Performance &amp; RiskKey statistics, risk-adjusted metrics, annual returnsOptions DataExpiration dates, full option chains, single contract snapshots with GreeksETF &amp; Fund HoldingsPortfolio composition, top holdings, historical ETF holdings and reporting datesMacroeconomic DataAnnual country-level macroeconomic indicators## Disclaimer
+**Tool group****Description**Search &amp; DiscoveryAsset search across stocks, ETFs, mutual funds, and indicesPrice Data &amp; Exchange RatesCurrent market prices, historical prices with dividends, splits, and capital gains, historical currency exchange rates Asset Summary &amp; ProfileConsolidated asset snapshots, company and fund profilesNews, Events &amp; CalendarsFinancial news, SEC filings, earnings and IPO calendars, macroeconomic release calendarAnalyst &amp; Earnings DataEarnings and estimates, recommendation breakdowns, rating changes and price targets, analyst coverageOwnership &amp; Insider DataOwnership snapshots, institutional holders, fund holders, insider rosters and transactions, SEC Form 4 filing data Financial Statements &amp; ValuationIncome statement, balance sheet, cash flow, valuation measures, financial metrics and dividendsStatistics, Performance &amp; RiskKey statistics, risk-adjusted metrics, annual returnsETF &amp; Fund HoldingsPortfolio composition, top holdings, historical ETF holdings and reporting datesMacroeconomic DataAnnual country-level macroeconomic indicators## Disclaimer
 
 FinImpulse MCP Server provides access to financial data and analytics via a standardized interface. It does not generate investment recommendations and does not provide financial, investment, or trading advice.
 

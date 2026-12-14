@@ -1,7 +1,7 @@
 ---
 title: Lightweight Summary API for Stocks, ETFs &amp; Mutual Funds
 created: 2026-06-18
-updated: 2026-12-09
+updated: 2026-12-11
 endpoint: POST v1/summary-lite
 auth: Bearer Token
 ---
@@ -340,7 +340,7 @@ Note that the returned fields depend on whether **select_identifiers** is provid
     "result": {
         "symbol": "NVDA",
         "display_name": "NVIDIA",
-        "quote_type": "equity",
+        "quote_type": "stock",
         "logo": "https://cdn.finimpulse.com/f77c41e6-f5cd-653b-1d73-b179528f1095",
         "sector": "Technology",
         "industry": "Semiconductors",
@@ -348,23 +348,23 @@ Note that the returned fields depend on whether **select_identifiers** is provid
         "city": "Santa Clara",
         "website": "https://www.nvidia.com",
         "full_time_employees": 42000,
-        "current_price": 198.45,
-        "current_price_usd": 198.45,
-        "regular_market_price_usd": 200.09,
-        "pre_market_price_usd": null,
-        "post_market_price_usd": 199.53,
-        "fifty_two_week_low": 151.49,
-        "fifty_two_week_high": 236.54,
+        "current_price": 124.76,
+        "current_price_usd": 124.76,
+        "regular_market_price_usd": 125.57,
+        "pre_market_price_usd": 126.85,
+        "post_market_price_usd": 125.15,
+        "fifty_two_week_low": 124.5,
+        "fifty_two_week_high": 243.37,
         "dividend_rate": 1,
-        "dividend_yield": 0.0052,
-        "average_volume": 161454953,
-        "average_volume_10days": 151372830,
-        "market_cap": 4846379859968,
-        "beta": 2.202,
-        "valuation_measures_pe_ratio": 47.309406,
-        "valuation_measures_forward_pe_ratio": 24.9377,
-        "valuation_measures_pb_ratio": 39.069308,
-        "valuation_measures_ps_ratio": 25.106609
+        "dividend_yield": 0.8,
+        "average_volume": 199751898,
+        "average_volume_10days": 338373380,
+        "market_cap": 3032138645504,
+        "beta": 2.318,
+        "valuation_measures_pe_ratio": 28.509482,
+        "valuation_measures_forward_pe_ratio": 24.8756,
+        "valuation_measures_pb_ratio": 23.780657,
+        "valuation_measures_ps_ratio": 18.159819
     }
 }
 ```
@@ -372,7 +372,7 @@ Note that the returned fields depend on whether **select_identifiers** is provid
 
 ## Units and Formats
 
-- **dividend_yield** is returned as a decimal value (e.g., 0.0049 represents 0.49%).
+- **dividend_yield** is expressed in percentage points (e.g., 0.49 represents 0.49%).
 - For listings quoted in minor currency units (e.g., GBp), **market_cap** and **dividend_rate** are expressed in the major unit (e.g., GBP).
 
 ## Related APIs

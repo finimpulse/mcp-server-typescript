@@ -1,7 +1,7 @@
 ---
 title: SEC CIK Search API
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-14
 endpoint: POST v1/sec-filings/cik
 auth: Bearer Token
 ---
@@ -12,7 +12,7 @@ Returns SEC Central Index Key (CIK) records that match a ticker, a company or fi
 
 **COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND NOT YET AVAILABLE.**
 
-This endpoint provides a directory of SEC filers identified by CIK. Each record contains the CIK, the filer's official name, its associated tickers, and a link to its filing list on SEC EDGAR. The directory includes companies, institutional investment managers, funds, and other SEC filers, including filers without a ticker.
+This endpoint provides a directory of SEC filers identified by CIK. Each record contains the CIK, the filer's official name, its associated tickers, and a link to its filing list on SEC EDGAR. The directory includes companies, institutional investment managers, funds, and other SEC filers.
 
 Use the returned CIK to request filings from other SEC EDGAR endpoints.
 
@@ -23,7 +23,11 @@ Data source: SEC EDGAR, ingested directly.
 To request filings with the returned CIK, see these related endpoints:
 
 - [**[**SEC Filings &amp; Events API**](https://developers.finimpulse.com/v1/events/)**](https://developers.finimpulse.com/v1/events/) — Find a filer's SEC filings by CIK and retrieve the **accession_number** required by other SEC EDGAR endpoints.
-- **[](https://developers.finimpulse.com/v1/sec-filings/institutional-holdings/)[**Institutional Holdings API - Form 13F**](https://developers.finimpulse.com/v1/sec-filings/institutional-holdings/)** — Retrieve the portfolio positions of an institutional investment manager by its CIK.
+- **[](https://developers.finimpulse.com/v1/sec-filings/institutional-holdings/)[**Institutional Holdings API - Form 13F**](https://developers.finimpulse.com/v1/sec-filings/institutional-holdings/)** — Retrieve the portfolio positions reported by an institutional investment manager in Form 13F.
+
+## Coverage
+
+FilersCompanies, institutional investment managers, funds, and other SEC filersCIKs7,000+Coverage figures are approximate and may change over time.
 
 ## Data Freshness
 
@@ -31,8 +35,6 @@ CIK data is updated once a day.
 
 ## Data Availability &amp; Limitations
 
-- Each record represents one unique CIK. If a filer has several tickers, they are returned in **symbols**.
-- For filers without a ticker, **symbols** returns an empty array.
 - Results are ordered by relevance. An exact match on a CIK or ticker is returned first, followed by partial matches on the name.
 - Name search is case-insensitive and matches any part of the name. For example, "Apple" also returns "Pineapple, Inc."
 - If **search_text** is not provided, the endpoint returns all CIK records.
@@ -41,7 +43,6 @@ CIK data is updated once a day.
 ## When to Use This Endpoint
 
 - Find a company's CIK by ticker or name before requesting its SEC filings.
-- Find the CIK of an institutional investment manager or another filer without a ticker.
 - Look up the official name and tickers of a filer by its CIK.
 - Build a search field with suggestions for SEC filers.
 - Load the full CIK directory to map tickers and names to CIKs in your application.
@@ -54,7 +55,7 @@ CIK data is updated once a day.
      `string` *(optional)* — Free-text query (e.g., "AAPL", "Apple", "0000320193", "320193", partial name). If not provided, all CIK records are returned.
 - **limit**   
      `integer` *(optional)* — Maximum number of records returned. 
-    - Default: 100
+    - Default: 20
     - Maximum: 1000
 - **offset**   
      `integer` *(optional)* — Pagination offset (0-based).
@@ -213,7 +214,7 @@ The response contains pagination fields and a list of CIK records.
 - **name**   
      `string` — Official name of the filer, as registered with the SEC.
 - **symbols**   
-     `array` — Tickers associated with the filer. Returns an empty array if the filer has no ticker.
+     `array` — Primary ticker of the filer.
 - **sec_filings_url**   
      `string` — Link to the filer's page in the SEC EDGAR archive.
 
@@ -222,53 +223,54 @@ The response contains pagination fields and a list of CIK records.
 
 
 ```json
-"result": {
-    "total_count": 5,
-    "items_count": 5,
-    "items": [
-      {
-        "cik": "0000320193",
-        "name": "Apple Inc.",
-        "symbols": [
-          "AAPL"
-        ],
-        "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=320193"
-      },
-      {
-        "cik": "0001418121",
-        "name": "Apple Hospitality REIT, Inc.",
-        "symbols": [
-          "APLE"
-        ],
-        "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1418121"
-      },
-      {
-        "cik": "0001938109",
-        "name": "Pineapple Financial Inc.",
-        "symbols": [
-          "PTIV",
-          "PAPL"
-        ],
-        "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1938109"
-      },
-      {
-        "cik": "0001654672",
-        "name": "Pineapple, Inc.",
-        "symbols": [
-          "PNPL"
-        ],
-        "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1654672"
-      },
-      {
-        "cik": "0000063330",
-        "name": "Maui Land & Pineapple Company, Inc.",
-        "symbols": [
-          "MLP"
-        ],
-        "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=63330"
-      }
-    ]
-},
+{
+    "result": {
+        "total_count": 6,
+        "items_count": 5,
+        "items": [
+            {
+                "cik": "0000320193",
+                "name": "Apple Inc.",
+                "symbols": [
+                    "AAPL"
+                ],
+                "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=320193"
+            },
+            {
+                "cik": "0001418121",
+                "name": "Apple Hospitality REIT, Inc.",
+                "symbols": [
+                    "APLE"
+                ],
+                "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1418121"
+            },
+            {
+                "cik": "0001938109",
+                "name": "Pineapple Financial Inc.",
+                "symbols": [
+                    "PTIV"
+                ],
+                "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1938109"
+            },
+            {
+                "cik": "0001654672",
+                "name": "Pineapple, Inc.",
+                "symbols": [
+                    "PNPL"
+                ],
+                "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1654672"
+            },
+            {
+                "cik": "0001710495",
+                "name": "Pineapple Express Cannabis Company",
+                "symbols": [
+                    "PNXP"
+                ],
+                "sec_filings_url": "https://www.sec.gov/edgar/browse/?CIK=1710495"
+            }
+        ]
+    }
+}
 ```
 
 
@@ -276,7 +278,7 @@ The response contains pagination fields and a list of CIK records.
 
 You can control how many records a response returns and page through large result sets using the **limit** and **offset** parameters.
 
-- Use **limit** to set the number of records per request, from 1 to 1000. If **limit** is not specified, up to 100 records are returned.
+- Use **limit** to set the number of records per request, from 1 to 1000. If **limit** is not specified, up to 20 records are returned.
 - Use **offset** to skip records (0-based). For example, **limit**: 100 and **offset**: 100 return records 101–200.
 - To retrieve all matching records, increase **offset** by the **limit** value until **offset** + **items_count** reaches **total_count**.
 

@@ -1,7 +1,7 @@
 ---
 title: SEC Form 13F Institutional Holdings API
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-14
 endpoint: POST v1/sec-filings/institutional-holdings
 auth: Bearer Token
 ---
@@ -20,7 +20,7 @@ Data source: SEC EDGAR, ingested directly.
 
 For SEC filer lookup, filing discovery, and ownership data for individual stocks, see these related endpoints:
 
-- **[SEC CIK Search API](https://developers.finimpulse.com/v1/sec-filings/cik/)** — Find the CIK of an institutional investment manager by ticker, company name, or filer name, including managers without a ticker.
+- **[SEC CIK Search API](https://developers.finimpulse.com/v1/sec-filings/cik/)** — Find the CIK of an institutional investment manager by ticker, company name, or filer name.
 - [**[SEC Filings &amp; Events API](https://developers.finimpulse.com/v1/sec-filings/events/)**](https://developers.finimpulse.com/v1/sec-filings/events/) — Find a manager's Form 13F-HR and Form 13F-HR/A filings and retrieve the **accession_number** required to request a filing.
 - [**Institutional Holders API for Stocks**](https://developers.finimpulse.com/v1/holders/institutional/) — Retrieve the institutional holders of a specific stock, including reported positions and ownership percentages.
 - **[](https://developers.finimpulse.com/v1/sec-filings/beneficial-ownership/)[**Beneficial Ownership API – Schedules 13D &amp; 13G**](https://developers.finimpulse.com/v1/sec-filings/beneficial-ownership/)** — Retrieve ownership records of holders of more than 5% of a company's shares.
@@ -49,7 +49,8 @@ Institutional holdings data is updated daily with a one-day delay.
 - Form 13F covers only securities on the SEC's list of Section 13(f) securities and does not report short positions. Some positions may be omitted from a filing under confidential treatment.
 - Each record represents one portfolio position, which can combine several rows of the filing's information table. The original rows are returned in **subsidiaries**.
 - Some fields may be **null** if a specific value is not available for a given record. This does not indicate an error.
-- If no records match the request, the filing metadata fields contain only the values passed in the request, and other metadata fields return **null**.
+- Some 13F filings returned by the [SEC Filings &amp; Events API](https://developers.finimpulse.com/v1/events/) are not yet available in this endpoint. For these filings, **items** returns an empty array. This does not indicate an error.
+- If no records match the request, all filing metadata fields return **null**, except **filer_cik**.
 
 ## When to Use This Endpoint
 
@@ -414,7 +415,7 @@ The response contains filing metadata, pagination fields, and a list of portfoli
      
      Returns *null* if the position is not an option.
 - **reported_price**   
-     `number` — Price per share (calculated as value_usd / shares). Returns *null* for debt securities.
+     `number` — Price per share (calculated as value_usd / shares). For options, the price of the underlying security. Returns *null* for debt securities.
 - **filing_date**   
      `string` — Date the filing was submitted to the SEC (YYYY-MM-DD).
 - **subsidiaries**   
@@ -453,43 +454,136 @@ The response contains filing metadata, pagination fields, and a list of portfoli
 
 
 ```json
-"result": {
-    "filer_cik": "0001018724",
-    "filer_name": "AMAZON COM INC",
-    "symbol": "AMZN",
-    "accession_number": "0001104659-26-122014",
-    "form": "13F-HR",
-    "report_period": "2026-09-30",
-    "filing_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926122014/0001104659-26-122014-index.htm",
-    "total_count": 6,
-    "items_count": 5,
-    "items": [
-      {
-        "name_of_issuer": "RIVIAN AUTOMOTIVE INC",
-        "cusip": "76954A103",
-        "title_of_class": "COM CL A",
-        "shares": 158363834.0,
-        "value_usd": 2365955680.0,
-        "put_call": null,
-        "reported_price": 14.94,
-        "filing_date": "2026-11-03",
-        "subsidiaries": [
-          {
-            "row_num": 5,
-            "shares": 158363834.0,
-            "value_usd": 2365955680.0,
-            "shares_principal_amount_type": "SH",
-            "investment_discretion": "SOLE",
-            "voting_authority_sole": 158363834.0,
-            "voting_authority_shared": 0.0,
-            "voting_authority_none": 0.0,
-            "other_managers": []
-          }
+{
+    "result": {
+        "filer_cik": "0001018724",
+        "filer_name": "AMAZON COM INC",
+        "symbol": "AMZN",
+        "accession_number": "0001104659-26-122014",
+        "form": "13F-HR",
+        "report_period": "2026-09-30",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926122014/0001104659-26-122014-index.htm",
+        "total_count": 6,
+        "items_count": 5,
+        "items": [
+            {
+                "name_of_issuer": "RIVIAN AUTOMOTIVE INC",
+                "cusip": "76954A103",
+                "title_of_class": "COM CL A",
+                "shares": 158363834,
+                "value_usd": 2365955680,
+                "put_call": null,
+                "reported_price": 14.94,
+                "filing_date": "2026-11-03",
+                "subsidiaries": [
+                    {
+                        "row_num": 5,
+                        "shares": 158363834,
+                        "value_usd": 2365955680,
+                        "shares_principal_amount_type": "SH",
+                        "investment_discretion": "SOLE",
+                        "voting_authority_sole": 158363834,
+                        "voting_authority_shared": 0,
+                        "voting_authority_none": 0,
+                        "other_managers": []
+                    }
+                ]
+            },
+            {
+                "name_of_issuer": "X-ENERGY INC",
+                "cusip": "98386P102",
+                "title_of_class": "COM CL A",
+                "shares": 65836948,
+                "value_usd": 933567923,
+                "put_call": null,
+                "reported_price": 14.18,
+                "filing_date": "2026-11-03",
+                "subsidiaries": [
+                    {
+                        "row_num": 6,
+                        "shares": 65836948,
+                        "value_usd": 933567923,
+                        "shares_principal_amount_type": "SH",
+                        "investment_discretion": "SOLE",
+                        "voting_authority_sole": 65836948,
+                        "voting_authority_shared": 0,
+                        "voting_authority_none": 0,
+                        "other_managers": []
+                    }
+                ]
+            },
+            {
+                "name_of_issuer": "BETA TECHNOLOGIES INC",
+                "cusip": "086921103",
+                "title_of_class": "COM SHS CL A",
+                "shares": 11753896,
+                "value_usd": 259761102,
+                "put_call": null,
+                "reported_price": 22.1,
+                "filing_date": "2026-11-03",
+                "subsidiaries": [
+                    {
+                        "row_num": 3,
+                        "shares": 11753896,
+                        "value_usd": 259761102,
+                        "shares_principal_amount_type": "SH",
+                        "investment_discretion": "SOLE",
+                        "voting_authority_sole": 11753896,
+                        "voting_authority_shared": 0,
+                        "voting_authority_none": 0,
+                        "other_managers": []
+                    }
+                ]
+            },
+            {
+                "name_of_issuer": "MARVELL TECHNOLOGY INC",
+                "cusip": "573874104",
+                "title_of_class": "COM",
+                "shares": 396352,
+                "value_usd": 104720162,
+                "put_call": null,
+                "reported_price": 264.21,
+                "filing_date": "2026-11-03",
+                "subsidiaries": [
+                    {
+                        "row_num": 4,
+                        "shares": 396352,
+                        "value_usd": 104720162,
+                        "shares_principal_amount_type": "SH",
+                        "investment_discretion": "SOLE",
+                        "voting_authority_sole": 396352,
+                        "voting_authority_shared": 0,
+                        "voting_authority_none": 0,
+                        "other_managers": []
+                    }
+                ]
+            },
+            {
+                "name_of_issuer": "ASTERA LABS INC",
+                "cusip": "04626A103",
+                "title_of_class": "COM",
+                "shares": 277777,
+                "value_usd": 98880279,
+                "put_call": null,
+                "reported_price": 355.97,
+                "filing_date": "2026-11-03",
+                "subsidiaries": [
+                    {
+                        "row_num": 2,
+                        "shares": 277777,
+                        "value_usd": 98880279,
+                        "shares_principal_amount_type": "SH",
+                        "investment_discretion": "SOLE",
+                        "voting_authority_sole": 277777,
+                        "voting_authority_shared": 0,
+                        "voting_authority_none": 0,
+                        "other_managers": []
+                    }
+                ]
+            }
         ]
-      },
-      ...
-    ]
-  },
+    }
+}
 ```
 
 

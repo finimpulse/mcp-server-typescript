@@ -1,7 +1,7 @@
 /**
  * MCP tool ↔ docs page. get_api_docs shows the tool next to its page, so the agent knows how to call what it reads.
  * `units: true` marks pages with a "Units and Formats" section: only these responses carry the units note.
- * The sync-finimpulse-api-docs skill reports when this list and the docs drift apart.
+ * The sync-finimpulse-api-docs script sets and drops `units` from the docs; it reports tools missing from this list.
  */
 
 export interface ToolDocsPage {
@@ -34,7 +34,7 @@ export const TOOL_DOCS_PAGES: readonly ToolDocsPage[] = [
 	{tool: 'get_financials_balance_sheet', path: 'v1/financials/balance_sheet'},
 	{tool: 'get_financials_cash_flow', path: 'v1/financials/cash_flow'},
 	{tool: 'get_financials_valuation_measures', path: 'v1/financials/valuation_measures'},
-	{tool: 'get_statistics_general', path: 'v1/statistics/general'},
+	{tool: 'get_statistics_general', path: 'v1/statistics/general', units: true},
 	{tool: 'get_statistics_risks', path: 'v1/statistics/risks'},
 	{tool: 'get_statistics_annual_returns', path: 'v1/statistics/annual-returns'},
 	{tool: 'get_holdings_general', path: 'v1/holdings/general'},
