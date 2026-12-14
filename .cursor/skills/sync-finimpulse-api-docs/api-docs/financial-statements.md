@@ -1,7 +1,7 @@
 ---
 title: Stock Financial Statements &amp; Valuation APIs
 created: 2026-02-04
-updated: 2026-10-29
+updated: 2026-11-19
 ---
 
 # Stock Financial Statements &amp; Valuation APIs
@@ -17,7 +17,13 @@ The FinImpulse API provides four dedicated endpoints for financial statement dat
 - [**Cash Flow Statement**](https://developers.finimpulse.com/v1/financials/cash_flow/): Operating, investing, and financing cash flows.
 - [**Valuation History**](https://developers.finimpulse.com/v1/financials/valuation_measures/): P/E, EV/EBITDA, P/B, and other market valuation ratios.
 
-All four endpoints return a fixed set of fields. The Income Statement, Balance Sheet, and Cash Flow Statement follow a single standardized template with a defined field hierarchy. For the full structure, see [Financial Statements Structure &amp; Templates](https://finimpulse.com/articles/financial-statements-structure-templates/) or download the template files: [Income Statement](https://finimpulse.com/wp-content/uploads/2026/10/income-statement-structure-template.xlsx), [Balance Sheet](https://finimpulse.com/wp-content/uploads/2026/10/balance-sheet-structure-template.xlsx), [Cash Flow Statement](https://finimpulse.com/wp-content/uploads/2026/10/cash-flow-statement-structure-template.xlsx)
+All four endpoints return a fixed set of fields. The Income Statement, Balance Sheet, and Cash Flow Statement follow a single standardized template with a defined field hierarchy. For the full structure, see [Financial Statements Structure &amp; Templates](https://finimpulse.com/articles/financial-statements-structure-templates/) or download the template files: [Income Statement](https://finimpulse.com/wp-content/uploads/2026/10/income-statement-structure-template.xlsx), [Balance Sheet](https://finimpulse.com/wp-content/uploads/2026/10/balance-sheet-structure-template.xlsx), [Cash Flow Statement](https://finimpulse.com/wp-content/uploads/2026/10/cash-flow-statement-structure-template.xlsx).
+
+## Other Financial Statements &amp; Valuation APIs
+
+For additional profitability, growth, performance, and dividend metrics, see this related endpoint:
+
+- [**Financial Metrics &amp; Dividends API**](https://developers.finimpulse.com/v1/metrics/) — Retrieve key financial and market metrics, including dividend yields, profitability ratios, growth indicators, historical returns, and risk measures.
 
 ## Coverage
 

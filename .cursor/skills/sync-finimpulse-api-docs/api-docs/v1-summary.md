@@ -1,7 +1,7 @@
 ---
 title: Summary Data API for Stocks, ETFs &amp; Mutual Funds
 created: 2026-01-15
-updated: 2026-11-09
+updated: 2026-12-09
 endpoint: POST v1/summary
 auth: Bearer Token
 ---
@@ -14,17 +14,20 @@ Returns a combined snapshot of profile, market, fundamental, ownership, analyst,
 
 This endpoint retrieves a comprehensive snapshot for a single stock, ETF, or mutual fund, including profile, pricing, valuation, financial highlights, ownership, analyst coverage, and fund performance and holdings.
 
-For a focused field set covering core identification, pricing, and key fundamentals only, use the [Lightweight Summary API](https://developers.finimpulse.com/v1/summary-lite/).
+## Other Asset Summary &amp; Profile APIs
 
-## Coverage 
+For compact asset snapshots or detailed company and fund profiles, see these related endpoints:
 
-Asset TypesStocks, ETFs, mutual fundsMarket Regions~55Listings~650,000
+- [**Lightweight Summary API**](https://developers.finimpulse.com/v1/summary-lite/) — Retrieve essential asset information, prices, market capitalization, and key valuation metrics.
+- [**Profiles API**](https://developers.finimpulse.com/v1/profile/) — Access company and fund descriptions, classifications, key officers, governance data, and fund fees.
 
-Coverage figures are approximate and may change over time.
+## Coverage 
+
+Asset TypesStocks, ETFs, mutual fundsMarket Regions~55Listings~650,000Coverage figures are approximate and may change over time.
 
 ## Data Freshness
 
-Data is returned as a snapshot. The time of the latest update is indicated by **insert_time** and varies between assets, so price and volume fields may not reflect current market data. For current prices, use the [Market Price API](https://developers.finimpulse.com/v1/market-price/).
+Price fields are updated once per hour. Other fields are updated periodically, depending on the asset, and may not reflect current market data.
 
 ## Asset Type Compatibility
 
@@ -313,9 +316,9 @@ The response returns a single summary object for the requested symbol.
 - **price_hint**   
      `integer` — Price precision hint (decimal places).
 - **current_price**   
-     `number` — Most recent traded price. May reflect a delay of up to one hour.
+     `number` — Most recent traded price.
 - **current_price_usd**   
-     `number` — Most recent traded price, normalized to USD. May reflect a delay of up to one hour.
+     `number` — Most recent traded price, normalized to USD.
 - **regular_market_price_usd**   
      `number` — Active price during the regular trading session and at market close, normalized to USD. For US-listed assets, returns the closing price during pre-market and post-market hours.
 - **pre_market_price_usd**   
@@ -1037,10 +1040,8 @@ The response returns a single summary object for the requested symbol.
 
 ## Related APIs
 
-- [Lightweight Summary API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/summary-lite/)
 - [Market Price API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/market-price/)
 - [Search API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/search/)
-- [Company, ETF &amp; Mutual Fund Profile API](https://developers.finimpulse.com/v1/profile/)
 - [Historical Price Data API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/histories/)
 - [Financial News API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/news/)
 - [Stock Financial Statements &amp; Valuation APIs](https://developers.finimpulse.com/financial-statements/)

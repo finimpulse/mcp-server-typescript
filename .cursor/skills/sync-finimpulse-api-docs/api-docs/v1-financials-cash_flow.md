@@ -1,7 +1,7 @@
 ---
 title: Cash Flow Statements API
 created: 2026-01-23
-updated: 2026-11-17
+updated: 2026-11-19
 endpoint: POST v1/financials/cash_flow
 auth: Bearer Token
 ---
@@ -10,9 +10,18 @@ auth: Bearer Token
 
 Returns detailed Cash Flow Statement data, including operating, investing, and financing cash flows.
 
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
+
 This endpoint provides operating, investing, and financing cash flow data for the selected reporting periods.
 
 Financial statements data covers over 85,000 tickers. Coverage starts from **September 30, 2021**, subject to availability per company. The full list of covered symbols is available for download [here](https://developers.finimpulse.com/wp-content/uploads/2026/06/tickers_with_financials.csv).
+
+## Other Financial Statements &amp; Valuation APIs
+
+For income statement results and financial position data, see these related endpoints:
+
+- [**Income Statements API**](https://developers.finimpulse.com/v1/financials/income_statement/) — Retrieve revenue, expenses, profitability, and net income across reporting periods.
+- [**Balance Sheets API**](https://developers.finimpulse.com/v1/financials/balance_sheet/) — Access assets, liabilities, and equity to evaluate financial position alongside cash flow data.
 
 ## When to Use This Endpoint
 - Populate the "Cash Flow" section of the Financials tabs or analytics tools.
@@ -2383,3 +2392,11 @@ The response is a single object containing metadata and an ***items*** array of 
     }
 }
 ```
+
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

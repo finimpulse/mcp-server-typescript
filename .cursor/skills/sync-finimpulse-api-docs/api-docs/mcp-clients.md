@@ -1,7 +1,7 @@
 ---
 title: Supported MCP Clients &amp; Setup
 created: 2026-04-22
-updated: 2026-11-13
+updated: 2026-12-07
 ---
 
 # Supported MCP Clients &amp; Setup
@@ -15,6 +15,7 @@ The [FinImpulse MCP Server](https://developers.finimpulse.com/model-context-prot
 - [Claude Desktop](https://developers.finimpulse.com/mcp-clients/#claude-desktop)
 - [Claude Code](https://developers.finimpulse.com/mcp-clients/#claude-code)
 - [ChatGPT](https://developers.finimpulse.com/mcp-clients/#chatgpt)
+- [TypingMind](https://developers.finimpulse.com/mcp-clients/#typingmind)
 - [Cursor](https://developers.finimpulse.com/mcp-clients/#cursor)
 - [Devin Desktop (Windsurf)](https://developers.finimpulse.com/mcp-clients/#devin-desktop-windsurf)
 - [VS Code (Copilot)](https://developers.finimpulse.com/mcp-clients/#vs-code-copilot)
@@ -25,11 +26,11 @@ Configuration instructions for all listed MCP clients are provided below, coveri
 
 > **Note:** Support for custom MCP servers is defined by each client. Depending on the client, adding a custom MCP server may require a specific subscription plan, account type, or permissions granted by a workspace administrator. MCP clients are updated regularly, and menu names or setup steps may change between versions. If an option appears under a different name, refer to the client’s official documentation for the current steps.
 
-## Connection Methods 
+## Connection Methods 
 
 Two connection methods are available. Select the option that best fits your environment.
 
-### Option 1 — Hosted Server 
+### Option 1 — Hosted Server 
 
 The FinImpulse-hosted MCP endpoint is available at **https://mcp.finimpulse.com/mcp.**
 
@@ -121,6 +122,19 @@ ChatGPT supports only the hosted endpoint connection method. To set it up in the
 - Authentication: OAuth
 
 To use FinImpulse in a chat, type @ and select it by the name specified during setup.
+
+## TypingMind
+
+TypingMind supports only the hosted endpoint connection method. To set it up in the TypingMind web or desktop app, go to **Plugins → MCP servers → Add MCP** and enter the following:
+
+- Server URL: https://mcp.finimpulse.com/mcp
+- Connection name: FinImpulse
+
+Press Connect and select TypingMind Cloud as the MCP connector, or select your own MCP connector. Sign in to TypingMind if prompted.
+
+Then press Sign in and complete the authorization in your FinImpulse account.
+
+To use FinImpulse in a chat, turn on the FinImpulse plugin.
 
 ## Cursor
 
@@ -226,7 +240,7 @@ To run the server locally, use the following configuration instead, replacing *y
 
 ## Antigravity CLI
 
-Antigravity CLI replaces Gemini CLI for individual Google accounts. Antigravity CLI supports two connection methods. Install and configure Antigravity CLI before proceeding. Refer to the [Antigravity documentation](https://antigravity.google/docs/getting-started?tab=cli) for setup instructions.
+Antigravity CLI replaces Gemini CLI for individual Google accounts. Antigravity CLI supports two connection methods. Install and configure Antigravity CLI before proceeding. Refer to the [Antigravity documentation](https://antigravity.google/docs/getting-started?tab=cli) for setup instructions.
 
 To connect via the hosted endpoint, run:
 
@@ -250,7 +264,7 @@ The FinImpulse server should appear in the list of configured MCP servers.
 
 ## Cline
 
-Cline supports two connection methods. For both options, open the Cline panel, click the **MCP Servers** icon, go to the **Configure** tab, and select **Configure MCP Servers** to open the configuration file.
+Cline supports two connection methods. For both options, open the Cline panel, click the **MCP Servers** icon, go to the **Configure** tab, and select **Configure MCP Servers** to open the configuration file.
 
 To connect via the hosted endpoint, add the following configuration to the file:
 

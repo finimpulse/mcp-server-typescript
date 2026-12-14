@@ -39,9 +39,10 @@ Copy the closest existing tool as a starting point: `src/tools/analysis/analysts
 - Fixed allowed values → `z.enum([...])` (arrays → `z.array(z.enum([...]))`), never `z.string()`.
 - Dates → `.regex(/^\d{4}-\d{2}-\d{2}$/)`.
 - List endpoints include `limit` / `offset`; add `filters` (`getFilterExpression()` from `utils/filters.js`), `sort_by`, `tag` only if the spec lists them.
-- `limit` gets the maximum the API validates: `.int().min(1).max(1000)` (the API answers `40000 The limit field must be between 1 and 1000.` above it). Many spec pages omit the maximum — check with a live token (`limit: 1001`), not the sandbox: sandbox ignores `limit` and returns a fixed dummy list. Put the default and maximum in `.describe()` only when the spec or a live check confirms them.
+- `limit` gets the maximum the API validates: `.int().min(1).max(1000)` (the API answers `40000 The limit field must be between 1 and 1000.` above it). Many spec pages omit the maximum — check with a live token (`limit: 1001`), not the sandbox: sandbox ignores `limit` and returns a fixed dummy list. Put the default and maximum in `.describe()` only when the spec or a live check confirms them, as `'<what it limits>. Default: <n>, maximum: 1000.'`, where `<n>` is the value the tool actually sends: its own `.default(...)` if it has one, otherwise the API default.
+- Some list tools set `.default(10)` to keep responses small, although the API default is 100; the agent passes a larger `limit` when it needs more. When updating a tool, never remove or change an existing `.default(...)` because the docs state another API default: keep it and mention the difference in the report.
 
-**`types.ts`** — response interfaces from the spec's Response section. `| null` when the docs mark a field nullable or it does not apply to every asset type. Group fields with comments matching the doc sections (`// Identity`, `// Performance`). No `any`; unknown shapes → `Record<string, unknown>`.
+**`types.ts`** — response interfaces from the spec's Response section. If the spec type and a real response differ (e.g. the spec says `number`, the API returns `"8.01,9.01"`), follow the response and report the docs error to the user. `| null` when the docs mark a field nullable or it does not apply to every asset type. Group fields with comments matching the doc sections (`// Identity`, `// Performance`). No `any`; unknown shapes → `Record<string, unknown>`.
 
 **`handler.ts`** — one call, URL exactly as in the spec:
 
@@ -52,6 +53,12 @@ export async function analysisAnalystsHandler(input: AnalysisAnalystsInput, clie
 ```
 
 Path params (`{symbol}`) go into the URL with `encodeURIComponent`; for POST send the remaining fields as the body (`const {symbol, ...body} = input;`). Keep the literal `/v1/...` prefix in the call — the sync script detects coverage from it.
+
+`ApiClient` adds docs notes to responses (see "Units and field meanings" below). It derives the docs page from the URL, so with a path param pass the page path as the 5th argument:
+
+```typescript
+return client.request<MarketPriceResponse>(`/v1/market-price/${encodeURIComponent(input.symbol)}`, 'GET', undefined, false, 'v1/market-price');
+```
 
 **`index.ts`** — registration with `title` and annotations (Claude and ChatGPT directories reject tools without them):
 
@@ -81,6 +88,19 @@ The description is read by a model in a chat, not by a visitor of the docs site.
 
 Register in `src/tools/index.ts`: add the import and the `register...Tool(server, client)` call next to its group.
 
+Add the tool to `TOOL_DOCS_PAGES` in `src/http/docs-pages.ts`: `{tool: 'get_<name>', path: 'v1/<path>'}`, plus `units: true` if the docs page has a `## Units and Formats` section (`no_units_section` in the manifest does not list it). A test fails if a registered tool is missing there.
+
+### Units and field meanings
+
+Units and field semantics (fraction vs percent, ratio, currency, inverse values for funds) come from the docs at runtime, not from the tool code:
+
+- `get_api_docs` (`src/tools/docs/`, `src/http/docs.ts`) is our own tool with no docs page and no `/v1` call, so the manifest does not list it. It fetches `<page>.md/` from developers.finimpulse.com and cuts the `## Units and Formats`, `## Request Parameters` or `## Response` section.
+- `ApiClient` adds the note `call get_api_docs with {"endpoint": "v1/<path>", "section": "units"}` as a second content block of a successful response, only for pages marked `units: true` in `TOOL_DOCS_PAGES`. Validation errors (status 40000, 40001) get a note with `"section": "request"`. Handlers do nothing for either.
+- `get_api_docs` shows the tool of each page from `TOOL_DOCS_PAGES`: in the page list and as `MCP tool: <name>` under the page source.
+- Do not copy units, the "Units and Formats" text or per-field glossaries into `description`, `.describe()` or `types.ts` comments. They go stale when the docs change; the docs tool always reads the current page.
+- No `outputSchema`: a strict response schema turns any backend change into a tool error.
+- A change of units text in the docs needs no code change. Only request parameters (`schema.ts`), the response shape (`types.ts`) and the `units` flag in `TOOL_DOCS_PAGES` follow the docs.
+
 ## Step 3: Test
 
 Tests call handlers directly with a real `ApiClient`. They run against the **Sandbox** token (dummy data, same structure, no charges); `tests/setup.ts` loads `.env`, so `npm test` works if `SANDBOX_API_TOKEN` is set there. Never read `.env`.
@@ -102,18 +122,22 @@ describe('get_analysis_analysts', () => {
 });
 ```
 
+Assert on `result.content[0]` (the JSON). Pages with units also return the docs note in `content[1]`; do not assert the content length.
+
 Args: only required fields plus `limit: 3` on lists. `AAPL` for stocks, `SPY` for ETF/fund-only endpoints (`holdings/*`). If a required arg must come from another endpoint, fetch it first in the test (see `get_options_chain` in `tests/tools/options.test.ts`).
 
 ## Step 4: Verify and refresh the manifest
 
 ```bash
 npm run build
-npx vitest run tests/tools/<group>.test.ts
+npx vitest run tests/tools/<group>.test.ts tests/tools/docs.test.ts
 python3 .cursor/skills/sync-finimpulse-api-docs/scripts/sync_docs.py --no-fetch
 ```
 
-The endpoint must disappear from `missing` in `manifest.json`. If the test fails because no token is configured, tell the user instead of skipping the test.
+The endpoint must disappear from `missing` in `manifest.json`, and `docs_pages_missing`, `units_note_missing`, `units_note_stale` must be 0. `docs.test.ts` needs no token: it checks that every registered tool is in `TOOL_DOCS_PAGES`.
+
+If the test fails because no token is configured, tell the user instead of skipping the test. If the API answers `40400 Not found` (HTTP 404), the endpoint is documented but not deployed yet: stop and report it to the user; do not change the test to pass.
 
 ## Updating an existing tool
 
-When a spec changed (see the sync skill, Step 2): update `schema.ts` / `types.ts` / the description to match, keep the tool name stable, then run Step 4.
+When a spec changed (see the sync skill, Step 2): update `schema.ts` / `types.ts` / the description to match, keep the tool name stable, then run Step 4. Check a changed field type against a real response (sandbox) before changing it; the docs are sometimes wrong. If the page gained or lost a `## Units and Formats` section, set or remove `units: true` in `TOOL_DOCS_PAGES`.

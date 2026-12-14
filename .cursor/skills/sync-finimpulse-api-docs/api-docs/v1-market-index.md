@@ -1,7 +1,7 @@
 ---
 title: Global Market Index Search API
 created: 2026-09-29
-updated: 2026-11-17
+updated: 2026-11-19
 endpoint: POST v1/market/index
 auth: Bearer Token
 ---
@@ -15,6 +15,13 @@ Returns a search result for global market indices, such as the S&P 500, Dow Jone
 This endpoint allows searching across ~39,000 global market indices, including equity, volatility, currency, and U.S. Treasury yield indices, and returns core identification, closing price, and performance data.
 
 It is possible to control which fields are included in the response through the **select_identifiers** parameter. This reduces response size and is useful when only a subset of data is needed.
+
+## Other Search &amp; Discovery APIs 
+
+For broader asset discovery and search across stocks, ETFs, mutual funds, and indices, see these related endpoints:
+
+- [**Asset Search API**](https://developers.finimpulse.com/v1/search/) — Search and filter assets using market, performance, and fundamental data.
+- [**Lightweight Asset Search API**](https://developers.finimpulse.com/v1/search-lite/) — Find ticker symbols and retrieve essential asset information, current prices, and key performance metrics.
 
 ## Coverage
 

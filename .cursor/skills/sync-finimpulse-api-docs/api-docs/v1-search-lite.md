@@ -1,7 +1,7 @@
 ---
 title: Lightweight Asset Search API for Stocks, ETFs, Mutual Funds &amp; Indices
 created: 2026-06-18
-updated: 2026-11-17
+updated: 2026-12-09
 endpoint: POST v1/search-lite
 auth: Bearer Token
 ---
@@ -14,17 +14,20 @@ Returns a lightweight, cross-asset search result for stocks, ETFs, mutual funds,
 
 This endpoint returns a focused set of core identification, current pricing, and key performance fields for stocks, ETFs (including sector ETFs, e.g., XLK, XLF), mutual funds, and indices. You can limit the returned fields using the **select_identifiers** parameter to reduce response size.
 
-For a comprehensive field set that includes fundamentals, profitability, dividends, technical indicators, and more, use the [Search API](https://developers.finimpulse.com/v1/search/).
+## Other Search &amp; Discovery APIs 
+
+For dedicated market index search and individual asset snapshots, see these related endpoints:
+
+- [**Global Market Index Search API**](https://developers.finimpulse.com/v1/market/index/) — Search global market indices and access closing prices and key performance metrics.
+- [**Lightweight Summary API**](https://developers.finimpulse.com/v1/summary-lite/) — Retrieve essential profile, pricing, and valuation data for a specific stock, ETF, or mutual fund.
 
 ## Coverage
 
-Asset TypesStocks, ETFs, mutual funds, indices Exchanges~108 ([download the full list](https://developers.finimpulse.com/wp-content/uploads/2026/11/exchanges.txt)) Market Regions~60 ([download the full list](https://developers.finimpulse.com/wp-content/uploads/2026/11/market_region_codes.txt)) Listings730,000+
-
-Coverage figures are approximate and may change over time.
+Asset TypesStocks, ETFs, mutual funds, indices Exchanges~108 ([download the full list](https://developers.finimpulse.com/wp-content/uploads/2026/11/exchanges.txt)) Market Regions~60 ([download the full list](https://developers.finimpulse.com/wp-content/uploads/2026/11/market_region_codes.txt)) Listings730,000+Coverage figures are approximate and may change over time.
 
 ## Data Freshness
 
-Price fields are delayed by up to one hour. Other fields are updated as their values change.
+Price fields are updated once per hour. Other fields are updated as their values change.
 
 ## Asset Type Compatibility
 
@@ -402,7 +405,7 @@ req.end();
 ```
 
 
-## Response 
+## Response 
 
 The response contains pagination metadata and a list of matched assets.
 
@@ -426,6 +429,8 @@ Note that the returned fields depend on whether **select_identifiers** is provid
 
 - **symbol**   
      `string` — Asset identifier (ticker symbol).
+- **isin**   
+     `string` — International Securities Identification Number (ISIN).
 - **logo**   
      `string` — URL of the company or fund logo image.
 - **display_name**   
@@ -460,9 +465,9 @@ Note that the returned fields depend on whether **select_identifiers** is provid
 
 
 - **current_price**   
-     `number` — Most recent traded price. May reflect a delay of up to one hour.
+     `number` — Most recent traded price.
 - **current_price_usd**   
-     `number` — Most recent traded price, normalized to USD. May reflect a delay of up to one hour.
+     `number` — Most recent traded price, normalized to USD.
 - **regular_market_price**   
      `number` — Active price during the regular trading session and at market close. For US-listed assets, returns the closing price during pre-market and post-market hours.
 - **regular_market_price_usd**   
@@ -504,8 +509,8 @@ Note that the returned fields depend on whether **select_identifiers** is provid
 ```json
 {
     "result": {
-        "total_count": 179,
-        "search_after_token": "eyJSZXF1ZXN0RGF0YSI6eyJzZWFyY2hfdGV4dCI6Ik5WIiwiaXNfYXV0b2NvbXBsZXRlIjpmYWxzZSwicXVvdGVfdHlwZXMiOlszXSwiaGFzX3B1YmxpY19maW5hbmNpYWxfcmVwb3J0cyI6dHJ1ZSwic3ltYm9scyI6bnVsbCwic2VsZWN0X2lkZW50aWZpZXJzIjpbImRpc3BsYXlfbmFtZSIsInF1b3RlX3R5cGUiLCJleGNoYW5nZSIsImN1cnJlbmN5IiwiY3VycmVudF9wcmljZSIsImFtb3VudF91c2QiLCJvbmVfeWVhcl9yZXR1cm4iLCJzeW1ib2wiXSwicXVlcnkiOnsiZmllbGQiOiJhbW91bnRfdXNkIiwidHlwZSI6Imd0IiwidmFsdWUiOjEwMDAwMDAwMDAwfSwib3JkZXJfYnkiOnsib3JkZXJfZmllbGQiOiJhbW91bnRfdXNkIiwib3JkZXJfdHlwZSI6IkRlc2MiLCJuZXh0Ijp7Im9yZGVyX2ZpZWxkIjoic3ltYm9sIiwib3JkZXJfdHlwZSI6IkFzYyIsIm5leHQiOm51bGx9fSwibGltaXQiOjEwLCJvZmZzZXQiOm51bGwsInVpZCI6bnVsbH0sIlNlYXJjaEFmdGVyRGF0YSI6eyJWZXJzaW9uIjoxLCJTZWFyY2hBZnRlclZhbHVlcyI6eyJhbW91bnRfdXNkIjozMDI4NDA4MDc0MjQuMCwic3ltYm9sIjoiTlZTRUYiLCJyYW5rIjpudWxsfSwiVG9rZW5SZWFsT2Zmc2V0IjoxMCwiVG90YWxDb3VudCI6MTc5fX0=",
+        "total_count": 177,
+        "search_after_token": "eyJSZXF1ZXN0RGF0YSI6eyJzZWFyY2hfdGV4dCI6Ik5WIiwiaXNfYXV0b2NvbXBsZXRlIjpmYWxzZSwicXVvdGVfdHlwZXMiOlszXSwiaGFzX3B1YmxpY19maW5hbmNpYWxfcmVwb3J0cyI6dHJ1ZSwic3ltYm9scyI6bnVsbCwic2VsZWN0X2lkZW50aWZpZXJzIjpbImRpc3BsYXlfbmFtZSIsInF1b3RlX3R5cGUiLCJleGNoYW5nZSIsImN1cnJlbmN5IiwiY3VycmVudF9wcmljZSIsImFtb3VudF91c2QiLCJvbmVfeWVhcl9yZXR1cm4iLCJzeW1ib2wiXSwicXVlcnkiOnsiZmllbGQiOiJhbW91bnRfdXNkIiwidHlwZSI6Imd0IiwidmFsdWUiOjEwMDAwMDAwMDAwfSwib3JkZXJfYnkiOnsib3JkZXJfZmllbGQiOiJhbW91bnRfdXNkIiwib3JkZXJfdHlwZSI6IkRlc2MiLCJuZXh0Ijp7Im9yZGVyX2ZpZWxkIjoic3ltYm9sIiwib3JkZXJfdHlwZSI6IkFzYyIsIm5leHQiOm51bGx9fSwibGltaXQiOjEwLCJvZmZzZXQiOm51bGwsInVpZCI6bnVsbH0sIlNlYXJjaEFmdGVyRGF0YSI6eyJWZXJzaW9uIjoxLCJTZWFyY2hBZnRlclZhbHVlcyI6eyJhbW91bnRfdXNkIjozMDA1MzY2OTI3MzYuMCwic3ltYm9sIjoiTlZTIiwicmFuayI6bnVsbH0sIlRva2VuUmVhbE9mZnNldCI6MTAsIlRvdGFsQ291bnQiOjE3N319",
         "items_count": 10,
         "items": [
             {
@@ -526,9 +531,9 @@ Note that the returned fields depend on whether **select_identifiers** is provid
                 "logo": "https://cdn.finimpulse.com/f9642c01-5bcd-8a22-fb57-d0f7c87c414e",
                 "exchange": "IOB",
                 "currency": "USD",
-                "current_price": 203.27,
-                "amount_usd": 5030485688320,
-                "one_year_return": 0.158
+                "current_price": 154.55,
+                "amount_usd": 3764140638208,
+                "one_year_return": -16.589
             },
             {
                 "symbol": "NVDA",
@@ -537,9 +542,9 @@ Note that the returned fields depend on whether **select_identifiers** is provid
                 "logo": "https://cdn.finimpulse.com/f77c41e6-f5cd-653b-1d73-b179528f1095",
                 "exchange": "NMS",
                 "currency": "USD",
-                "current_price": 208.765,
-                "amount_usd": 4941441662976,
-                "one_year_return": 0.863
+                "current_price": 153.48,
+                "amount_usd": 3645231071232,
+                "one_year_return": -16.762
             },
             {
                 "symbol": "0QB8.IL",
@@ -548,20 +553,9 @@ Note that the returned fields depend on whether **select_identifiers** is provid
                 "logo": "https://cdn.finimpulse.com/29578d2a-162e-ce45-86e4-af4dd41455d3",
                 "exchange": "IOB",
                 "currency": "EUR",
-                "current_price": 1391.4,
-                "amount_usd": 624191106266.2152,
-                "one_year_return": 49.028
-            },
-            {
-                "symbol": "ASMLN.MX",
-                "display_name": null,
-                "quote_type": "stock",
-                "logo": "https://cdn.finimpulse.com/a7f8efa8-c43f-f276-b905-c4499f923715",
-                "exchange": "MEX",
-                "currency": "MXN",
-                "current_price": 30200,
-                "amount_usd": 617417448237.2808,
-                "one_year_return": 52.911
+                "current_price": 1258.5,
+                "amount_usd": 554783880113.8483,
+                "one_year_return": 46.559
             },
             {
                 "symbol": "ASMLA.XC",
@@ -570,9 +564,9 @@ Note that the returned fields depend on whether **select_identifiers** is provid
                 "logo": "https://cdn.finimpulse.com/97e7c12d-a351-ce32-6d52-fcdb08fc08e8",
                 "exchange": "CXE",
                 "currency": "EUR",
-                "current_price": 1411.4,
-                "amount_usd": 616560513024.0197,
-                "one_year_return": 51.292
+                "current_price": 1279,
+                "amount_usd": 547136000601.52216,
+                "one_year_return": 46.935
             },
             {
                 "symbol": "0M42.L",
@@ -581,9 +575,9 @@ Note that the returned fields depend on whether **select_identifiers** is provid
                 "logo": "https://cdn.finimpulse.com/53462fbc-a88b-2768-dc33-6784dad45dc1",
                 "exchange": "LSE",
                 "currency": "USD",
-                "current_price": 1600,
-                "amount_usd": 612351541248,
-                "one_year_return": 43.56
+                "current_price": 1442.99,
+                "amount_usd": 546144845824,
+                "one_year_return": 38.46
             },
             {
                 "symbol": "ASML.VI",
@@ -592,20 +586,20 @@ Note that the returned fields depend on whether **select_identifiers** is provid
                 "logo": "https://cdn.finimpulse.com/94f28daa-f77d-8709-c4dd-31b4c5d0593a",
                 "exchange": "VIE",
                 "currency": "EUR",
-                "current_price": 1409,
-                "amount_usd": 611361160396.7083,
-                "one_year_return": 54.079
+                "current_price": 1261.2,
+                "amount_usd": 540438806843.4936,
+                "one_year_return": 46.371
             },
             {
-                "symbol": "NVS",
-                "display_name": "Novartis",
+                "symbol": "ASMLN.MX",
+                "display_name": null,
                 "quote_type": "stock",
-                "logo": "https://cdn.finimpulse.com/91c0046c-cd13-76ea-cfb3-a364804ae141",
-                "exchange": "NYQ",
-                "currency": "USD",
-                "current_price": 160.34,
-                "amount_usd": 303671771136,
-                "one_year_return": 31.139
+                "logo": "https://cdn.finimpulse.com/a7f8efa8-c43f-f276-b905-c4499f923715",
+                "exchange": "MEX",
+                "currency": "MXN",
+                "current_price": 25140,
+                "amount_usd": 519260585763.1489,
+                "one_year_return": 36.26
             },
             {
                 "symbol": "NVSEF",
@@ -614,9 +608,20 @@ Note that the returned fields depend on whether **select_identifiers** is provid
                 "logo": "https://cdn.finimpulse.com/71e28afd-a0b6-2c83-24ff-3408ca5ccc64",
                 "exchange": "PNK",
                 "currency": "USD",
-                "current_price": 160.35,
-                "amount_usd": 302840807424,
-                "one_year_return": 25.46
+                "current_price": 159.45,
+                "amount_usd": 301141032960,
+                "one_year_return": 20.24
+            },
+            {
+                "symbol": "NVS",
+                "display_name": "Novartis",
+                "quote_type": "stock",
+                "logo": "https://cdn.finimpulse.com/91c0046c-cd13-76ea-cfb3-a364804ae141",
+                "exchange": "NYQ",
+                "currency": "USD",
+                "current_price": 151.91,
+                "amount_usd": 300536692736,
+                "one_year_return": 20.965
             }
         ]
     }
@@ -629,7 +634,7 @@ Note that the returned fields depend on whether **select_identifiers** is provid
 - Prices and market cap are returned in the trading currency specified in **currency**. Fields with the **_usd** suffix are normalized to USD.
 - **regular_market_price_change_percent**, **dividend_yield**, and **one_year_return** are expressed in percentage points (for example, 0.31 = 0.31%).
 
-## Pagination &amp; Limits 
+## Pagination &amp; Limits 
 
 You can control how many records a response returns and page through large result sets using the **limit** and **offset** parameters or the **search_after_token** value.
 
@@ -642,9 +647,7 @@ You can control how many records a response returns and page through large resul
 ## Related APIs
 
 - [Search API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/search/)
-- [Global Market Index Search API ](https://developers.finimpulse.com/v1/market/index/)
 - [Market Price API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/market-price/)
-- [Lightweight Summary API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/summary-lite/)
 - [Company, ETF &amp; Mutual Fund Profile API](https://developers.finimpulse.com/v1/profile/)
 - [Historical Price Data API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/histories/)
 

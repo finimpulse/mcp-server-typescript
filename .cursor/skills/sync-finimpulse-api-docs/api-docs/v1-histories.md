@@ -1,7 +1,7 @@
 ---
 title: Historical Prices API for Stocks, ETFs, Mutual Funds &amp; Indices
 created: 2026-01-28
-updated: 2026-11-17
+updated: 2026-12-10
 endpoint: POST v1/histories
 auth: Bearer Token
 ---
@@ -14,13 +14,19 @@ Returns historical price data for an asset, including dividends, splits, and cap
 
 This endpoint returns historical price data for stocks, ETFs, mutual funds, and indices, along with dividends, stock splits, and capital gains where available. It is a configurable endpoint that lets you control the date range, interval (from daily to yearly), and included record types, and optionally convert all values to USD.
 
+## Other Price &amp; Exchange Rate APIs 
+
+For current market prices, global market index discovery, and historical currency exchange rates, see these related endpoints:
+
+- [**Market Price API**](https://developers.finimpulse.com/v1/market-price/) — Retrieve current price snapshots, trading session prices, and volume data for stocks, ETFs, and mutual funds.
+- [**Global Market Index Search API**](https://developers.finimpulse.com/v1/market/index/) — Find global market indices and retrieve their identifiers, closing prices, and performance metrics.
+- [**Historical Forex Rates API**](https://developers.finimpulse.com/v1/histories/currencies/) — Retrieve historical OHLC exchange rates for currency pairs across configurable date ranges and intervals.
+
 ## Coverage
 
-Asset TypesStocks, ETFs, mutual funds, indicesMarket Regions~60Listings730,000+Historical Depth1970 to presentIntervalsDaily, weekly, monthly, quarterly, semiannual, yearly
+Asset TypesStocks, ETFs, mutual funds, indicesMarket Regions~60Listings730,000+Historical Depth1970 to presentIntervalsDaily, weekly, monthly, quarterly, semiannual, yearlyCoverage figures are approximate and may change over time.
 
-Coverage figures are approximate and may change over time.
-
-## Data Freshness 
+## Data Freshness 
 
 Historical data is updated once a day with records for the previous trading day.
 
@@ -31,6 +37,16 @@ The Historical Price Data API works across stocks, ETFs, mutual funds, and indic
 - **ETFs**: historical prices, dividends, splits, and capital gains (only for some ETFs, depending on their distribution history).
 - **Mutual Funds**: historical prices, dividends, splits, and capital gains (only for some funds, depending on their distribution history).
 - **Indices**: historical prices only.
+
+### Mutual Fund Historical Data
+
+For **quote_type=mutualfund**, historical prices represent fund NAV values rather than exchange-traded prices:
+
+- [**close**](https://developers.finimpulse.com/v1/histories/#api-response-close) — reported NAV per share.
+- [**adj_close**](https://developers.finimpulse.com/v1/histories/#api-response-adj_close) — adjusted NAV value, if provided by the data source.
+- [**open**](https://developers.finimpulse.com/v1/histories/#api-response-open), [**high**](https://developers.finimpulse.com/v1/histories/#api-response-high), [**low**](https://developers.finimpulse.com/v1/histories/#api-response-low) — repeat the close value and do not represent intraday trading prices.
+- [**date**](https://developers.finimpulse.com/v1/histories/#api-response-date) — NAV valuation date.
+- [**currency**](https://developers.finimpulse.com/v1/histories/#api-response-currency) — currency of the historical values, available in meta.
 
 ## USD Normalization
 By default, all currency-denominated fields are returned in the asset's native currency. For assets quoted in currencies other than USD, you can set **use_usd** to true to convert these values to USD.
@@ -56,7 +72,7 @@ When **“use_usd”: true** is set, each value is converted at the historical e
 **POST** `v1/histories` 
 
 - **symbol**   
-     `string` *(required)* — Asset identifier (ticker symbol). Not required when `search_after_token` is provided.
+     `string` *(conditionally required)* — Asset identifier (ticker symbol).
 - **types**   
      `array` *(optional)* — Record types to include. **Supported values:**
     - `historical_price`
@@ -322,7 +338,7 @@ The response contains asset metadata, pagination fields, and a list of history r
 - **quote_type**   
      `string` — Asset class identifier (stock, etf, mutualfund, index, sector). **Note**: sector is returned for sector ETFs (XLK, XLF, XLV, XLY, XLP, XLC, XLI, XLE, XLB, XLRE, XLU).
 - **currency**   
-     `string` — Trading currency.
+     `string` — Trading currency. For mutual funds, the currency in which NAV is reported.
 - **time_offset**   
      `integer` — Exchange time offset in seconds.
 - **exchange_timezone_name**   
@@ -354,17 +370,17 @@ The response contains asset metadata, pagination fields, and a list of history r
 - **type**   
      `string` — Record type (historical_price).
 - **date**   
-     `string` — Record date (YYYY-MM-DD).
+     `string` — Record date (YYYY-MM-DD). For mutual funds, the NAV valuation date.
 - **open**   
-     `number` — Market open price for the interval.
+     `number` — Market open price for the interval. For mutual funds, equals close.
 - **high**   
-     `number` — Highest price for the interval.
+     `number` — Highest price for the interval. For mutual funds, equals close.
 - **low**   
-     `number` — Lowest price for the interval.
+     `number` — Lowest price for the interval. For mutual funds, equals close.
 - **close**   
-     `number` — Close price for the interval.
+     `number` — Close price for the interval. For mutual funds, the reported NAV per share.
 - **adj_close**   
-     `number` — Adjusted close price for the interval.
+     `number` — Adjusted close price for the interval. For mutual funds, the adjusted NAV value.
 - **volume**   
      `number` — Trading volume for the interval.
 
@@ -480,12 +496,12 @@ The response contains asset metadata, pagination fields, and a list of history r
 ```
 
 
-## Units and Formats 
+## Units and Formats 
 
 - Currency-denominated fields (**open**, **high**, **low**, **close**, **adj_close**, **amount**) are expressed in the currency indicated by the currency field.
 - For indices, **open**, **high**, **low**, **close**, and **adj_close** contain index values in points. The **currency** field shows the currency in which the index is calculated.
 
-## Pagination &amp; Limits 
+## Pagination &amp; Limits 
 
 You can control how many records a response returns and page through large result sets using the **limit** and **offset** parameters or the **search_after_token** value.
 
@@ -494,11 +510,9 @@ You can control how many records a response returns and page through large resul
 - To retrieve all matching records, increase **offset** by the **limit** value until **offset** + **items_count** reaches **total_count**.
 - Alternatively, pass the **search_after_token** value from the previous response in the next request to fetch the following page. Pass **limit** with each request, because the token does not store the page size. Other request parameters do not need to be repeated.
 
-## Related APIs 
+## Related APIs 
 
-- [](https://developers.finimpulse.com/v1/search/)[Search API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/search/)
-- [Global Market Index Search API](https://developers.finimpulse.com/v1/market/index/)
-- [Market Price API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/market-price/)
+- [Search API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/search/)
 - [Summary Data API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/summary/)
 - [Statistics API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/statistics/general/)
 - [Stock Financial Metrics &amp; Dividends API](https://developers.finimpulse.com/v1/metrics/)
@@ -506,7 +520,7 @@ You can control how many records a response returns and page through large resul
 - [Corporate Earnings &amp; IPO Calendar API](https://developers.finimpulse.com/v1/events/tickers/)
 - [Macroeconomic Release Calendar API](https://developers.finimpulse.com/v1/market/calendars/)
 
-## Build with this API 
+## Build with this API 
 
 - [Build Historical Price Charts Using Historical Prices API](https://finimpulse.com/rest-api-use-cases/historical-prices-api/)
 

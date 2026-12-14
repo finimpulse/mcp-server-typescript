@@ -1,7 +1,7 @@
 ---
 title: Analyst Upgrades, Downgrades &amp; Price Target Changes API
 created: 2026-03-04
-updated: 2026-11-05
+updated: 2026-11-30
 endpoint: POST v1/analysis/upgrades-downgrades
 auth: Bearer Token
 ---
@@ -10,9 +10,18 @@ auth: Bearer Token
 
 Returns a feed of analyst rating actions for a ticker, including upgrades/downgrades (rating changes), reiterations, and price target changes.
 
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
+
 This endpoint is typically used to power an **Upgrades &amp; Downgrades** table in the Analysis module.
 
 Analyst estimates, ratings, and price targets are sourced from third parties and provided for informational purposes only. FinImpulse does not guarantee their accuracy and does not present them as its own investment recommendations.
+
+## Other Analyst &amp; Earnings Data APIs
+
+For historical recommendation distributions and earnings estimates, see these related endpoints:
+
+- [**Analyst Recommendations API**](https://developers.finimpulse.com/v1/analysis/recommendations/) — Track historical recommendation distributions across Strong Buy, Buy, Hold, Sell, and Strong Sell categories.
+- [**Earnings &amp; Analyst Estimates API**](https://developers.finimpulse.com/v1/analysis/earnings/) — Retrieve earnings forecasts, reported EPS, estimate revisions, and revenue growth metrics.
 
 ## Data Freshness
 
@@ -41,7 +50,9 @@ Analyst data is refreshed daily.
 - **end_date**   
      `string` *(optional)* — End of the date range filter (YYYY-MM-DD).
 - **limit**   
-     `integer` *(optional)* — Maximum number of matched items returned (user-defined).
+     `integer` *(optional)* — Maximum number of matched items returned (user-defined). 
+    - Default: 100
+    - Maximum: 1000
 - **offset**   
      `integer` *(optional)* — Pagination offset (0-based).
 - **filters**   
@@ -100,12 +111,6 @@ curl --location "https://api.finimpulse.com/v1/analysis/upgrades-downgrades" \
               "prior_price_target",
               "=",
               330
-          ],
-          "and",
-          [
-              "firm",
-              "<>",
-              "Wedbush"
           ]
       ],
       "sort_by": [
@@ -141,12 +146,6 @@ var json = @"{
             ""prior_price_target"",
             ""="",
             330
-        ],
-        ""and"",
-        [
-            ""firm"",
-            ""<>"",
-            ""Wedbush""
         ]
     ],
     ""sort_by"": [
@@ -189,12 +188,6 @@ curl_setopt_array($curl, [
           "prior_price_target",
           "=",
           330
-        ],
-        "and",
-        [
-          "firm",
-          "<>",
-          "Wedbush"
         ]
       ],
       "sort_by" => [
@@ -235,12 +228,6 @@ data = {
             "prior_price_target",
             "=",
             330
-        ],
-        "and",
-        [
-            "firm",
-            "<>",
-            "Wedbush"
         ]
     ],
     "sort_by": [
@@ -277,12 +264,6 @@ const data = JSON.stringify({
             "prior_price_target",
             "=",
             330
-        ],
-        "and",
-        [
-            "firm",
-            "<>",
-            "Wedbush"
         ]
     ],
     "sort_by": [
@@ -362,7 +343,7 @@ The response contains pagination fields and a list of analyst action records.
         "items": [
             {
                 "grade_date": "2026-01-20T17:58:17Z",
-                "firm": "Citigroup",
+                "firm": "example 1",
                 "to_grade": "Buy",
                 "from_grade": "Buy",
                 "action": "main",
@@ -372,7 +353,7 @@ The response contains pagination fields and a list of analyst action records.
             },
             {
                 "grade_date": "2026-01-20T12:22:33Z",
-                "firm": "Evercore ISI Group",
+                "firm": "example 2",
                 "to_grade": "Outperform",
                 "from_grade": "Outperform",
                 "action": "reit",
@@ -384,3 +365,11 @@ The response contains pagination fields and a list of analyst action records.
     }
 }
 ```
+
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

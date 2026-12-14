@@ -5,5 +5,5 @@ import {HoldingsHistoryDatesInput} from './schema.js';
 
 export async function holdingsHistoryDatesHandler(input: HoldingsHistoryDatesInput, client: ApiClient): Promise<CallToolResult> {
 	const {symbol, ...body} = input;
-	return client.request<HoldingsHistoryDatesResponse>(`/v1/holdings/history/dates/${encodeURIComponent(symbol)}`, 'POST', body);
+	return client.request<HoldingsHistoryDatesResponse>(`/v1/holdings/history/dates/${encodeURIComponent(symbol)}`, 'POST', body, false, 'v1/holdings/history/dates');
 }

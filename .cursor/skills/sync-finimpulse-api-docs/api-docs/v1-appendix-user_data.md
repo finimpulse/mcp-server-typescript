@@ -1,20 +1,18 @@
 ---
-title: User Account &amp; API Balance Data
+title: User Account &amp; Plan Data
 created: 2026-04-16
-updated: 2026-10-09
+updated: 2026-11-20
 endpoint: GET v1/appendix/user_data
 auth: Bearer Token
 ---
 
-# User Account &amp; API Balance Data
+# User Account &amp; Plan Data
 
-Returns the user's account email, API token name, and current balance.
+Returns account details for the authenticated user, including the current plan, monthly request quota, rate limit, and extra usage status. 
 
-The user data endpoint returns account information for the authenticated user: the account email, the name of the API token used in the request, and the current balance.
+The user data endpoint returns information about the account that owns the API token used in the request. Requests to this endpoint are free and do not count toward your monthly allowance.
 
-Use this endpoint to verify the active token or check the remaining balance before making paid requests. To view your API activity and request history in the web app, see the [Usage page guide](https://finimpulse.com/help/api-usage/).
-
-This endpoint has no associated cost and **does not affect the account balance**.
+Use this endpoint to check the remaining requests for the current billing period, monitor extra usage, or verify which token is being used. To view your API activity in the web app, see the [Usage History page guide](https://finimpulse.com/help/api-usage/).
 
 ## Request
 
@@ -110,12 +108,66 @@ req.end();
 
 ## Response
 
+### Account
+
+
 - **account**   
      `string` — Email address associated with the user account.
 - **token**   
-     `string` — Name of the API token used in the request. Returns the token name for user-created tokens, or `default` when the default token is used.
+     `string` — Name of the API token used in the request. Returns `default` when the default token is used.
 - **balance**   
      `number` — Current account balance in USD.
+- **billing_mode**   
+     `string` — Billing model of the account (e.g., subscription).
+
+
+### Plan
+
+
+- **plan_data**   
+     `object` — Current plan details.
+- **name**   
+     `string` — Plan name.
+- **slug**   
+     `string` — Plan identifier.
+- **rate_limit_per_minute**   
+     `integer` — Maximum number of requests allowed per minute on the plan.
+
+
+### Monthly Quota
+
+
+- **quota**   
+     `object` — Monthly request allowance for the current billing period.
+- **limit**   
+     `integer` — Number of requests included in the monthly allowance.
+- **used**   
+     `integer` — Number of requests used in the current billing period.
+- **remaining**   
+     `integer` — Number of requests remaining in the current billing period.
+- **window_start**   
+     `string` — Start of the current billing period (ISO 8601).
+- **reset_at**   
+     `string` — Date and time when the allowance renews (ISO 8601).
+
+
+### Extra Usage
+
+
+- **extra_usage**   
+     `object` — Extra usage settings and usage for the current billing period.
+- **supported**   
+     `boolean` — Whether extra usage is available on the current plan.
+- **enabled**   
+     `boolean` — Whether extra usage is enabled.
+- **blocked_reason**   
+     `string or null` — Reason why extra requests are blocked. `null` if they are not blocked.
+- **price_per_1000**   
+     `number` — Price per 1,000 extra requests, in USD.
+- **used_requests**   
+     `integer` — Number of extra requests used in the current billing period.
+- **estimated_cost_usd**   
+     `number` — Estimated cost of extra usage for the current billing period, in USD.
 
 
 ### Example Response
@@ -123,17 +175,41 @@ req.end();
 
 ```json
 {
-    "task_id": "e61c8446-d55f-44d2-ab43-60589f551d01",
-    "status_code": 20000,
-    "status_message": "OK",
-    "cost": 0,
-    "data": [],
-    "result": [
         {
             "account": "example@mail.com",
             "token": "<default>",
-            "balance": 50
+            "balance": 0,
+            "billing_mode": "subscription",
+            "plan_data": {
+                "name": "Professional Annual",
+                "slug": "api-professional-annual",
+                "rate_limit_per_minute": 1000
+            },
+            "quota": {
+                "limit": 1000000,
+                "used": 96,
+                "remaining": 999904,
+                "window_start": "2026-11-12T14:48:37Z",
+                "reset_at": "2026-12-12T14:48:37Z"
+            },
+            "extra_usage": {
+                "supported": true,
+                "enabled": true,
+                "blocked_reason": null,
+                "price_per_1000": 0.99,
+                "used_requests": 0,
+                "estimated_cost_usd": 0
+            }
         }
     ]
 }
 ```
+
+
+## Related Resources
+
+- [FinImpulse API Introduction](https://developers.finimpulse.com/intro/)
+- [API Authentication](https://developers.finimpulse.com/authentication/)
+- [API Dashboard](https://developers.finimpulse.com/api-dashboard/)
+- [API Errors &amp; Status Codes](https://developers.finimpulse.com/errors/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

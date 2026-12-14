@@ -1,7 +1,7 @@
 ---
 title: Financial Metrics &amp; Dividends API
 created: 2026-06-18
-updated: 2026-11-17
+updated: 2026-11-19
 endpoint: POST v1/metrics
 auth: Bearer Token
 ---
@@ -13,6 +13,13 @@ Returns dividend, performance, technical, profitability, growth, and risk metric
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 This endpoint retrieves a focused set of financial and market metrics for a single asset, including dividends, historical returns, technical indicators, and key profitability, growth, and risk measures.
+
+## Other Financial Statements &amp; Valuation APIs
+
+For historical valuation multiples and detailed financial statement data, see these related endpoints:
+
+- [**Historical Valuation Metrics API**](https://developers.finimpulse.com/v1/financials/valuation_measures/) — Retrieve valuation ratios such as P/E, P/B, and EV/EBITDA across annual, quarterly, and trailing reporting periods.
+- [**Income Statements API**](https://developers.finimpulse.com/v1/financials/income_statement/) — Access detailed revenue, expenses, net income, and profitability data for historical financial analysis.
 
 ## Coverage
 

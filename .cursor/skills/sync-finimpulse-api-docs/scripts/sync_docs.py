@@ -18,12 +18,17 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 DOCS_DIR = SKILL_DIR / "api-docs"
 REPO_ROOT = SKILL_DIR.parents[2]
 TOOLS_DIR = REPO_ROOT / "src" / "tools"
+DOCS_PAGES_FILE = REPO_ROOT / "src" / "http" / "docs-pages.ts"
 
 # Doc pages that describe an endpoint but are not worth exposing as MCP tools.
 SKIP_ENDPOINT_PATHS = {
     "errors",
     "appendix/user_data",
 }
+
+# Level-2 headings the get_api_docs tool (src/http/docs.ts) cuts sections by.
+RESPONSE_HEADING = "Response"
+UNITS_HEADING = "Units and Formats"
 
 # The docs site occasionally contains Cyrillic look-alike letters inside English words.
 HOMOGLYPHS = str.maketrans(
@@ -84,14 +89,18 @@ def normalize_path(path: str) -> str:
 def read_doc_endpoints() -> tuple[list[dict], list[str]]:
     endpoints, no_endpoint = [], []
     for doc in sorted(DOCS_DIR.glob("*.md")):
-        m = re.search(r"^endpoint:\s*(\S+)\s+(\S+)", doc.read_text(), re.MULTILINE)
+        text = doc.read_text()
+        m = re.search(r"^endpoint:\s*(\S+)\s+(\S+)", text, re.MULTILINE)
         if not m:
             no_endpoint.append(doc.stem)
             continue
+        headings = {h.strip().replace("&amp;", "&") for h in re.findall(r"^## (.+)$", text, re.MULTILINE)}
         endpoints.append({
             "slug": doc.stem,
             "endpoint": f"{m.group(1)} {m.group(2)}",
             "path": normalize_path(m.group(2)),
+            "has_response": RESPONSE_HEADING in headings,
+            "has_units": UNITS_HEADING in headings,
         })
     return endpoints, no_endpoint
 
@@ -103,6 +112,12 @@ def read_implemented() -> dict[str, str]:
         for url in re.findall(r"\.request<[^>]*>\(\s*[`'\"](/v1/[^`'\"]+)", handler.read_text()):
             implemented[normalize_path(url)] = str(handler.relative_to(REPO_ROOT))
     return implemented
+
+
+def read_docs_pages() -> dict[str, bool]:
+    """Map normalized API path -> units flag, taken from TOOL_DOCS_PAGES in src/http/docs-pages.ts."""
+    entries = re.findall(r"\{tool: '\w+', path: '([^']+)'(, units: true)?\}", DOCS_PAGES_FILE.read_text())
+    return {normalize_path(path): bool(units) for path, units in entries}
 
 
 def build_manifest() -> dict:
@@ -119,6 +134,15 @@ def build_manifest() -> dict:
         else:
             missing.append({"slug": e["slug"], "endpoint": e["endpoint"]})
 
+    no_response = [e["slug"] for e in endpoints if not e["has_response"] and e["path"] not in SKIP_ENDPOINT_PATHS]
+    no_units = [e["slug"] for e in endpoints if not e["has_units"]]
+
+    # TOOL_DOCS_PAGES drives the units note in responses and the tool names in get_api_docs.
+    docs_pages = read_docs_pages()
+    docs_pages_missing = sorted(p for p in implemented if p not in docs_pages)
+    units_note_missing = [e["slug"] for e in endpoints if e["has_units"] and docs_pages.get(e["path"]) is False]
+    units_note_stale = [e["slug"] for e in endpoints if not e["has_units"] and docs_pages.get(e["path"])]
+
     orphaned = [
         {"path": p, "handler": h}
         for p, h in sorted(implemented.items())
@@ -132,11 +156,21 @@ def build_manifest() -> dict:
             "missing": len(missing),
             "skipped": len(skipped),
             "orphaned_tools": len(orphaned),
+            "no_response_section": len(no_response),
+            "no_units_section": len(no_units),
+            "docs_pages_missing": len(docs_pages_missing),
+            "units_note_missing": len(units_note_missing),
+            "units_note_stale": len(units_note_stale),
         },
         "missing": missing,
         "orphaned_tools": orphaned,
         "skipped": skipped,
         "no_endpoint_pages": no_endpoint,
+        "no_response_section": no_response,
+        "no_units_section": no_units,
+        "docs_pages_missing": docs_pages_missing,
+        "units_note_missing": units_note_missing,
+        "units_note_stale": units_note_stale,
         "implemented": sorted(covered),
     }
 
@@ -157,6 +191,14 @@ def main() -> None:
         print(f"  missing:  {m['endpoint']}  ({m['slug']}.md)")
     for o in manifest["orphaned_tools"]:
         print(f"  orphaned: {o['path']}  ({o['handler']})")
+    for slug in manifest["no_response_section"]:
+        print(f"  no '## {RESPONSE_HEADING}' heading: {slug}.md  (get_api_docs cannot cut the response section)")
+    for path in manifest["docs_pages_missing"]:
+        print(f"  not in TOOL_DOCS_PAGES: {path}  (add the tool to src/http/docs-pages.ts)")
+    for slug in manifest["units_note_missing"]:
+        print(f"  units section added: {slug}.md  (set units: true in src/http/docs-pages.ts)")
+    for slug in manifest["units_note_stale"]:
+        print(f"  units section removed: {slug}.md  (drop units: true in src/http/docs-pages.ts)")
 
 
 if __name__ == "__main__":

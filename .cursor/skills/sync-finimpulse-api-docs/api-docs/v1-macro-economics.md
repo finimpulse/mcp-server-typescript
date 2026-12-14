@@ -1,7 +1,7 @@
 ---
 title: Macroeconomic Indicators API by Country
 created: 2026-09-29
-updated: 2026-11-17
+updated: 2026-11-19
 endpoint: POST v1/macro-economics
 auth: Bearer Token
 ---
@@ -13,6 +13,12 @@ Returns annual macroeconomic indicators by country, including GDP, inflation, em
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
 This endpoint provides country-level macroeconomic data from 1970 to the current year. Each record covers one country for one calendar year and contains 38 indicators grouped by category.
+
+## Other Macroeconomic Data APIs
+
+For scheduled economic releases and recently reported indicator values, see this related endpoint:
+
+- [**Macroeconomic Release Calendar API**](https://developers.finimpulse.com/v1/market/calendars/) — Track upcoming and recent economic releases, including CPI, GDP, employment, and interest rate indicators, with release dates, actual values, and previous reported figures.
 
 ## Coverage
 
@@ -515,7 +521,6 @@ You can control how many records a response returns and page through large resul
 
 ## Related APIs
 
-- [Macroeconomic Release Calendar API](https://developers.finimpulse.com/v1/market/calendars/)
 - [Global Market Index Search API](https://developers.finimpulse.com/v1/market/index/)
 - [Search API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/search/)
 - [Historical Price Data API](https://developers.finimpulse.com/v1/histories/)

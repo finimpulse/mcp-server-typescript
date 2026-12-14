@@ -1,7 +1,7 @@
 ---
 title: Institutional &amp; Insider Ownership API for Stocks
 created: 2026-01-13
-updated: 2026-11-03
+updated: 2026-11-19
 endpoint: POST v1/holders/general
 auth: Bearer Token
 ---
@@ -10,9 +10,20 @@ auth: Bearer Token
 
 Returns a high-level ownership snapshot for an asset, focused on institutional and insider holdings where available.
 
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
+
 This endpoint is primarily relevant for **stocks** and returns insider and institutional ownership percentages, the number of institutions, and aggregated insider transaction flow metrics.
 
 For **ETFs** and **mutual funds**, most ownership fields are not applicable and are returned as *null*.
+
+## Other Ownership &amp; Insider Data APIs
+
+For detailed institutional holdings, fund ownership, and insider activity, see these related endpoints:
+
+- [**Institutional Holders API**](https://developers.finimpulse.com/v1/holders/institutional/) — Retrieve institutional holders of a stock, including reported positions, ownership percentages, and estimated values.
+- [**Mutual Fund &amp; ETF Holders API**](https://developers.finimpulse.com/v1/holders/mutual-funds/) — Identify mutual funds and ETFs holding a particular stock, including position sizes and ownership percentages.
+- [**Insider Roster &amp; Activity API**](https://developers.finimpulse.com/v1/holders/insiders/) — Access recent insider activity, reported positions, and insider roles.
+- [**Insider Transactions API**](https://developers.finimpulse.com/v1/holders/insiders-transactions/) — Retrieve detailed insider transaction histories, including share counts, transaction values, and ownership details.
 
 ## When to Use This Endpoint
 - Display a quick ownership snapshot on an equity profile page.
@@ -196,3 +207,10 @@ Returns a single object with the ownership summary fields.
 ## Notes
 - Percent values are returned as fractions (e.g., 0.69359 = 69.359%).
 - Full definitions are maintained in the [**Glossary**](https://finimpulse.com/glossary/).
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

@@ -1,7 +1,7 @@
 ---
 title: Financial Data API Authentication
 created: 2026-01-28
-updated: 2026-10-09
+updated: 2026-11-20
 ---
 
 # Financial Data API Authentication
@@ -14,7 +14,7 @@ Note that all requests must include a valid token. Otherwise, they will be rejec
 
 ## Obtaining the Token
 
-To get your token, you need to [create an account with FinImpulse](https://app.finimpulse.com/auth/register). After logging in, you can view or create a personal token in the **API Settings**. Make sure to copy and securely store your token immediately.
+To get your token, you need to [create an account with FinImpulse](https://app.finimpulse.com/auth/register). After logging in, you can view or create a personal token in the ****API Keys****. Make sure to copy and securely store your token immediately.
 
 Each token is unique and should be kept **confidential**, as anyone with access to it can make requests on your behalf.
 
@@ -29,3 +29,9 @@ Authorization: Bearer <API_token>
 ```
 
 Any HTTP client can use this token by including the header, including tools like Postman and curl, as well as code written in Python, JavaScript, and other languages.
+
+## Related Resources
+
+- [FinImpulse API Introduction](https://developers.finimpulse.com/intro/)
+- [API Dashboard](https://developers.finimpulse.com/api-dashboard/)
+- [API Errors &amp; Status Codes](https://developers.finimpulse.com/errors/)

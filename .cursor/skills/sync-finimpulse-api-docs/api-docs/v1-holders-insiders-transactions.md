@@ -1,7 +1,7 @@
 ---
 title: Insider Transactions API for Stocks
 created: 2026-01-13
-updated: 2026-11-17
+updated: 2026-11-30
 endpoint: POST v1/holders/insiders-transactions
 auth: Bearer Token
 ---
@@ -9,6 +9,8 @@ auth: Bearer Token
 # Insider Transactions API for Stocks
 
 Provides transaction-level data and is more granular than /holders/insiders.
+
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
 This endpoint returns a detailed, paginated list of insider transactions for a stock, including transaction descriptions, share counts, values, filer identity, and ownership type.
 
@@ -23,6 +25,13 @@ It is **stock-centric**, so for **ETFs** and **mutual funds** the endpoint retur
 ```
 
 This behavior is expected.
+
+## Other Ownership &amp; Insider Data APIs
+
+For insider activity summaries and detailed SEC Form 4 disclosures, see these related endpoints:
+
+- [**Insider Roster &amp; Activity API**](https://developers.finimpulse.com/v1/holders/insiders/) — Access recent insider actions, reported positions, and insider roles.
+- [**SEC Form 4 Insider Transactions API**](https://developers.finimpulse.com/v1/sec-filings/insider-transactions/) — Retrieve transaction and holding records from individual SEC Form 4 and Form 4/A filings, including transaction codes and ownership details.
 
 ## When to Use This Endpoint
 - Display a full insider trading history for a stock.
@@ -39,7 +48,9 @@ This behavior is expected.
 - **offset**   
      `integer` *(optional)* — Pagination offset (0-based).
 - **limit**   
-     `integer` *(optional)* — Maximum number of matched transaction records returned (user-defined).
+     `integer` *(optional)* — Maximum number of matched items returned (user-defined). 
+    - Default: 100
+    - Maximum: 1000
 - **filters**   
      `array` *(optional)* — Optional filter expressions. Each filter condition is defined as `[field, operator, value]`. Conditions can be combined using the logical operators `and`, `or`, and `not`. **Supported operators:** *Any field type (numbers, strings, booleans, dates):*
     - `=` - equals
@@ -342,3 +353,10 @@ Returns pagination metadata and an array of insider transaction records.
 - A single insider may have multiple transaction records across time.
 - The same insider can appear with both **Direct (D)** and **Indirect (I)** ownership types.
 - Dates reflect filing timelines and may differ slightly from execution dates.
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

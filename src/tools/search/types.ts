@@ -1,5 +1,6 @@
 interface SearchItem {
 	symbol: string;
+	isin: string;
 	display_name: string;
 	short_name: string;
 	long_name: string;

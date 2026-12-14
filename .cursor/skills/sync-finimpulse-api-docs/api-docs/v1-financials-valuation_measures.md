@@ -1,7 +1,7 @@
 ---
 title: Historical Valuation Metrics API
 created: 2026-01-23
-updated: 2026-11-17
+updated: 2026-11-19
 endpoint: POST v1/financials/valuation_measures
 auth: Bearer Token
 ---
@@ -10,9 +10,18 @@ auth: Bearer Token
 
 Provides key Valuation Measures for stocks and some funds, including P/E, EV/EBITDA, P/B, etc.
 
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
+
 This endpoint returns company valuation multiples derived from market price and financial statement data.
 
 Financial statements data covers over 85,000 tickers. Coverage starts from **September 30, 2021**, subject to availability per company. The full list of covered symbols is available for download [here](https://developers.finimpulse.com/wp-content/uploads/2026/06/tickers_with_financials.csv).
+
+## Other Financial Statements &amp; Valuation APIs
+
+For underlying financial results and additional profitability, growth, and dividend metrics, see these related endpoints:
+
+- [**Income Statements API**](https://developers.finimpulse.com/v1/financials/income_statement/) — Retrieve historical revenue, earnings, expenses, and profitability data across reporting periods.
+- [**Financial Metrics &amp; Dividends API**](https://developers.finimpulse.com/v1/metrics/) — Access dividend yields, profitability and growth metrics, historical returns, and risk indicators.
 
 ## When to Use This Endpoint
 - Populate the “Valuation Measures” section of the Financials views.
@@ -535,3 +544,11 @@ The response is a single object containing metadata and an ***items*** array of 
     }
 }
 ```
+
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

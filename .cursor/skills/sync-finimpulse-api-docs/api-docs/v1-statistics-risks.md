@@ -1,7 +1,7 @@
 ---
 title: Risk &amp; Risk-Adjusted Performance Metrics API
 created: 2025-12-15
-updated: 2026-11-05
+updated: 2026-11-30
 endpoint: POST v1/statistics/risks
 auth: Bearer Token
 ---
@@ -10,10 +10,19 @@ auth: Bearer Token
 
 Returns risk and risk-adjusted performance metrics for an asset across standardized time horizons.
 
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
+
 The returned dataset depends on the asset type and the availability of benchmark-based risk data.
 
 - For **mutual funds**, all risk and risk-adjusted performance metrics are available.
 - For **Stocks** and **ETFs**, the response may be empty if risk metrics are not available for the requested asset. In this case, the total count will be **zero**, and the list of items will be **empty**.
+
+## Other Statistics, Performance &amp; Risk APIs
+
+For broader asset statistics and historical fund returns, see these related endpoints:
+
+- [**Statistics API for Stocks, ETFs &amp; Mutual Funds**](https://developers.finimpulse.com/v1/statistics/general/) — Retrieve consolidated asset statistics, including market prices, valuation metrics, dividends, and trailing performance indicators.
+- [**Annual Returns API for ETFs &amp; Mutual Funds**](https://developers.finimpulse.com/v1/statistics/annual-returns/) — Access historical annual and quarterly fund returns, including category-level comparisons where available.
 
 ## When to Use This Endpoint
 - Analyze the risk-adjusted performance of mutual funds.
@@ -27,7 +36,9 @@ The returned dataset depends on the asset type and the availability of benchmark
 - **symbol**   
      `string` *(required)* — Asset identifier (ticker symbol).
 - **limit**   
-     `integer` *(optional)* — Maximum number of matched items returned (user-defined).
+     `integer` *(optional)* — Maximum number of matched items returned (user-defined). 
+    - Default: 100
+    - Maximum: 1000
 - **offset**   
      `integer` *(optional)* — Pagination offset (0-based).
 - **filters**   
@@ -380,3 +391,10 @@ Each item represents a standardized time horizon and its corresponding risk metr
 - Time horizons are standardized and do not represent calendar years.
 - Risk metrics are calculated using benchmark-based models where applicable.
 - Field availability and calculation logic may vary by asset class.
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

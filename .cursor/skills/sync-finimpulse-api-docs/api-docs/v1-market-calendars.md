@@ -1,7 +1,7 @@
 ---
 title: Macroeconomic Release Calendar API
 created: 2026-09-29
-updated: 2026-11-17
+updated: 2026-11-19
 endpoint: POST v1/market/calendars
 auth: Bearer Token
 ---
@@ -13,6 +13,12 @@ Returns scheduled macroeconomic events, indicators, and data releases for countr
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
 This endpoint provides scheduled macroeconomic data releases for 71 countries and the euro area, covering recent releases and upcoming events for approximately the next 30 days. Each record covers one indicator release for one country and contains the release date and time, the reference period, and the actual, prior, and originally reported values.
+
+## Other News, Event &amp; Calendar APIs
+
+For historical country-level economic indicators that complement scheduled macroeconomic releases, see this related endpoint:
+
+- [**Country Macroeconomic Indicators API**](https://developers.finimpulse.com/v1/macro-economics/) — Retrieve annual GDP, inflation, employment, interest rates, trade, and government finance indicators by country.
 
 ## Coverage
 
@@ -479,7 +485,6 @@ You can control how many records a response returns and page through large resul
 
 ## Related APIs
 
-- [Country Macroeconomic Indicators API](https://developers.finimpulse.com/v1/macro-economics/)
 - [Corporate Earnings &amp; IPO Calendar API](https://developers.finimpulse.com/v1/events/tickers/)
 
 ## Related Resources

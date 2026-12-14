@@ -264,7 +264,7 @@ For clients that support stdio only, configure the client to launch the server w
 
 ## Available Tools
 
-The server exposes 39 tools across 11 functional groups.
+The server exposes 40 tools across 12 functional groups.
 
 ### Search & Discovery
 
@@ -359,6 +359,14 @@ The server exposes 39 tools across 11 functional groups.
 | Tool | Description |
 |------|-------------|
 | `get_macro_economics` | Annual country-level macroeconomic indicators (GDP, inflation, rates, trade, government finances). Source: OECD. |
+
+### API Documentation
+
+| Tool | Description |
+|------|-------------|
+| `get_api_docs` | FinImpulse API documentation from [developers.finimpulse.com](https://developers.finimpulse.com) as markdown: units (fraction vs percent), field meanings, request parameters. Lists all documented pages with the tool that calls each one when called without an endpoint. Does not use API quota or a token. |
+
+Units differ between endpoints (for example, `dividend_yield` is a fraction in `get_summary` and a percent in `get_metrics`). Responses of endpoints whose docs page has a "Units and Formats" section (`get_summary`, `get_summary_lite`, `get_metrics`, `get_search`, `get_search_lite`, `get_profile`, `get_histories`, `get_sec_filings_insider_transactions`) therefore end with a short note that names the docs page and asks the model to check units with `get_api_docs` before stating percentages or ratios. Validation errors point to the request parameters section of the docs page in the same way.
 
 ## Configuration
 

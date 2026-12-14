@@ -1,7 +1,7 @@
 ---
 title: Statistics API for Stocks, ETFs &amp; Mutual Funds
 created: 2026-01-28
-updated: 2026-11-03
+updated: 2026-12-09
 endpoint: POST v1/statistics/general
 auth: Bearer Token
 ---
@@ -10,7 +10,15 @@ auth: Bearer Token
 
 Returns a consolidated set of key statistics and performance indicators for an asset.
 
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
+
 This endpoint acts as a **unified statistics snapshot**, combining price data, valuation metrics, dividends, risk indicators, and trailing performance where applicable.
+
+## Other Statistics, Performance &amp; Risk APIs
+
+For historical fund performance and calendar-year return comparisons, see this related endpoint:
+
+- [**Annual Returns API for ETFs &amp; Mutual Funds**](https://developers.finimpulse.com/v1/statistics/annual-returns/) — Retrieve historical annual and quarterly returns for ETFs and mutual funds, including category averages where available.
 
 ## Asset Type Compatibility
 The set of returned statistics varies by asset class:
@@ -174,7 +182,7 @@ The response is an array containing a single statistics object for the requested
 
 
 - **current_price**   
-     `number` — Most recent traded price. May reflect a delay of up to one hour.
+     `number` — Most recent traded price.
 - **previous_close**   
      `number` — Previous close price.
 - **open**   
@@ -252,7 +260,7 @@ The response is an array containing a single statistics object for the requested
 - **last_dividend_value**   
      `number` — Last dividend amount.
 - **last_dividend_date**   
-     `string` — Last dividend payment date.
+     `string` — Ex-dividend date of the last dividend.
 
 
 ### Valuation and Ratios
@@ -349,9 +357,9 @@ Fundamental company performance and profitability metrics.
 - **operating_cashflow**   
      `integer` — Operating cash flow (OCF).
 - **return_on_assets**   
-     `number` — Return on Assets (ROA).
+     `number` — Return on assets (ROA).
 - **return_on_equity**   
-     `number` — Return on Equity (ROE).
+     `number` — Return on equity (ROE).
 - **last_fiscal_year_end**   
      `string` — End date of the last fiscal year.
 - **next_fiscal_year_end**   
@@ -370,7 +378,7 @@ Fundamental company performance and profitability metrics.
 - **total_debt**   
      `integer` — Total debt.
 - **debt_to_equity**   
-     `number` — Debt-to-Equity (D/E).
+     `number` — Debt-to-equity (D/E).
 - **current_ratio**   
      `number` — Current ratio.
 - **quick_ratio**   
@@ -658,3 +666,10 @@ Mutual fund–specific performance adjustments and rankings.
 ## Notes
 - Fields that are not relevant for a given asset type are returned as **null**.
 - Complete definitions, formulas, and calculation methodology for all fields are available in the **[Glossary](https://finimpulse.com/glossary/)**.
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

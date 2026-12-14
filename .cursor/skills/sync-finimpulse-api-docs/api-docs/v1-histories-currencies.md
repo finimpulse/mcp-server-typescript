@@ -1,7 +1,7 @@
 ---
 title: Historical Forex Rates API for Currency Pairs
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-27
 endpoint: POST v1/histories/currencies
 auth: Bearer Token
 ---
@@ -10,9 +10,16 @@ auth: Bearer Token
 
 Returns historical OHLC exchange rates for a currency pair.
 
-**Available via:** [REST API](https://developers.finimpulse.com/)
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
-This endpoint returns historical forex exchange rates for currency pairs as open, high, low, close, and adjusted close values. You can set the date range and interval (from daily to yearly), filter and sort records, and page through long histories. It complements the [Historical Price Data API](https://developers.finimpulse.com/v1/histories/), which covers stocks, ETFs, mutual funds, and indices.
+This endpoint returns historical forex exchange rates for currency pairs as open, high, low, close, and adjusted close values. You can set the date range and interval (from daily to yearly), filter and sort records, and page through long histories.
+
+## Other Price &amp; Exchange Rate APIs  
+
+For current market prices and historical data across other asset classes, see these related endpoints:
+
+- [**Market Price API**](https://developers.finimpulse.com/v1/market-price/) — Retrieve current price snapshots, trading session prices, and volume data for stocks, ETFs, and mutual funds.
+- [**Historical Prices API**](https://developers.finimpulse.com/v1/histories/) — Access historical prices, dividends, stock splits, and capital gains for stocks, ETFs, mutual funds, and indices.
 
 ## Coverage
 
@@ -45,11 +52,9 @@ Data is updated once a day with records for the previous trading day.
 **POST** `v1/histories/currencies` 
 
 - **currency_from**   
-     `string` *(required)* — Base currency code (uppercase 3-letter code, e.g., GBP).  
-     Not required when `search_after_token` is provided.
+     `string` *(conditionally required)* — Base currency code (uppercase 3-letter code, e.g., GBP).
 - **currency_to**   
-     `string` *(required)* — Quote currency code (uppercase 3-letter code, e.g., EUR).  
-     Not required when `search_after_token` is provided.
+     `string` *(conditionally required)* — Quote currency code (uppercase 3-letter code, e.g., EUR).
 - **interval**   
      `string` *(optional)* — Granularity for returned history records. **Available values:**
     - `1d` (1 day)
@@ -504,13 +509,12 @@ You can control how many records a response returns and page through large resul
 
 ## Related APIs
 
-- [Historical Price Data API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/histories/)
-- [Market Price API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/market-price/)
 - [Country Macroeconomic Indicators API](https://developers.finimpulse.com/v1/macro-economics/)
 - [Macroeconomic Release Calendar API ](https://developers.finimpulse.com/v1/market/calendars/)
 
 ## Related Resources
 
 - [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
 - [Glossary](https://finimpulse.com/glossary/)
 - [API Pricing](https://finimpulse.com/api/pricing/)

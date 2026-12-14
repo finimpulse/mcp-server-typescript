@@ -1,6 +1,7 @@
 interface SearchLiteItem {
 	// Identification Fields
 	symbol: string;
+	isin: string;
 	logo: string | null;
 	display_name: string | null;
 	short_name: string | null;

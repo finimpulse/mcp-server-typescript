@@ -3,6 +3,10 @@ interface EarningsItemBase {
 	type: string;
 	date: string;
 	date_type: string;
+	fiscal_year: number | null;
+	fiscal_quarter: number | null;
+	period_end_date: string | null;
+	earnings_date: string | null;
 }
 
 export interface EarningsEpsActualItem extends EarningsItemBase {

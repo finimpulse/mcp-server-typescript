@@ -1,7 +1,7 @@
 ---
 title: Mutual Fund &amp; ETF Holders API for Stocks
 created: 2026-01-13
-updated: 2026-11-05
+updated: 2026-11-30
 endpoint: POST v1/holders/mutual-funds
 auth: Bearer Token
 ---
@@ -9,6 +9,8 @@ auth: Bearer Token
 # Mutual Fund &amp; ETF Holders API for Stocks
 
 Returns a list of mutual funds and ETFs that hold a given stock, including their reported position size, percent held, and estimated value.
+
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
 This endpoint returns the mutual funds and ETFs that hold a given stock, including each fund's reported position size, percent held, and estimated value.
 
@@ -24,6 +26,12 @@ It is **stock-centric**, so for **ETFs** and **mutual funds** the endpoint retur
 
 This is expected behavior.
 
+## Other Ownership &amp; Insider Data APIs
+
+For a broader view of institutional investors holding a stock, see this related endpoint:
+
+- [**Institutional Holders API**](https://developers.finimpulse.com/v1/holders/institutional/) — Retrieve institutional holders of a stock, including reported positions, ownership percentages, and estimated values.
+
 ## When to Use This Endpoint
 - Show “Funds Holding This Stock” sections on equity profile pages.
 - Analyze the overlap in ownership between stocks and significant index funds or ETFs.
@@ -36,7 +44,9 @@ This is expected behavior.
 - **symbol**   
      `string` *(required)* — Asset identifier (ticker symbol).
 - **limit**   
-     `integer` *(optional)* — Maximum number of matched items returned (user-defined).
+     `integer` *(optional)* — Maximum number of matched items returned (user-defined). 
+    - Default: 100
+    - Maximum: 1000
 - **offset**   
      `integer` *(optional)* — Pagination offset (0-based).
 - **filters**   
@@ -337,3 +347,11 @@ Returns pagination metadata and a list of fund holder records.
     }
 }
 ```
+
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

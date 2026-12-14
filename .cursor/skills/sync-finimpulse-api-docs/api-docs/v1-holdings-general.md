@@ -1,16 +1,26 @@
 ---
-title: ETF &amp; Mutual Fund Holdings Overview API
+title: Holdings Overview API for ETFs &amp; Mutual Funds
 created: 2026-01-28
-updated: 2026-11-03
+updated: 2026-11-19
 endpoint: POST v1/holdings/general
 auth: Bearer Token
 ---
 
-# ETF &amp; Mutual Fund Holdings Overview API
+# Holdings Overview API for ETFs &amp; Mutual Funds
 
 Returns consolidated portfolio composition and holdings-level aggregates for a fund-like asset, including ETFs and mutual funds.
 
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
+
 This endpoint provides a high-level snapshot of how a fund is constructed: asset allocation, sector exposure, and aggregated valuation characteristics of the underlying holdings.
+
+## Other ETF &amp; Fund Holdings APIs
+
+For individual fund holdings, portfolio concentration, and historical ETF composition, see these related endpoints:
+
+- [**Top 10 Holdings API**](https://developers.finimpulse.com/v1/holdings/top-holdings/) — Retrieve the largest holdings of ETFs and mutual funds, including individual securities and their portfolio weights.
+- [**Historical Holdings Reporting Dates API**](https://developers.finimpulse.com/v1/holdings/history/dates/) — Find available historical holdings reporting dates for a selected ETF.
+- [**Historical ETF Holdings API**](https://developers.finimpulse.com/v1/holdings/history/) — Retrieve the complete holdings composition of an ETF for a specific historical reporting date.
 
 ## Asset Type Compatibility
 - **Mutual funds**: Returns a complete holdings overview when underlying holdings data is available.
@@ -266,3 +276,10 @@ The response is a single object containing holdings overview fields for the requ
 - Sector weights may not sum to exactly one due to rounding or partial data availability.
 - Percentages are expressed as decimal fractions (e.g. 0.25 = 25%)
 - Full calculation methodology and field definitions are documented in the [**Glossary**](https://finimpulse.com/glossary/).
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

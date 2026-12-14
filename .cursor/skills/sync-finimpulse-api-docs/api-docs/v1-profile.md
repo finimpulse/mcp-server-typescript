@@ -1,7 +1,7 @@
 ---
 title: Profiles API for Companies, ETFs &amp; Mutual Funds
 created: 2026-01-13
-updated: 2026-11-17
+updated: 2026-11-19
 endpoint: POST v1/profile
 auth: Bearer Token
 ---
@@ -13,6 +13,13 @@ Returns company or fund profile data for one asset symbol, including description
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 This endpoint retrieves descriptive profile data for a single stock, ETF, or mutual fund, including contact details, sector and industry, business or fund description, key officers and governance scores for companies, and style, size, and fee details for funds.
+
+## Other Asset Summary &amp; Profile APIs
+
+For asset pricing, valuation, financial highlights, and performance data, see these related endpoints:
+
+- [**Lightweight Summary API**](https://developers.finimpulse.com/v1/summary-lite/) — Access essential asset information, prices, market capitalization, and key valuation metrics.
+- [**Summary Data API**](https://developers.finimpulse.com/v1/summary/) — Retrieve comprehensive asset snapshots, including pricing, financial highlights, ownership, analyst coverage, and fund performance.
 
 ## Coverage 
 
@@ -542,8 +549,6 @@ Percent-like fields are returned as decimal values (e.g., 0.0095 represents 0.95
 
 ## Related APIs
 
-- [Summary Data API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/summary/)
-- [Lightweight Summary API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/summary-lite/)
 - [Search API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/search/)
 - [Market Price API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/market-price/)
 - [Company Insider Roster &amp; Activity API](https://developers.finimpulse.com/v1/holders/insiders/)

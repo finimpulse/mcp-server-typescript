@@ -1,7 +1,7 @@
 ---
 title: Income Statements API
 created: 2026-01-23
-updated: 2026-11-17
+updated: 2026-11-19
 endpoint: POST v1/financials/income_statement
 auth: Bearer Token
 ---
@@ -10,9 +10,19 @@ auth: Bearer Token
 
 Returns detailed Income Statement data for stocks and some funds, including revenue, expenses, and net income for the selected period. 
 
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
+
 This endpoint covers line-item revenue, expense, and net income data for the selected reporting periods.
 
 Financial statements data covers over 85,000 tickers. Coverage starts from **September 30, 2021**, subject to availability per company. The full list of covered symbols is available for download [here](https://developers.finimpulse.com/wp-content/uploads/2026/06/tickers_with_financials.csv).
+
+## Other Financial Statements &amp; Valuation APIs
+
+For financial position, cash flow, and historical valuation data, see these related endpoints:
+
+- [**Balance Sheets API**](https://developers.finimpulse.com/v1/financials/balance_sheet/) — Retrieve assets, liabilities, and equity for annual and quarterly reporting periods.
+- [**Cash Flow Statements API**](https://developers.finimpulse.com/v1/financials/cash_flow/) — Access operating, investing, and financing cash flows across reporting periods.
+- [**Historical Valuation Metrics API**](https://developers.finimpulse.com/v1/financials/valuation_measures/) — Retrieve historical valuation multiples, including P/E, P/B, and EV/EBITDA.
 
 ## When to Use This Endpoint
 - Populate the “Income Statement” section of the Financials views.
@@ -1971,3 +1981,11 @@ The response is a single object containing metadata and an ***items*** array of 
     }
 }
 ```
+
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

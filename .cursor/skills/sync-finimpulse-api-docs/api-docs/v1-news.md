@@ -1,7 +1,7 @@
 ---
 title: Financial News API for Stocks, ETFs, Mutual Funds &amp; Indices
 created: 2026-02-09
-updated: 2026-11-06
+updated: 2026-12-09
 endpoint: POST v1/news
 auth: Bearer Token
 ---
@@ -14,15 +14,20 @@ Returns news articles and press releases for one asset symbol.
 
 This endpoint retrieves news articles and press releases related to a single stock, ETF, mutual fund, or index, with headlines, short descriptions, publication dates, and links to the original sources.
 
+## Other News, Event &amp; Calendar APIs
+
+For earnings estimates and analyst rating changes related to covered assets, see these related endpoints:
+
+- [**Earnings &amp; Analyst Estimates API**](https://developers.finimpulse.com/v1/analysis/earnings/) — Retrieve earnings and revenue estimates, reported EPS, estimate revisions, and growth metrics.
+- [**Analyst Upgrades, Downgrades &amp; Price Target Changes API**](https://developers.finimpulse.com/v1/analysis/upgrades-downgrades/) — Track analyst rating actions, including upgrades, downgrades, reiterations, and price target revisions.
+
 ## Coverage
 
-Asset TypesStocks, ETFs, mutual funds, indicesMarket Regions~58Listings115,000+News Items 15 million+ Historical Depth2025 to present
-
-Coverage figures are approximate and may change over time.
+Asset TypesStocks, ETFs, mutual funds, indicesMarket Regions~58Listings115,000+News Items 15 million+ Historical Depth2025 to presentCoverage figures are approximate and may change over time.
 
 ## Data Freshness
 
-News is added as it is published and may appear with a delay of up to 3 days.
+News data is updated separately for each ticker, based on how often news is published for it.
 
 ## Data Availability &amp; Limitations
 
@@ -42,7 +47,7 @@ News is added as it is published and may appear with a delay of up to 3 days.
 **POST** `v1/news` 
 
 - **symbol**   
-     `string` *(required)* — Asset identifier (ticker symbol). Not required when `search_after_token` is provided.
+     `string` *(conditionally required)* — Asset identifier (ticker symbol).
 - **types**   
      `array` *(optional)* — News types to include. **Supported values:**
     - `news`
@@ -448,7 +453,7 @@ The response contains pagination fields and a list of news items.
 ```
 
 
-## Pagination &amp; Limits 
+## Pagination &amp; Limits 
 
 You can control how many news items a response returns and page through large result sets using the **limit** and **offset** parameters or the **search_after_token** value.
 
@@ -467,7 +472,6 @@ You can control how many news items a response returns and page through large re
 - [Historical Price Data API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/histories/)
 - [SEC Filing Events API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/sec-filings/events/)
 - [Corporate Earnings &amp; IPO Calendar API](https://developers.finimpulse.com/v1/events/tickers/)
-- [Analyst Upgrades, Downgrades &amp; Price Target Changes API](https://developers.finimpulse.com/v1/analysis/upgrades-downgrades/)
 
 ## Build with this API
 

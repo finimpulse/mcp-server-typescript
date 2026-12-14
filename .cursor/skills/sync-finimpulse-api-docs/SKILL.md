@@ -25,6 +25,11 @@ The script replaces all `api-docs/*.md`, then writes `manifest.json`:
 | `orphaned_tools` | Tool whose endpoint is no longer in the docs — removed or renamed upstream |
 | `skipped` | Intentionally not exposed as tools (`SKIP_ENDPOINT_PATHS` in the script) |
 | `no_endpoint_pages` | Guide pages without an endpoint (intro, auth, sandbox, …) |
+| `no_response_section` | Endpoint pages without a `## Response` heading — the `get_api_docs` tool cannot cut the response section there; report to the user (heading renamed on the site?) |
+| `no_units_section` | Endpoint pages without `## Units and Formats` — informational; `get_api_docs` falls back to the field descriptions |
+| `docs_pages_missing` | Implemented endpoints not listed in `TOOL_DOCS_PAGES` (`src/http/docs-pages.ts`) — add them |
+| `units_note_missing` | Pages that gained a `## Units and Formats` section, but their tool has no `units: true` — set it, so responses carry the units note |
+| `units_note_stale` | Pages that lost the section, but their tool still has `units: true` — remove it |
 | `implemented` | Endpoint paths covered by a tool |
 
 Implementation is detected from the URL passed to `client.request(...)` in each `src/tools/**/handler.ts`, so folder names do not matter.
@@ -41,13 +46,14 @@ python3 .cursor/skills/sync-finimpulse-api-docs/scripts/sync_docs.py --no-fetch
 git diff --stat -- .cursor/skills/sync-finimpulse-api-docs/api-docs/
 ```
 
-For each changed `v1-*.md` that maps to an implemented tool, check the diff of the **Request Parameters** and **Response** sections against the tool's `schema.ts` / `types.ts`. Ignore wording-only changes (titles, descriptions, `updated:` dates).
+For each changed `v1-*.md` that maps to an implemented tool, check the diff of the **Request Parameters** and **Response** sections against the tool's `schema.ts` / `types.ts`. Ignore wording-only changes (titles, descriptions, "Related APIs" / "Available via" blocks, example data, `updated:` dates). Changed pages without a tool (`skipped`, `missing`) need no code: only list them in the report. Changes inside **Units and Formats** need no code change: the `get_api_docs` tool reads the live page, so only mention them in the report. A section added or removed is a code change: fix the `units` flag in `TOOL_DOCS_PAGES` (the script reports it as `units_note_missing` / `units_note_stale`).
 
 ## Step 3: Report to the user
 
 - Counts from the script output
 - `missing` endpoints (with the endpoint string)
 - `orphaned_tools` — ask before deleting; the endpoint may still work on the API
+- `no_response_section`, `docs_pages_missing`, `units_note_missing`, `units_note_stale`, if not empty
 - Existing tools whose request/response contract changed in the docs
 
 Then ask the user which missing endpoints to implement and which changed tools to update (all or a selection). Do not write code before the answer. For the chosen items use the **add-finimpulse-tool** skill.

@@ -1,6 +1,7 @@
 import {FinImpulseFullResponse} from '../types/finimpulse.js';
 import {CallToolResult} from '@modelcontextprotocol/sdk/types.js';
 import {version} from '../utils/version.js';
+import {docsPathFromApiPath, requestNote, unitsNote} from './docs.js';
 
 
 export class ApiClient {
@@ -12,7 +13,8 @@ export class ApiClient {
 	private REQUEST_TIMEOUT_MS = 30_000;
 	constructor(private readonly token: string) {}
 	
-	async request<T>(url: string, method: string = 'POST', body?: any, forceFull: boolean = false): Promise<CallToolResult> {
+	/** docsPath: docs page for the units and request notes; pass it when the URL carries a path parameter ('/v1/market-price/AAPL'). */
+	async request<T>(url: string, method: string = 'POST', body?: any, forceFull: boolean = false, docsPath: string = docsPathFromApiPath(url)): Promise<CallToolResult> {
 		const headers: HeadersInit = {
 			"User-Agent": this.USER_AGENT,
 			Accept: "application/json",
@@ -34,16 +36,16 @@ export class ApiClient {
 				return this.formatUnauthorizedResponse();
 			}
 			if (!response.ok) {
-				return this.formatHttpErrorResponse(response.status, await this.readErrorBody(response));
+				return this.formatHttpErrorResponse(response.status, await this.readErrorBody(response), docsPath);
 			}
-			return this.validateAndFormatResponse<T>(await response.json() as FinImpulseFullResponse<T>)
+			return this.validateAndFormatResponse<T>(await response.json() as FinImpulseFullResponse<T>, docsPath)
 		} catch (error) {
 			console.error("Error making request:", error);
 			return this.formatErrorResponse(error);
 		}
 	}
 	
-	private validateAndFormatResponse<T>(response: FinImpulseFullResponse<T>): CallToolResult{
+	private validateAndFormatResponse<T>(response: FinImpulseFullResponse<T>, docsPath: string): CallToolResult{
 		// console.error(JSON.stringify(response));
 		// if (defaultGlobalToolConfig.fullResponse || this.supportOnlyFullResponse()) {
 		// 	let data = response as DataForSEOFullResponse;
@@ -51,16 +53,20 @@ export class ApiClient {
 		// 	let result = data.tasks[0].result;
 		// 	return this.formatResponse(result);
 		// }
-		this.validateResponse(response);
-		return this.formatResponse(response);
-	}
-	private validateResponse(response: FinImpulseFullResponse<any>): void {
 		if (response.status_code / 100 !== 200) {
-			throw new Error(`API Error: ${response.status_message} (Code: ${response.status_code})`);
+			return this.withRequestNote(this.formatErrorResponse(new Error(`API Error: ${response.status_message} (Code: ${response.status_code})`)), response.status_code, docsPath);
 		}
+		return this.formatResponse(response, docsPath);
+	}
+
+	/** Validation errors (40000 Validation failed, 40001 Invalid JSON body) point to the request section of the docs page. */
+	private withRequestNote(result: CallToolResult, statusCode: number | undefined, docsPath: string): CallToolResult {
+		if (statusCode !== 40000 && statusCode !== 40001) return result;
+		return {...result, content: [...result.content, {type: "text", text: requestNote(docsPath)}]};
 	}
 	
-	private formatResponse<T>(data: FinImpulseFullResponse<T>): CallToolResult {
+	private formatResponse<T>(data: FinImpulseFullResponse<T>, docsPath: string): CallToolResult {
+		const note = unitsNote(docsPath);
 		// const fieldConfig = FieldConfigurationManager.getInstance();
 		// if (fieldConfig.hasConfiguration()) {
 		// 	const toolName = this.getName();
@@ -77,6 +83,7 @@ export class ApiClient {
 					type: "text",
 					text: JSON.stringify(data),
 				},
+				...(note ? [{type: "text" as const, text: note}] : []),
 			],
 		};
 	}
@@ -89,10 +96,10 @@ export class ApiClient {
 		}
 	}
 
-	private formatHttpErrorResponse(httpStatus: number, body: Partial<FinImpulseFullResponse<unknown>> | null): CallToolResult {
+	private formatHttpErrorResponse(httpStatus: number, body: Partial<FinImpulseFullResponse<unknown>> | null, docsPath: string): CallToolResult {
 		const code = body?.status_code ? ` (Code: ${body.status_code})` : '';
 		const message = body?.status_message ? `: ${body.status_message}` : '.';
-		return {
+		return this.withRequestNote({
 			isError: true,
 			content: [
 				{
@@ -100,7 +107,7 @@ export class ApiClient {
 					text: `Error: FinImpulse API returned HTTP ${httpStatus}${code}${message}`,
 				},
 			],
-		};
+		}, body?.status_code, docsPath);
 	}
 
 	private formatErrorResponse(error: unknown): CallToolResult {

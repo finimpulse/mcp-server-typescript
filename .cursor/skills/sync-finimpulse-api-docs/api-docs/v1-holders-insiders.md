@@ -1,7 +1,7 @@
 ---
 title: Company Insider Roster &amp; Activity API
 created: 2026-01-13
-updated: 2026-11-05
+updated: 2026-11-30
 endpoint: POST v1/holders/insiders
 auth: Bearer Token
 ---
@@ -9,6 +9,8 @@ auth: Bearer Token
 # Company Insider Roster &amp; Activity API
 
 Returns a paginated list of insider transaction records for an asset, including recent insider actions, roles, and reported positions.
+
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
 This endpoint is **applicable only to stocks**. For **ETFs** and **mutual funds**, insider transactions do not exist in this model, so the endpoint returns an empty result:
 
@@ -22,6 +24,12 @@ This endpoint is **applicable only to stocks**. For **ETFs** and **mutual funds
 
 This is expected behavior, as insider ownership and insider trading disclosures apply only to operating companies (stocks).
 
+## Other Ownership &amp; Insider Data APIs
+
+For more detailed insider transaction records, see this related endpoint:
+
+- [**Insider Transactions API**](https://developers.finimpulse.com/v1/holders/insiders-transactions/) — Retrieve transaction-level insider activity, including transaction descriptions, share counts, values, filer identities, and ownership types.
+
 ## When to Use This Endpoint
 - Display recent insider activity on equity profile pages.
 - Analyze insider behavior as a qualitative signal (buying, selling, gifts).
@@ -34,7 +42,9 @@ This is expected behavior, as insider ownership and insider trading disclosures 
 - **symbol**   
      `string` *(required)* — Asset identifier (ticker symbol).
 - **limit**   
-     `integer` *(optional)* — Maximum number of matched insider records returned (user-defined).
+     `integer` *(optional)* — Maximum number of matched items returned (user-defined). 
+    - Default: 100
+    - Maximum: 1000
 - **offset**   
      `integer` *(optional)* — Pagination offset (0-based).
 - **filters**   
@@ -323,3 +333,10 @@ Returns pagination metadata and a list of insider transaction records.
 ## Notes
 - A single insider may appear multiple times across pages if multiple filings have been made historically.
 - Dates reflect filing/reporting timelines, not trade execution timestamps.
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

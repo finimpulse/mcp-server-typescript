@@ -1,18 +1,45 @@
 {
   "counts": {
-    "doc_endpoints": 41,
+    "doc_endpoints": 46,
     "implemented": 39,
-    "missing": 0,
+    "missing": 5,
     "skipped": 2,
-    "orphaned_tools": 0
+    "orphaned_tools": 0,
+    "no_response_section": 0,
+    "no_units_section": 36,
+    "docs_pages_missing": 0,
+    "units_note_missing": 0,
+    "units_note_stale": 0
   },
-  "missing": [],
+  "missing": [
+    {
+      "slug": "v1-sec-filings-beneficial-ownership",
+      "endpoint": "POST v1/sec-filings/beneficial-ownership"
+    },
+    {
+      "slug": "v1-sec-filings-cik",
+      "endpoint": "POST v1/sec-filings/cik"
+    },
+    {
+      "slug": "v1-sec-filings-current-reports",
+      "endpoint": "POST v1/sec-filings/current-reports"
+    },
+    {
+      "slug": "v1-sec-filings-institutional-holdings",
+      "endpoint": "POST v1/sec-filings/institutional-holdings"
+    },
+    {
+      "slug": "v1-sec-filings-revenue-segments",
+      "endpoint": "POST v1/sec-filings/revenue-segments"
+    }
+  ],
   "orphaned_tools": [],
   "skipped": [
     "GET v1/errors",
     "GET v1/appendix/user_data"
   ],
   "no_endpoint_pages": [
+    "api-dashboard",
     "authentication",
     "financial-statements",
     "intro",
@@ -20,6 +47,48 @@
     "model-context-protocol",
     "sandbox"
   ],
+  "no_response_section": [],
+  "no_units_section": [
+    "errors",
+    "v1-analysis-analysts",
+    "v1-analysis-earnings",
+    "v1-analysis-recommendations",
+    "v1-analysis-upgrades-downgrades",
+    "v1-appendix-user_data",
+    "v1-events-tickers",
+    "v1-financials-balance_sheet",
+    "v1-financials-cash_flow",
+    "v1-financials-income_statement",
+    "v1-financials-valuation_measures",
+    "v1-histories-currencies",
+    "v1-holders-general",
+    "v1-holders-insiders-transactions",
+    "v1-holders-insiders",
+    "v1-holders-institutional",
+    "v1-holders-mutual-funds",
+    "v1-holdings-general",
+    "v1-holdings-history-dates",
+    "v1-holdings-history",
+    "v1-holdings-top-holdings",
+    "v1-macro-economics",
+    "v1-market-calendars",
+    "v1-market-index",
+    "v1-market-price",
+    "v1-news",
+    "v1-options-chain",
+    "v1-options-contracts",
+    "v1-options-expirations",
+    "v1-sec-filings-beneficial-ownership",
+    "v1-sec-filings-cik",
+    "v1-sec-filings-current-reports",
+    "v1-sec-filings-events",
+    "v1-statistics-annual-returns",
+    "v1-statistics-general",
+    "v1-statistics-risks"
+  ],
+  "docs_pages_missing": [],
+  "units_note_missing": [],
+  "units_note_stale": [],
   "implemented": [
     "analysis/analysts",
     "analysis/earnings",

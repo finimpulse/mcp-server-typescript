@@ -1,20 +1,28 @@
 ---
-title: Historical ETF Holdings Data API
+title: Historical ETF Holdings API
 created: 2026-05-27
-updated: 2026-11-05
+updated: 2026-11-30
 endpoint: POST v1/holdings/history
 auth: Bearer Token
 ---
 
-# Historical ETF Holdings Data API
+# Historical ETF Holdings API
 
 Returns the full holdings composition for a selected ETF on a specific historical reporting date.
 
-This is the primary endpoint in the historical holdings workflow. Before calling it, use [**v1/holdings/history/dates/{symbol}**](https://developers.finimpulse.com/v1/holdings/history/dates/) to retrieve the list of available reporting dates for the selected ETF, then pass a valid date here to retrieve the complete portfolio composition as recorded on that date.
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
+
+This is the primary endpoint in the historical holdings workflow. Use it to retrieve the complete portfolio composition as recorded on that date.
 
 Historical holdings coverage begins on **January 1, 2026**, for most ETFs (~10,000 symbols). A subset of ~500 ETFs includes records dating back to 2023-2025. The full list of covered symbols with individual start and end dates is available for download [here](https://developers.finimpulse.com/wp-content/uploads/2026/09/etf-holdings.txt).
 
 **Note:** Historical holdings snapshots are not updated on a fixed schedule. Update frequency depends on the ETF and may range from several times per week to once per month.
+
+## Other ETF &amp; Fund Holdings APIs
+
+To identify valid reporting dates before requesting historical ETF holdings, use this related endpoint:
+
+- [**Historical Holdings Reporting Dates API**](https://developers.finimpulse.com/v1/holdings/history/dates/) — Retrieve available historical holdings dates for a selected ETF to use as the **date** parameter in the Historical ETF Holdings API.
 
 ## Asset Type Compatibility
 
@@ -42,7 +50,9 @@ If no holdings data is available for the requested symbol and date combination, 
 - **offset**   
      `integer` *(optional)* — Pagination offset (0-based).
 - **limit**   
-     `integer` *(optional)* — Maximum number of matched records returned (user-defined).
+     `integer` *(optional)* — Maximum number of matched items returned (user-defined). 
+    - Default: 100
+    - Maximum: 1000
 - **filters**   
      `array` *(optional)* — Optional filter expressions. Each filter condition is defined as `[field, operator, value]`. Conditions can be combined using the logical operators `and`, `or`, and `not`. **Supported operators:** *Any field type (numbers, strings, booleans, dates):*
     - `=` - equals
@@ -438,3 +448,11 @@ Each item represents a single position in the ETF's holdings composition on the 
     }
 }
 ```
+
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

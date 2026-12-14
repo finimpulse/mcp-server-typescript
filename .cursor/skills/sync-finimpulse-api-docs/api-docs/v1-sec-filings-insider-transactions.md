@@ -1,7 +1,7 @@
 ---
 title: SEC Form 4 Insider Transactions API
 created: 2026-11-17
-updated: 2026-12-08
+updated: 2026-12-09
 endpoint: POST v1/sec-filings/insider-transactions
 auth: Bearer Token
 ---
@@ -10,29 +10,33 @@ auth: Bearer Token
 
 Returns insider transaction and holding records from SEC Form 4 and Form 4/A filings, including transaction codes, ownership details, and links to original SEC documents. 
 
-**Available via:** [REST API](https://developers.finimpulse.com/)
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
 This endpoint provides record-level data from SEC Form 4 and Form 4/A filings for stocks. The data includes transactions and holdings in non-derivative and derivative securities, with SEC transaction codes, ownership after each transaction, direct or indirect ownership type, and filing footnotes. Each request returns the records of a single filing, identified by its accession number.
 
 Data source: SEC EDGAR, ingested directly.
 
-To retrieve a stock’s insider transaction history across filings in a simplified format, use the [Stock Insider Transactions API](https://developers.finimpulse.com/v1/holders/insiders-transactions/).
+## Other SEC EDGAR &amp; Insider Transactions APIs
+
+For SEC filing discovery, insider transaction histories, and other filings that disclose share ownership, see these related endpoints:
+
+- [**[**SEC Filings &amp; Events API**](https://developers.finimpulse.com/v1/events/)**](https://developers.finimpulse.com/v1/events/) — Find Form 4 and Form 4/A filings and retrieve the **accession_number**, **symbol**, or **cik** required to request individual filing records.
+- [**Insider Transactions API for Stocks**](https://developers.finimpulse.com/v1/holders/insiders-transactions/) — Retrieve simplified insider transaction histories across filings, including transaction descriptions, share counts, and values.
+- [**[**Beneficial Ownership API – Schedules 13D &amp; 13G**](https://developers.finimpulse.com/v1/sec-filings/beneficial-ownership/)**](https://developers.finimpulse.com/v1/sec-filings/beneficial-ownership/) — Retrieve ownership records of holders of more than 5% of a company's shares.
 
 ## Endpoint Workflow
 
-A request to this endpoint requires an **accession_number** and either a **symbol** or a **cik**. To get these values, first send a request to the [SEC Filing Events API](https://developers.finimpulse.com/v1/sec-filings/events/) and filter the results by the **form** field to select Form 4 and Form 4/A filings. Each returned record contains the **accession_number**, **symbol**, and **cik** of the filing, which you then pass to this endpoint.
+A request to this endpoint requires an **accession_number** and either a **symbol** or a **cik**. To get these values, first send a request to the [](https://developers.finimpulse.com/v1/events/)[SEC Filings &amp; Events API](https://developers.finimpulse.com/v1/events/) and filter the results by the **form** field to select Form 4 and Form 4/A filings. Each returned record contains the **accession_number**, **symbol**, and **cik** of the filing, which you then pass to this endpoint.
 
 To retrieve records from multiple filings, send a separate request for each accession number.
 
 ## Coverage
 
-Asset TypesStocksAssets 5,900+Filing TypesForm 4, Form 4/ARecord TypesNon-derivative transactions, derivative transactions, non-derivative holdings, derivative holdingsGeographic CoverageU.S.-listed stocks Historical Depth1992 to present 
-
-Coverage figures are approximate and may change over time.
+Asset TypesStocksFiling TypesForm 4, Form 4/ARecord TypesNon-derivative transactions, derivative transactions, non-derivative holdings, derivative holdingsGeographic CoverageU.S.-listed stocks Historical Depth2015 to presentCoverage figures are approximate and may change over time.
 
 ## Data Freshness
 
-Filings are added weekly and may appear with a delay of up to 7 days.
+Insider transaction data is updated daily with a one-day delay.
 
 ## Data Availability &amp; Limitations
 
@@ -43,6 +47,8 @@ Filings are added weekly and may appear with a delay of up to 7 days.
 - Some fields may be **null** if a specific value is not available for a given record or does not apply to its record type. This does not indicate an error.
 - **owner_name** is returned as reported in the filing, so letter case may vary between filings and affect filter results on this field.
 - **transaction_date** may contain a future date due to errors in the original filing.
+- Records where the reporting owner is the company itself are not returned, so the response may contain fewer records than the original filing.
+- If no records match the request, the filing metadata fields contain only the values passed in the request, and other metadata fields return **null**.
 
 ## When to Use This Endpoint
 
@@ -52,16 +58,16 @@ Filings are added weekly and may appear with a delay of up to 7 days.
 - Track insider derivative positions, such as options, with exercise prices and expiration dates.
 - Show how an insider holds shares: directly or through trusts, partnerships, and other entities.
 - Build a detailed insider transaction dataset for a stock by combining records from multiple Form 4 filings.
-- Link each record to the original SEC document for verification and audit trails.
+- Link records to the original SEC filing for verification and audit trails.
 
 ## Request Parameters
 
 **POST** `v1/sec-filings/insider-transactions` 
 
 - **symbol**   
-     `string` *(required)* — Asset identifier (ticker symbol). Required if `cik` is not provided. Takes priority when both are specified.
+     `string` *(conditionally required)* — Asset identifier (ticker symbol). Takes priority when both `symbol` and `cik` are specified.
 - **cik**   
-     `string` *(required)* — Central Index Key (CIK) of the company. Up to 10 digits. Required if `symbol` is not provided.
+     `string` *(conditionally required)* — Central Index Key (CIK) of the company. Up to 10 digits; shorter values are padded with leading zeros.
 - **accession_number**   
      `string` *(required)* — Unique SEC accession number of the Form 4 or Form 4/A filing.
 - **transaction_types**   
@@ -74,7 +80,7 @@ Filings are added weekly and may appear with a delay of up to 7 days.
      
      You can pass any combination of the supported values. If no values are provided, all supported types are returned.
 - **filters**   
-     `array` *(optional)* — Optional filter expressions. Supported on all fields except `owner_relationship` and `transaction_type`. To filter by record type, use `transaction_types`. Each filter condition is defined as `[field, operator, value]`. Conditions can be combined using the logical operators `and`, `or`, and `not`. **Supported operators:** *Any field type (numbers, strings, booleans, dates):*
+     `array` *(optional)* — Optional filter expressions. Supported on all fields in `items` except `owner_relationship` and `transaction_type`. To filter by record type, use `transaction_types`. Each filter condition is defined as `[field, operator, value]`. Conditions can be combined using the logical operators `and`, `or`, and `not`. **Supported operators:** *Any field type (numbers, strings, booleans, dates):*
     - `=` - equals
     - `<>` - not equal
      
@@ -102,7 +108,7 @@ Filings are added weekly and may appear with a delay of up to 7 days.
      
      String operators are case-sensitive. Dates are compared as text, so pass date values in the same format as the field returns them. Fields that contain arrays cannot be filtered.
 - **sort_by**   
-     `array` *(optional)* — Optional sorting configuration for result items. By default, results are sorted by `transaction_type` in ascending order. Each sorting setup is defined as an object `{selector, desc}`: 
+     `array` *(optional)* — Optional sorting configuration for result items. By default, records are sorted by `transaction_type`, then by `owner_cik`, then by `entry_index`, all in ascending order. Each sorting setup is defined as an object `{selector, desc}`: 
     - `selector` - Field used for sorting (e.g., transaction_date).
     - `desc` - Sorting direction (*true* for descending, *false* for ascending).
      
@@ -422,9 +428,9 @@ req.end();
 
 ## Response
 
-The response contains the filing fields, pagination fields, and a list of insider transaction and holding records of the filing.
+The response contains filing metadata, pagination fields, and a list of insider transaction and holding records.
 
-### Filing Fields
+### Filing Metadata
 
 
 - **cik**   
@@ -452,18 +458,13 @@ The response contains the filing fields, pagination fields, and a list of inside
      `array` — Array of insider transaction and holding records.
 
 
-### Record Identification
+### Record Fields
 
 
 - **transaction_id**   
      `string` — Unique record identifier.
 - **entry_index**   
      `integer` — Position of the record within the filing among records of the same `transaction_type` (0-based).
-
-
-### Insider Information
-
-
 - **owner_cik**   
      `string` — Central Index Key (CIK) of the reporting insider.
 - **owner_name**   
@@ -474,11 +475,6 @@ The response contains the filing fields, pagination fields, and a list of inside
     - `director`
     - `ten_percent_owner`
     - `other`
-
-
-### Transaction Details
-
-
 - **transaction_type**   
      `string` — Record type. **Possible values:**
     - `non_derivative_transaction`
@@ -516,11 +512,6 @@ The response contains the filing fields, pagination fields, and a list of inside
     - `L` - Late.
 - **equity_swap_involved**   
      `boolean` — Indicates whether the transaction involved an equity swap.
-
-
-### Derivative Security Details
-
-
 - **conversion_or_exercise_price**   
      `number` — Conversion or exercise price of the derivative security.
 - **exercise_date**   
@@ -533,11 +524,6 @@ The response contains the filing fields, pagination fields, and a list of inside
      `number` — Number of shares of the underlying security.
 - **underlying_security_value**   
      `number` — Value of the underlying security.
-
-
-### Ownership Information
-
-
 - **shares_owned_following_transaction**   
      `number` — Number of shares owned after the transaction. For holding records, the number of shares held.
 - **value_owned_following_transaction**   
@@ -594,7 +580,7 @@ The response contains the filing fields, pagination fields, and a list of inside
                 "value_owned_following_transaction": null,
                 "direct_or_indirect_ownership": "D",
                 "nature_of_ownership": null,
-                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.\nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $199.65 to $200.56. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price."
+                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $199.65 to $200.56. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price."
             },
             {
                 "transaction_id": "6557d874-cb75-362a-9b29-75ff04be3e32",
@@ -623,7 +609,7 @@ The response contains the filing fields, pagination fields, and a list of inside
                 "value_owned_following_transaction": null,
                 "direct_or_indirect_ownership": "D",
                 "nature_of_ownership": null,
-                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.\nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $198.63 to $199.5814. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price."
+                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $198.63 to $199.5814. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price."
             },
             {
                 "transaction_id": "34d5c44c-ade0-4a9e-8372-3cf3dd7968c8",
@@ -652,7 +638,7 @@ The response contains the filing fields, pagination fields, and a list of inside
                 "value_owned_following_transaction": null,
                 "direct_or_indirect_ownership": "D",
                 "nature_of_ownership": null,
-                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.\nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $197.61 to $198.6. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price."
+                "footnotes": "The Reporting Person sold shares of Class A Common Stock in the open market pursuant to a Rule 10b5-1 trading plan intended to satisfy the affirmative defense conditions of Rule 10b5-1(c), entered into on December 11, 2025.nThis transaction represents sales executed in multiple open market sales. The sales reflected in this line item were made at prices ranging from $197.61 to $198.6. The price reported above reflects the weighted average sale price of trades occurring within that price range. See footnotes (2) through (9) for sales executed in price ranges on the date indicated. The Reporting Person undertakes to provide upon request by the staff of the Securities and Exchange Commission, the Issuer, or a security holder of the Issuer, full information regarding the number of shares sold at each separate sale price."
             }
         ]
     }
@@ -677,15 +663,14 @@ You can control how many records a response returns and page through large resul
 
 ## Related APIs
 
-- [SEC Filing Events API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/sec-filings/events/)
-- [Stock Insider Transactions API](https://developers.finimpulse.com/v1/holders/insiders-transactions/)
 - [Historical Price Data API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/histories/)
 - [Company Insider Roster &amp; Activity API](https://developers.finimpulse.com/v1/holders/insiders/)
-- [Market Price API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/market-price/)
+- [](https://developers.finimpulse.com/v1/market-price/)[Global Market Prices API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/market-price/)
 - [Institutional &amp; Insider Ownership API for Stocks](https://developers.finimpulse.com/v1/holders/general/)
 
 ## Related Resources
 
 - [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
 - [Glossary](https://finimpulse.com/glossary/)
 - [API Pricing](https://finimpulse.com/api/pricing/)

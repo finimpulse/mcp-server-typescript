@@ -7,8 +7,8 @@ export const analysisUpgradesDowngradesInputSchema = z.object({
 		.describe('Start date filter (YYYY-MM-DD).'),
 	end_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional()
 		.describe('End date filter (YYYY-MM-DD).'),
-	limit: z.number().min(1).max(1000).default(10).optional()
-		.describe('Maximum number of analyst action records to return.'),
+	limit: z.number().int().min(1).max(1000).default(10).optional()
+		.describe('Maximum number of analyst action records to return. Default: 10, maximum: 1000.'),
 	offset: z.number().min(0).optional()
 		.describe('Pagination offset (0-based).'),
 	filters: getFilterExpression().optional().describe(

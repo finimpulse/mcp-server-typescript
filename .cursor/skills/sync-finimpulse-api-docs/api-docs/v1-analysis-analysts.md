@@ -1,7 +1,7 @@
 ---
 title: Analyst Coverage, Ratings &amp; Price Targets API
 created: 2026-03-04
-updated: 2026-11-05
+updated: 2026-11-30
 endpoint: POST v1/analysis/analysts
 auth: Bearer Token
 ---
@@ -10,9 +10,19 @@ auth: Bearer Token
 
 Returns a paginated list of analyst-level coverage records for an asset, including per-analyst scores, current rating, sentiment, price target, and the latest announcement date.
 
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
+
 This endpoint is typically used to populate an **Analysts** table in the Analysis module.
 
 Analyst estimates, ratings, and price targets are sourced from third parties and provided for informational purposes only. FinImpulse does not guarantee their accuracy and does not present them as its own investment recommendations.
+
+## Other Analyst &amp; Earnings Data APIs
+
+For earnings forecasts, historical recommendation trends, and analyst rating changes, see these related endpoints:
+
+- [**Earnings &amp; Analyst Estimates API**](https://developers.finimpulse.com/v1/analysis/earnings/) — Access earnings and revenue estimates, EPS actuals, estimate revisions, and growth metrics.
+- [**Analyst Recommendations API**](https://developers.finimpulse.com/v1/analysis/recommendations/) — Retrieve historical analyst recommendation distributions and track changes in rating composition.
+- [**Analyst Upgrades, Downgrades &amp; Price Target Changes API**](https://developers.finimpulse.com/v1/analysis/upgrades-downgrades/) — Track analyst upgrades, downgrades, reiterations, and price target revisions over time.
 
 ## Data Freshness
 
@@ -37,7 +47,9 @@ Analyst data is refreshed daily.
 - **symbol**   
      `string` *(required)* — Asset identifier (ticker symbol).
 - **limit**   
-     `integer` *(optional)* — Maximum number of matched items returned (user-defined).
+     `integer` *(optional)* — Maximum number of matched items returned (user-defined). 
+    - Default: 100
+    - Maximum: 1000
 - **offset**   
      `integer` *(optional)* — Pagination offset (0-based).
 - **filters**   
@@ -94,12 +106,6 @@ curl --location "https://api.finimpulse.com/v1/analysis/analysts" \
               "rating_sentiment",
               "=",
               1
-          ],
-          "and",
-          [
-              "analyst",
-              "<>",
-              "Wedbush"
           ]
       ],
       "sort_by": [
@@ -133,12 +139,6 @@ var json = @"{
             ""rating_sentiment"",
             ""="",
             1
-        ],
-        ""and"",
-        [
-            ""analyst"",
-            ""<>"",
-            ""Wedbush""
         ]
     ],
     ""sort_by"": [
@@ -179,12 +179,6 @@ curl_setopt_array($curl, [
           "rating_sentiment",
           "=",
           1
-        ],
-        "and",
-        [
-          "analyst",
-          "<>",
-          "Wedbush"
         ]
       ],
       "sort_by" => [
@@ -223,12 +217,6 @@ data = {
             "rating_sentiment",
             "=",
             1
-        ],
-        "and",
-        [
-            "analyst",
-            "<>",
-            "Wedbush"
         ]
     ],
     "sort_by": [
@@ -263,12 +251,6 @@ const data = JSON.stringify({
             "rating_sentiment",
             "=",
             1
-        ],
-        "and",
-        [
-            "analyst",
-            "<>",
-            "Wedbush"
         ]
     ],
     "sort_by": [
@@ -359,7 +341,7 @@ Each item represents one analyst/firm’s coverage record.
         "items": [
             {
                 "uuid": "2da928c8-8fbc-58f1-aa3d-e13575b26358",
-                "analyst": "Evercore ISI Group",
+                "analyst": "example 1",
                 "direct_score": 56.651166,
                 "mean_move": 30.786328,
                 "price_score": 98.734843,
@@ -372,7 +354,7 @@ Each item represents one analyst/firm’s coverage record.
             },
             {
                 "uuid": "ffdbbb30-16b0-5bc1-b0ca-855169567b3d",
-                "analyst": "B of A Securities",
+                "analyst": "example 2",
                 "direct_score": 45.194874,
                 "mean_move": 48.626565,
                 "price_score": 85.514777,
@@ -385,7 +367,7 @@ Each item represents one analyst/firm’s coverage record.
             },
             {
                 "uuid": "ee7aeed2-0cb4-5fb2-a2ba-12d3502fffec",
-                "analyst": "Morgan Stanley",
+                "analyst": "example 3",
                 "direct_score": 69.170373,
                 "mean_move": 43.636651,
                 "price_score": 94.502845,
@@ -398,7 +380,7 @@ Each item represents one analyst/firm’s coverage record.
             },
             {
                 "uuid": "53b629b0-ae8a-5e4b-9b9b-4ac9085a53ef",
-                "analyst": "TD Cowen",
+                "analyst": "example 4",
                 "direct_score": 47.52634,
                 "mean_move": 27.479961,
                 "price_score": 100,
@@ -411,7 +393,7 @@ Each item represents one analyst/firm’s coverage record.
             },
             {
                 "uuid": "c7ad99ef-eb2e-5786-b5dd-c7acaf776e6f",
-                "analyst": "B of A Securities",
+                "analyst": "example 5",
                 "direct_score": 44.784053,
                 "mean_move": 48.937181,
                 "price_score": 85.409987,
@@ -424,7 +406,7 @@ Each item represents one analyst/firm’s coverage record.
             },
             {
                 "uuid": "4b6c31b6-833e-58e5-9877-34e3ca594dea",
-                "analyst": "Tigress Financial",
+                "analyst": "example 6",
                 "direct_score": 69.628915,
                 "mean_move": 43.084814,
                 "price_score": 99.779968,
@@ -437,7 +419,7 @@ Each item represents one analyst/firm’s coverage record.
             },
             {
                 "uuid": "6931ed6d-288f-5103-ac39-e53c4989a59d",
-                "analyst": "Evercore ISI Group",
+                "analyst": "example 7",
                 "direct_score": 56.155942,
                 "mean_move": 29.490036,
                 "price_score": 98.725806,
@@ -450,7 +432,7 @@ Each item represents one analyst/firm’s coverage record.
             },
             {
                 "uuid": "8d76f143-cd0b-5225-86b8-7b8d030bb446",
-                "analyst": "Morgan Stanley",
+                "analyst": "example 8",
                 "direct_score": 68.9767,
                 "mean_move": 43.712388,
                 "price_score": 94.472109,
@@ -463,7 +445,7 @@ Each item represents one analyst/firm’s coverage record.
             },
             {
                 "uuid": "87bbf7f8-ba1b-55e7-9420-24529ab6245c",
-                "analyst": "TD Cowen",
+                "analyst": "example 9",
                 "direct_score": 44.262995,
                 "mean_move": 24.698699,
                 "price_score": 100,
@@ -476,7 +458,7 @@ Each item represents one analyst/firm’s coverage record.
             },
             {
                 "uuid": "884e1cce-3184-5163-a2b1-7d384c0b5227",
-                "analyst": "Wells Fargo",
+                "analyst": "example 10",
                 "direct_score": 46.051518,
                 "mean_move": 49.099306,
                 "price_score": 56.404109,
@@ -491,3 +473,11 @@ Each item represents one analyst/firm’s coverage record.
     }
 }
 ```
+
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

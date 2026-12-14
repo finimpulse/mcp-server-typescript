@@ -1,14 +1,16 @@
 ---
-title: ETF &amp; Mutual Fund Annual Returns API
+title: Annual Returns API for ETFs &amp; Mutual Funds
 created: 2025-12-19
-updated: 2026-11-03
+updated: 2026-12-09
 endpoint: POST v1/statistics/annual-returns
 auth: Bearer Token
 ---
 
-# ETF &amp; Mutual Fund Annual Returns API
+# Annual Returns API for ETFs &amp; Mutual Funds
 
 Returns historical annual total returns for an asset by calendar year.
+
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 The returned dataset depends on the asset type and the availability of historical performance data.
 
@@ -17,6 +19,16 @@ The returned dataset depends on the asset type and the availability of historica
 - **Stocks:** This endpoint returns an empty result. Annual total return history is not provided for individual stocks.
 
 An empty result indicates that annual return data does not exist for the requested asset; this is expected behavior.
+
+## Other Statistics, Performance &amp; Risk APIs
+
+For additional fund statistics and trailing performance indicators, see this related endpoint:
+
+- [**Statistics API for Stocks, ETFs &amp; Mutual Funds**](https://developers.finimpulse.com/v1/statistics/general/) — Access consolidated fund statistics, including trailing returns, category-relative performance, rankings, and distribution metrics.
+
+## Data Freshness
+
+Annual return data is updated as new fund reports become available, approximately once a month.
 
 ## When to Use This Endpoint
 - Analyze long-term historical performance of ETFs and mutual funds.
@@ -689,3 +701,10 @@ The response is an array, with each item representing a single calendar year and
 - Returns are expressed as decimal values (e.g., 0.25 represents a 25% return).
 - **annual_value** and **annual_category_value** may be null depending on historical coverage and asset type.
 - Quarterly breakdowns are optional and may not be present for all assets or years.
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

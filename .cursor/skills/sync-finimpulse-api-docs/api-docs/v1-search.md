@@ -1,7 +1,7 @@
 ---
 title: Asset Search API for Stocks, ETFs, Mutual Funds &amp; Indices
 created: 2026-01-23
-updated: 2026-11-17
+updated: 2026-12-09
 endpoint: POST v1/search
 auth: Bearer Token
 ---
@@ -14,17 +14,21 @@ Returns a unified, cross-asset search result for stocks, ETFs, mutual funds, and
 
 This endpoint returns a broad, normalized set of price, liquidity, performance, and classification fields for stocks, ETFs (including sector ETFs, e.g., XLK, XLF), mutual funds, and indices, so different asset types can be ranked and compared in a single response.
 
-For a focused field set covering core identification, pricing, and performance data only, use the [Lightweight Search API](https://developers.finimpulse.com/v1/search-lite/).
+## Other Search &amp; Discovery APIs 
+
+For lightweight asset discovery, market index data, and individual asset snapshots, see these related endpoints:
+
+- [**Lightweight Asset Search API**](https://developers.finimpulse.com/v1/search-lite/) — Find ticker symbols and retrieve essential asset information, current prices, and key performance metrics.
+- [**Global Market Index Search API**](https://developers.finimpulse.com/v1/market/index/) — Search global market indices and retrieve closing prices and key performance metrics.
+- [**Lightweight Summary API**](https://developers.finimpulse.com/v1/summary-lite/) — Retrieve a compact snapshot of a selected stock, ETF, or mutual fund, including pricing, valuation, and key asset information.
 
 ## Coverage
 
-Asset TypesStocks, ETFs, mutual funds, indices Exchanges~108 ([download the full list](https://developers.finimpulse.com/wp-content/uploads/2026/11/exchanges.txt)) Market Regions~60 ([download the full list](https://developers.finimpulse.com/wp-content/uploads/2026/11/market_region_codes.txt)) Listings730,000+
-
-Coverage figures are approximate and may change over time.
+Asset TypesStocks, ETFs, mutual funds, indices Exchanges~108 ([download the full list](https://developers.finimpulse.com/wp-content/uploads/2026/11/exchanges.txt)) Market Regions~60 ([download the full list](https://developers.finimpulse.com/wp-content/uploads/2026/11/market_region_codes.txt)) Listings730,000+Coverage figures are approximate and may change over time.
 
 ## Data Freshness
 
-Price fields are delayed by up to one hour. Other fields are updated as their values change.
+Price fields are updated once per hour. Other fields are updated as their values change.
 
 The time of the latest price update is returned in **current_price_update_time**, and the time of the latest record update is returned in **update_time**.
 
@@ -373,6 +377,8 @@ The response contains pagination metadata and a list of matched assets.
 
 - **symbol**   
      `string` — Asset identifier (ticker symbol).
+- **isin**   
+     `string` — International Securities Identification Number (ISIN).
 - **logo**   
      `string` — URL of the company or fund logo image.
 - **display_name**   
@@ -423,9 +429,9 @@ The response contains pagination metadata and a list of matched assets.
 
 
 - **current_price**   
-     `number` — Most recent traded price collected at the time indicated by `current_price_update_time`. May reflect a delay of up to one hour.
+     `number` — Most recent traded price collected at the time indicated by `current_price_update_time`.
 - **current_price_usd**   
-     `number` — Most recent traded price collected at the time indicated by `current_price_update_time`, normalized to USD. May reflect a delay of up to one hour.
+     `number` — Most recent traded price collected at the time indicated by `current_price_update_time`, normalized to USD.
 - **current_price_update_time**   
      `string` — Timestamp of the most recent price update (ISO 8601).
 - **regular_market_price**   
@@ -574,8 +580,8 @@ The response contains pagination metadata and a list of matched assets.
 ```json
 {
     "result": {
-        "total_count": 181,
-        "search_after_token": "eyJSZXF1ZXN0RGF0YSI6eyJzZWFyY2hfdGV4dCI6Ik5WIiwiaXNfYXV0b2NvbXBsZXRlIjpmYWxzZSwicXVvdGVfdHlwZXMiOlszXSwiaGFzX3B1YmxpY19maW5hbmNpYWxfcmVwb3J0cyI6dHJ1ZSwic3ltYm9scyI6bnVsbCwic2VsZWN0X2lkZW50aWZpZXJzIjpudWxsLCJxdWVyeSI6eyJmaWVsZCI6ImFtb3VudF91c2QiLCJ0eXBlIjoiZ3QiLCJ2YWx1ZSI6MTAwMDAwMDAwMDB9LCJvcmRlcl9ieSI6eyJvcmRlcl9maWVsZCI6ImFtb3VudF91c2QiLCJvcmRlcl90eXBlIjoiRGVzYyIsIm5leHQiOnsib3JkZXJfZmllbGQiOiJzeW1ib2wiLCJvcmRlcl90eXBlIjoiQXNjIiwibmV4dCI6bnVsbH19LCJsaW1pdCI6Mywib2Zmc2V0IjpudWxsLCJ1aWQiOm51bGx9LCJTZWFyY2hBZnRlckRhdGEiOnsiVmVyc2lvbiI6MSwiU2VhcmNoQWZ0ZXJWYWx1ZXMiOnsiYW1vdW50X3VzZCI6NDg3OTE0MjYxNzA4OC4wLCJzeW1ib2wiOiJOVkRBIiwicmFuayI6MjM4ODd9LCJUb2tlblJlYWxPZmZzZXQiOjMsIlRvdGFsQ291bnQiOjE4MX19",
+        "total_count": 49121,
+        "search_after_token": "eyJSZXF1ZXN0RGF0YSI6eyJzZWFyY2hfdGV4dCI6Ik5WIiwiaXNfYXV0b2NvbXBsZXRlIjpmYWxzZSwicXVvdGVfdHlwZXMiOlszXSwiaGFzX3B1YmxpY19maW5hbmNpYWxfcmVwb3J0cyI6dHJ1ZSwic3ltYm9scyI6bnVsbCwic2VsZWN0X2lkZW50aWZpZXJzIjpudWxsLCJxdWVyeSI6eyJmaWVsZCI6ImFtb3VudF91c2QiLCJ0eXBlIjoiZ3QiLCJ2YWx1ZSI6MTAwMDAwMDAwMDB9LCJvcmRlcl9ieSI6eyJvcmRlcl9maWVsZCI6ImFtb3VudF91c2QiLCJvcmRlcl90eXBlIjoiRGVzYyIsIm5leHQiOnsib3JkZXJfZmllbGQiOiJzeW1ib2wiLCJvcmRlcl90eXBlIjoiQXNjIiwibmV4dCI6bnVsbH19LCJsaW1pdCI6Mywib2Zmc2V0IjpudWxsLCJ1aWQiOm51bGx9LCJTZWFyY2hBZnRlckRhdGEiOnsiVmVyc2lvbiI6MSwiU2VhcmNoQWZ0ZXJWYWx1ZXMiOnsiYW1vdW50X3VzZCI6Mzc3ODUyMTU4NTI2MC42OTE0NTYsInN5bWJvbCI6Ik5WREQuWEMiLCJyYW5rIjoyMDAwMX0sIlRva2VuUmVhbE9mZnNldCI6MywiVG90YWxDb3VudCI6NDkxMjF9fQ==",
         "items_count": 3,
         "items": [
             {
@@ -586,20 +592,21 @@ The response contains pagination metadata and a list of matched assets.
                 "quote_type": "stock",
                 "logo": "https://cdn.finimpulse.com/0bf85aae-791f-a689-a2c1-ebbf84e7cc81",
                 "quote_source_name": "Delayed Quote",
-                "fifty_day_average": 195.4632,
-                "fifty_day_average_change": 13.236801,
-                "fifty_day_average_change_percent": 6.7720175,
-                "two_hundred_day_average": 177.49045,
-                "two_hundred_day_average_change": 31.209549,
-                "two_hundred_day_average_change_percent": 17.58379,
-                "average_daily_volume_3_month": 41361,
-                "average_daily_volume_10_day": 23486,
+                "isin": "US67066G1040",
+                "fifty_day_average": 188.312,
+                "fifty_day_average_change": 20.388,
+                "fifty_day_average_change_percent": 10.8267136,
+                "two_hundred_day_average": 177.75835,
+                "two_hundred_day_average_change": 30.94165,
+                "two_hundred_day_average_change_percent": 17.406581,
+                "average_daily_volume_3_month": 65532,
+                "average_daily_volume_10_day": 211805,
                 "one_year_return": 28.875,
                 "three_year_return": 398.21,
                 "currency": "EUR",
                 "current_price": 208.7,
                 "current_price_usd": 234.943142199,
-                "current_price_update_time": "2026-11-01T16:02:22Z",
+                "current_price_update_time": "2026-11-18T16:05:09Z",
                 "regular_market_price": 208.7,
                 "regular_market_price_usd": 234.943142199,
                 "regular_market_price_change": 4.149994,
@@ -614,28 +621,28 @@ The response contains pagination metadata and a list of matched assets.
                 "exchange": "MIL",
                 "exchange_timezone_name": "Europe/Rome",
                 "exchange_timezone_short_name": "CET",
-                "fifty_two_week_low_change": 64.23999,
-                "fifty_two_week_low_change_percent": 44.46905,
+                "fifty_two_week_low_change": 74.5,
+                "fifty_two_week_low_change_percent": 55.514157,
                 "fifty_two_week_high_change": -7.350006,
                 "fifty_two_week_high_change_percent": -3.4019932,
-                "fifty_two_week_low": 144.46,
+                "fifty_two_week_low": 134.2,
                 "fifty_two_week_high": 216.05,
-                "fifty_two_week_change_percent": 1.496005,
-                "trailing_annual_dividend_rate": 0.28,
-                "trailing_annual_dividend_rate_usd": 0.3152088156,
-                "trailing_annual_dividend_yield": 0.13688585,
+                "fifty_two_week_change_percent": -12.969196,
+                "trailing_annual_dividend_rate": 0,
+                "trailing_annual_dividend_rate_usd": 0,
+                "trailing_annual_dividend_yield": 0,
                 "dividend_rate": 0.88,
                 "dividend_rate_usd": 0.9906562776,
-                "dividend_yield": 0.48,
+                "dividend_yield": 0.61,
                 "time_offset": 3600,
                 "market_region": "IT",
                 "sector": "Technology",
                 "industry": "Semiconductors",
                 "amount": 5039478800384,
                 "amount_usd": 5673171942536.962,
-                "update_time": "2026-11-02T16:05:34Z",
+                "update_time": "2026-11-18T16:05:09Z",
                 "usd_rate": 1.12574577,
-                "beta": 2.216,
+                "beta": 2.247,
                 "founded_date": "2019-12-02T08:00:00Z",
                 "fund_inception_date": null,
                 "free_cash_flow_margin": null,
@@ -649,144 +656,146 @@ The response contains pagination metadata and a list of matched assets.
                 "one_year_change_percent_basic_eps": null
             },
             {
-                "symbol": "0R1I.IL",
+                "symbol": "NVDA.SN",
                 "display_name": null,
-                "short_name": "NVIDIA CORP NVIDIA ORD SHS",
+                "short_name": "NVIDIA CORP.",
                 "long_name": "NVIDIA Corporation",
                 "quote_type": "stock",
-                "logo": "https://cdn.finimpulse.com/f9642c01-5bcd-8a22-fb57-d0f7c87c414e",
+                "logo": "https://cdn.finimpulse.com/55940bbe-0c65-4426-47e8-c9489a465d49",
                 "quote_source_name": "Delayed Quote",
-                "fifty_day_average": 222.796,
-                "fifty_day_average_change": -15.445999,
-                "fifty_day_average_change_percent": -6.932799,
-                "two_hundred_day_average": 205.03142,
-                "two_hundred_day_average_change": 2.3185883,
-                "two_hundred_day_average_change_percent": 1.1308453,
-                "average_daily_volume_3_month": 759955,
-                "average_daily_volume_10_day": 585013,
-                "one_year_return": 1.592,
-                "three_year_return": -53.048,
+                "isin": "US67066G1040",
+                "fifty_day_average": 157067.19,
+                "fifty_day_average_change": -156909.06,
+                "fifty_day_average_change_percent": -99.89933,
+                "two_hundred_day_average": 175191.53,
+                "two_hundred_day_average_change": -175033.4,
+                "two_hundred_day_average_change_percent": -99.90974,
+                "average_daily_volume_3_month": 8,
+                "average_daily_volume_10_day": 0,
+                "one_year_return": -16.875,
+                "three_year_return": null,
                 "currency": "USD",
-                "current_price": 207.35,
-                "current_price_usd": 207.35,
-                "current_price_update_time": "2026-11-02T17:42:38Z",
-                "regular_market_price": 207.35,
-                "regular_market_price_usd": 207.35,
-                "regular_market_price_change": 2.050003,
-                "regular_market_price_change_usd": 2.050003,
-                "regular_market_price_change_percent": 0.9985402,
-                "regular_market_time": "2026-11-02T17:27:33Z",
-                "regular_market_volume": 568826,
+                "current_price": 158.12,
+                "current_price_usd": 158.12,
+                "current_price_update_time": "2026-11-19T00:20:10Z",
+                "regular_market_price": 158.12,
+                "regular_market_price_usd": 158.12,
+                "regular_market_price_change": 0,
+                "regular_market_price_change_usd": 0,
+                "regular_market_price_change_percent": 0,
+                "regular_market_time": "2026-11-17T14:07:49Z",
+                "regular_market_volume": 20,
                 "pre_market_price": null,
                 "pre_market_price_usd": null,
                 "pre_market_time": null,
-                "full_exchange_name": "IOB",
-                "exchange": "IOB",
+                "full_exchange_name": "Santiago",
+                "exchange": "SGO",
+                "exchange_timezone_name": "America/Santiago",
+                "exchange_timezone_short_name": "CLST",
+                "fifty_two_week_low_change": 0,
+                "fifty_two_week_low_change_percent": 0,
+                "fifty_two_week_high_change": -233311.88,
+                "fifty_two_week_high_change_percent": -99.93227,
+                "fifty_two_week_low": 158.12,
+                "fifty_two_week_high": 233470,
+                "fifty_two_week_change_percent": -99.87593,
+                "trailing_annual_dividend_rate": 0,
+                "trailing_annual_dividend_rate_usd": 0,
+                "trailing_annual_dividend_yield": 0,
+                "dividend_rate": 1,
+                "dividend_rate_usd": 1,
+                "dividend_yield": 0.47,
+                "time_offset": -10800,
+                "market_region": "CL",
+                "sector": "Technology",
+                "industry": "Semiconductors",
+                "amount": 3818123427840,
+                "amount_usd": 3818123427840,
+                "update_time": "2026-11-19T00:20:10Z",
+                "usd_rate": null,
+                "beta": 2.247,
+                "founded_date": "2024-07-02T13:30:00Z",
+                "fund_inception_date": null,
+                "free_cash_flow_margin": null,
+                "return_on_invested_capital": null,
+                "net_margin": null,
+                "return_on_equity": null,
+                "debt_to_equity": null,
+                "revenue_stability": null,
+                "revenue_growth": null,
+                "eps_growth": null,
+                "one_year_change_percent_basic_eps": null
+            },
+            {
+                "symbol": "NVDD.XC",
+                "display_name": null,
+                "short_name": "NVIDIA Corp",
+                "long_name": "NVIDIA Corporation",
+                "quote_type": "stock",
+                "logo": "https://cdn.finimpulse.com/f9dd4867-b96a-5293-4343-6331ab728063",
+                "quote_source_name": null,
+                "isin": "US67066G1040",
+                "fifty_day_average": 191.85,
+                "fifty_day_average_change": -51.33,
+                "fifty_day_average_change_percent": -26.755276,
+                "two_hundred_day_average": 178.59254,
+                "two_hundred_day_average_change": -38.07254,
+                "two_hundred_day_average_change_percent": -21.318102,
+                "average_daily_volume_3_month": 45,
+                "average_daily_volume_10_day": 180,
+                "one_year_return": -11.001,
+                "three_year_return": 209.005,
+                "currency": "EUR",
+                "current_price": 140.68,
+                "current_price_usd": 154.74645252,
+                "current_price_update_time": "2026-11-17T17:30:34Z",
+                "regular_market_price": 140.52,
+                "regular_market_price_usd": 154.57045428,
+                "regular_market_price_change": -3.9600067,
+                "regular_market_price_change_usd": -4.3559638099263,
+                "regular_market_price_change_percent": -2.7378366,
+                "regular_market_time": "2026-11-18T14:54:56Z",
+                "regular_market_volume": 192,
+                "pre_market_price": null,
+                "pre_market_price_usd": null,
+                "pre_market_time": null,
+                "full_exchange_name": "Cboe UK",
+                "exchange": "CXE",
                 "exchange_timezone_name": "Europe/London",
                 "exchange_timezone_short_name": "GMT",
-                "fifty_two_week_low_change": 107.350006,
-                "fifty_two_week_low_change_percent": 107.35,
-                "fifty_two_week_high_change": -36.01999,
-                "fifty_two_week_high_change_percent": -14.800505,
-                "fifty_two_week_low": 100,
-                "fifty_two_week_high": 243.37,
-                "fifty_two_week_change_percent": -1.1412323,
-                "trailing_annual_dividend_rate": 0.016,
-                "trailing_annual_dividend_rate_usd": 0.016,
-                "trailing_annual_dividend_yield": 0.00779347,
-                "dividend_rate": 0.4,
-                "dividend_rate_usd": 0.4,
-                "dividend_yield": 0.34,
+                "fifty_two_week_low_change": 5.5200043,
+                "fifty_two_week_low_change_percent": 4.088892,
+                "fifty_two_week_high_change": -73.67999,
+                "fifty_two_week_high_change_percent": -34.397757,
+                "fifty_two_week_low": 135,
+                "fifty_two_week_high": 214.2,
+                "fifty_two_week_change_percent": -11.522013,
+                "trailing_annual_dividend_rate": 0,
+                "trailing_annual_dividend_rate_usd": 0,
+                "trailing_annual_dividend_yield": 0,
+                "dividend_rate": 0.88,
+                "dividend_rate_usd": 0.96799032,
+                "dividend_yield": 0.61,
                 "time_offset": 0,
                 "market_region": "GB",
                 "sector": "Technology",
                 "industry": "Semiconductors",
-                "amount": 5131456741376,
-                "amount_usd": 5131456741376,
-                "update_time": "2026-11-02T17:42:38Z",
-                "usd_rate": null,
-                "beta": 1.693779,
-                "founded_date": "2014-11-04T08:00:00Z",
+                "amount": 3435053973504,
+                "amount_usd": 3778521585260.6914,
+                "update_time": "2026-11-18T16:47:45Z",
+                "usd_rate": 1.099989,
+                "beta": 2.247,
+                "founded_date": "2023-03-13T08:00:00Z",
                 "fund_inception_date": null,
-                "free_cash_flow_margin": 0.50366308,
-                "return_on_invested_capital": 0.6676865922020258,
-                "net_margin": 0.55602534,
-                "return_on_equity": 0.76333339,
-                "debt_to_equity": 0.07018748,
-                "revenue_stability": 0.878539068377033,
-                "revenue_growth": 0.5165969048251269,
-                "eps_growth": 0.6632099331361276,
-                "one_year_change_percent_basic_eps": 65.993265
-            },
-            {
-                "symbol": "NVDA",
-                "display_name": "NVIDIA",
-                "short_name": "NVIDIA Corporation",
-                "long_name": "NVIDIA Corporation",
-                "quote_type": "stock",
-                "logo": "https://cdn.finimpulse.com/f77c41e6-f5cd-653b-1d73-b179528f1095",
-                "quote_source_name": "Nasdaq Real Time Price",
-                "fifty_day_average": 221.7486,
-                "fifty_day_average_change": -19.688599,
-                "fifty_day_average_change_percent": -8.878793,
-                "two_hundred_day_average": 204.38455,
-                "two_hundred_day_average_change": -2.3245544,
-                "two_hundred_day_average_change_percent": -1.1373435,
-                "average_daily_volume_3_month": 114133204,
-                "average_daily_volume_10_day": 98524360,
-                "one_year_return": -0.212,
-                "three_year_return": 348.972,
-                "currency": "USD",
-                "current_price": 204.5,
-                "current_price_usd": 204.5,
-                "current_price_update_time": "2026-11-03T11:53:20Z",
-                "regular_market_price": 202.06,
-                "regular_market_price_usd": 202.06,
-                "regular_market_price_change": -2.5800018,
-                "regular_market_price_change_usd": -2.5800018,
-                "regular_market_price_change_percent": -1.2607515,
-                "regular_market_time": "2026-11-02T21:00:01Z",
-                "regular_market_volume": 119222246,
-                "pre_market_price": 205.33,
-                "pre_market_price_usd": 205.33,
-                "pre_market_time": "2026-11-03T10:24:32Z",
-                "full_exchange_name": "NasdaqGS",
-                "exchange": "NMS",
-                "exchange_timezone_name": "America/New_York",
-                "exchange_timezone_short_name": "EST",
-                "fifty_two_week_low_change": 37.789993,
-                "fifty_two_week_low_change_percent": 23.004805,
-                "fifty_two_week_high_change": -41.309998,
-                "fifty_two_week_high_change_percent": -16.974154,
-                "fifty_two_week_low": 164.27,
-                "fifty_two_week_high": 243.37,
-                "fifty_two_week_change_percent": -1.0827541,
-                "trailing_annual_dividend_rate": 0.28,
-                "trailing_annual_dividend_rate_usd": 0.28,
-                "trailing_annual_dividend_yield": 0.13682564,
-                "dividend_rate": 1,
-                "dividend_rate_usd": 1,
-                "dividend_yield": 0.49,
-                "time_offset": -18000,
-                "market_region": "US",
-                "sector": "Technology",
-                "industry": "Semiconductors",
-                "amount": 4879142617088,
-                "amount_usd": 4879142617088,
-                "update_time": "2026-11-03T10:24:46Z",
-                "usd_rate": null,
-                "beta": 2.216,
-                "founded_date": "1999-01-22T14:30:00Z",
-                "fund_inception_date": null,
-                "free_cash_flow_margin": 0.50366308,
-                "return_on_invested_capital": 0.6676865922020258,
-                "net_margin": 0.55602534,
-                "return_on_equity": 0.76333339,
-                "debt_to_equity": 0.07018748,
-                "revenue_stability": 0.878539068377033,
-                "revenue_growth": 0.5165969048251269,
-                "eps_growth": 0.6632099331361276,
-                "one_year_change_percent_basic_eps": 65.993265
+                "free_cash_flow_margin": null,
+                "return_on_invested_capital": null,
+                "net_margin": null,
+                "return_on_equity": null,
+                "debt_to_equity": null,
+                "revenue_stability": null,
+                "revenue_growth": null,
+                "eps_growth": null,
+                "one_year_change_percent_basic_eps": null
             }
         ]
     }
@@ -801,7 +810,7 @@ The response contains pagination metadata and a list of matched assets.
 - **net_margin**, **free_cash_flow_margin**, **return_on_equity**, **return_on_invested_capital**, **revenue_growth**, and **eps_growth** are expressed as decimal fractions (for example, 0.27 = 27%).
 - **debt_to_equity** and **beta** are expressed as multiples (for example, a **debt_to_equity** of 1.34 means debt equals 1.34 times equity).
 
-## Pagination &amp; Limits 
+## Pagination &amp; Limits 
 
 You can control how many records a response returns and page through large result sets using the **limit** and **offset** parameters or the **search_after_token** value.
 
@@ -813,10 +822,7 @@ You can control how many records a response returns and page through large resul
 
 ## Related APIs
 
-- [Lightweight Search API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/search-lite/)
-- [Global Market Index Search API ](https://developers.finimpulse.com/v1/market/index/)
 - [Market Price API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/market-price/)
-- [Summary Data API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/summary/)
 - [Lightweight Summary API for Stocks, ETFs &amp; Mutual Funds](https://developers.finimpulse.com/v1/summary-lite/)
 - [Company, ETF &amp; Mutual Fund Profile API](https://developers.finimpulse.com/v1/profile/)
 - [Historical Price Data API for Stocks, ETFs, Mutual Funds &amp; Indices](https://developers.finimpulse.com/v1/histories/)

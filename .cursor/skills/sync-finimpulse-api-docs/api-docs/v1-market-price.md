@@ -1,14 +1,16 @@
 ---
-title: Market Price API for Stocks, ETFs &amp; Mutual Funds
+title: Global Market Prices API for Stocks, ETFs &amp; Mutual Funds
 created: 2026-06-12
-updated: 2026-11-03
+updated: 2026-12-09
 endpoint: GET v1/market-price/{symbol}
 auth: Bearer Token
 ---
 
-# Market Price API for Stocks, ETFs &amp; Mutual Funds
+# Global Market Prices API for Stocks, ETFs &amp; Mutual Funds
 
 Returns a current market price snapshot for a single asset symbol. 
+
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 This endpoint returns current market price data for stocks, ETFs, and mutual funds, including the most recent traded price, session prices and changes, trading volume, and market capitalization where applicable.
 
@@ -22,9 +24,17 @@ For assets listed on US exchanges, the response includes prices for three tradin
 
 For assets listed on non-US exchanges, only the regular session price and current price are returned.
 
-## Data Freshness 
+## Other Price &amp; Exchange Rate APIs 
 
-Price data may be delayed by up to one hour. For assets listed on **HKSE**, **LSE**, **NasdaqGS**, **NYSE**, **Tokyo**, and **XETRA**, the delay is up to 30 minutes. To check when a specific price was last updated, use the **current_price_update_time** field.
+For ticker discovery, historical asset prices, and currency exchange rates, see these related endpoints:
+
+- [**Lightweight Asset Search API**](https://developers.finimpulse.com/v1/search-lite/) — Find ticker symbols and retrieve essential identification, pricing, and performance data across asset classes.
+- [**Historical Prices API**](https://developers.finimpulse.com/v1/histories/) — Retrieve historical prices, dividends, stock splits, and capital gains for stocks, ETFs, mutual funds, and indices.
+- [**Historical Forex Rates API**](https://developers.finimpulse.com/v1/histories/currencies/) — Access historical OHLC exchange rates for currency pairs across configurable date ranges and intervals.
+
+## Data Freshness 
+
+Price data is updated once per hour. For assets listed on **HKSE**, **LSE**, **NasdaqGS**, **NYSE**, **Tokyo**, and **XETRA**, prices are updated every 30 minutes. To check when a specific price was last updated, use the **current_price_update_time** field.
 
 ## Asset Type Compatibility
 
@@ -140,6 +150,8 @@ req.end();
 
 - **symbol**   
      `string` — Asset identifier (ticker symbol).
+- **isin**   
+     `string` — International Securities Identification Number (ISIN).
 - **name**   
      `string` — Asset display name.
 - **quote_type**   
@@ -245,6 +257,7 @@ Applicable to assets listed on US exchanges only.
         "name": "Apple",
         "quote_type": "stock",
         "currency": "USD",
+        "isin": "US0378331005",
         "regular_market_volume": 32437635,
         "market_cap": 4938670276608,
         "usd_rate": null,
@@ -271,3 +284,11 @@ Applicable to assets listed on US exchanges only.
     }
 }
 ```
+
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

@@ -1,20 +1,28 @@
 ---
-title: Historical ETF Holdings Reporting Dates API
+title: Historical Holdings Reporting Dates API
 created: 2026-05-27
-updated: 2026-11-03
+updated: 2026-11-30
 endpoint: POST v1/holdings/history/dates/{symbol}
 auth: Bearer Token
 ---
 
-# Historical ETF Holdings Reporting Dates API
+# Historical Holdings Reporting Dates API
 
 Returns the list of available historical holdings reporting dates for the selected ETF.
 
-This endpoint serves as the entry point to the historical holdings dataset in the FinImpulse API. It lists the dates for which holdings data is available for the requested ETF, so you can build a valid request to [**v1/holdings/history**](https://developers.finimpulse.com/v1/holdings/history/).
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
+
+This endpoint serves as the entry point to the historical holdings dataset in the FinImpulse API. It lists the dates for which holdings data is available for the requested ETF.
 
 Historical holdings coverage begins on **January 1, 2026**, for most ETFs (~10,000 symbols). A subset of ~500 ETFs includes records dating back to 2023-2025. The full list of covered symbols with individual start and end dates is available for download [here](https://developers.finimpulse.com/wp-content/uploads/2026/09/etf-holdings.txt).
 
 **Note:** Historical holdings snapshots are not updated on a fixed schedule. Update frequency depends on the ETF and may range from several times per week to once per month.
+
+## Other ETF &amp; Fund Holdings APIs
+
+After identifying an available reporting date, use the following endpoint to retrieve the corresponding ETF portfolio composition:
+
+- [**Historical ETF Holdings API**](https://developers.finimpulse.com/v1/holdings/history/) — Retrieve complete ETF holdings records for a selected symbol and reporting date, including position weights and market values.
 
 ## Historical Holdings Workflow
 
@@ -46,7 +54,9 @@ If no holdings data is available for the requested symbol, the response returns 
 - **offset**   
      `integer` *(optional)* — Pagination offset (0-based).
 - **limit**   
-     `integer` *(optional)* — Maximum number of matched records returned (user-defined).
+     `integer` *(optional)* — Maximum number of matched items returned (user-defined). 
+    - Default: 100
+    - Maximum: 1000
 - **tag**   
      `string` *(optional)* — User-defined identifier for the task (max 255 characters). It is returned in the response data object, allowing you to match results with the corresponding request. It does not affect API processing or filtering logic.
 
@@ -228,3 +238,11 @@ Each item represents one available holdings reporting date for the requested ETF
     }
 }
 ```
+
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

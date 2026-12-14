@@ -1,7 +1,7 @@
 ---
 title: Corporate Earnings &amp; IPO Calendar API
 created: 2026-09-29
-updated: 2026-11-17
+updated: 2026-11-19
 endpoint: POST v1/events/tickers
 auth: Bearer Token
 ---
@@ -13,6 +13,12 @@ Returns upcoming and historical corporate events associated with specific ticker
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
 This endpoint provides past and upcoming corporate earnings and IPO events. Each record contains the event type, ticker symbol, company name, and event date and time, along with type-specific details such as EPS estimates and actual results for earnings, or deal status and listing exchange for IPOs.
+
+## Other News, Event &amp; Calendar APIs
+
+For detailed earnings estimates and reported financial results associated with corporate earnings events, see this related endpoint:
+
+- [**Earnings &amp; Analyst Estimates API**](https://developers.finimpulse.com/v1/analysis/earnings/) — Retrieve earnings and revenue estimates, EPS actuals, earnings surprises, estimate revisions, and growth metrics.
 
 ## Coverage
 

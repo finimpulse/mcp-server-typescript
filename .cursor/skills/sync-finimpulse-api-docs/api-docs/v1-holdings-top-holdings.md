@@ -1,16 +1,24 @@
 ---
-title: Top 10 ETF &amp; Mutual Fund Holdings API
+title: Top 10 Holdings API for ETFs &amp; Mutual Funds
 created: 2026-01-12
-updated: 2026-11-05
+updated: 2026-12-02
 endpoint: POST v1/holdings/top-holdings
 auth: Bearer Token
 ---
 
-# Top 10 ETF &amp; Mutual Fund Holdings API
+# Top 10 Holdings API for ETFs &amp; Mutual Funds
 
 Returns the list of top 10 holdings for a fund-like asset, including ETFs and mutual funds.
 
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
+
 This endpoint provides a ranked breakdown of the 10 most significant underlying positions in a fund portfolio, expressed as a percentage of total net assets. It is typically used to show portfolio concentration and exposure to individual securities.
+
+## Other ETF &amp; Fund Holdings APIs
+
+For complete historical ETF portfolio composition beyond the largest holdings, see this related endpoint:
+
+- [**Historical ETF Holdings API**](https://developers.finimpulse.com/v1/holdings/history/) — Access full ETF holdings snapshots for specific reporting dates, including individual positions, portfolio weights, and market values.
 
 ## Asset Type Compatibility
 - **Mutual funds**: Returns a list of the top 10 holdings when holdings disclosure data is available.
@@ -28,8 +36,6 @@ This endpoint provides a ranked breakdown of the 10 most significant underlying 
 
 - **symbol**   
      `string` *(required)* — Asset identifier (ticker symbol).
-- **limit**   
-     `integer` *(optional)* — Maximum number of matched items returned (user-defined).
 - **filters**   
      `array` *(optional)* — Optional filter expressions. Each filter condition is defined as `[field, operator, value]`. Conditions can be combined using the logical operators `and`, `or`, and `not`. **Supported operators:** *Any field type (numbers, strings, booleans, dates):*
     - `=` - equals
@@ -77,7 +83,6 @@ curl --location "https://api.finimpulse.com/v1/holdings/top-holdings" \
   --header "Authorization: Bearer <API_TOKEN>" \
   -d '{
       "symbol": "SPY",
-      "limit": 10,
       "filters": [
           "holding_name",
           "like",
@@ -107,7 +112,6 @@ client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("app
 
 var json = @"{
     ""symbol"": ""SPY"",
-    ""limit"": 10,
     ""filters"": [
         ""holding_name"",
         ""like"",
@@ -144,7 +148,6 @@ curl_setopt_array($curl, [
   CURLOPT_POSTFIELDS => json_encode(
 [
       "symbol" => "SPY",
-      "limit" => 10,
       "filters" => [
         "holding_name",
         "like",
@@ -179,7 +182,6 @@ headers = {
 }
 data = {
     "symbol": "SPY",
-    "limit": 10,
     "filters": [
         "holding_name",
         "like",
@@ -210,7 +212,6 @@ const https = require('https');
 
 const data = JSON.stringify({
     "symbol": "SPY",
-    "limit": 10,
     "filters": [
         "holding_name",
         "like",
@@ -340,3 +341,10 @@ The response contains a paginated list of holdings records for the requested ass
 - Holdings weights may not sum to exactly one due to rounding, partial disclosure, or excluded minor positions.
 - Percentages are expressed as decimal fractions.
 - Full calculation methodology and field definitions are documented in the [**Glossary**](https://finimpulse.com/glossary/).
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

@@ -1,18 +1,27 @@
 ---
-title: Stock Analyst Recommendations API
+title: Analyst Recommendations API
 created: 2026-03-04
-updated: 2026-11-05
+updated: 2026-11-30
 endpoint: POST v1/analysis/recommendations
 auth: Bearer Token
 ---
 
-# Stock Analyst Recommendations API
+# Analyst Recommendations API
 
 Returns analyst recommendation breakdown for a ticker over time (rating distribution), including counts for Strong Buy/Buy/Hold/Sell/Strong Sell.
+
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 This endpoint provides the data to power **Recommendations** charts and tables in the Analysis section.
 
 Analyst estimates, ratings, and price targets are sourced from third parties and provided for informational purposes only. FinImpulse does not guarantee their accuracy and does not present them as its own investment recommendations.
+
+## Other Analyst &amp; Earnings Data APIs
+
+For earnings forecasts and individual analyst rating actions, see these related endpoints:
+
+- [**Earnings &amp; Analyst Estimates API**](https://developers.finimpulse.com/v1/analysis/earnings/) — Retrieve earnings and revenue estimates, EPS actuals, estimate revisions, and growth metrics.
+- [**Analyst Upgrades, Downgrades &amp; Price Target Changes API**](https://developers.finimpulse.com/v1/analysis/upgrades-downgrades/) — Access individual analyst rating actions, including upgrades, downgrades, reiterations, and price target changes.
 
 ## Data Freshness
 
@@ -41,7 +50,9 @@ Analyst data is refreshed daily.
 - **end_date**   
      `string` *(optional)* — End of the date range filter (YYYY-MM-DD).
 - **limit**   
-     `integer` *(optional)* — Maximum number of matched items returned (user-defined).
+     `integer` *(optional)* — Maximum number of matched items returned (user-defined). 
+    - Default: 100
+    - Maximum: 1000
 - **offset**   
      `integer` *(optional)* — Pagination offset (0-based).
 - **filters**   
@@ -390,3 +401,10 @@ The response contains pagination fields and a list of recommendation snapshot re
 
 - Recommendation values are **counts** (number of analysts).
 - Records are typically returned as periodic snapshots (often monthly).
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

@@ -1,7 +1,7 @@
 ---
 title: Institutional Holders API for Stocks
 created: 2026-01-13
-updated: 2026-11-05
+updated: 2026-11-30
 endpoint: POST v1/holders/institutional
 auth: Bearer Token
 ---
@@ -10,7 +10,15 @@ auth: Bearer Token
 
 Returns a paginated list of institutional holders for an asset.
 
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
+
 This endpoint returns a list of **institutional holders**, including each holder’s reported position, percent held, and estimated value. Supports filtering and sorting.
+
+## Other Ownership &amp; Insider Data APIs
+
+For fund-specific ownership of individual stocks, see this related endpoint:
+
+- [**Mutual Fund &amp; ETF Holders API**](https://developers.finimpulse.com/v1/holders/mutual-funds/) — Identify mutual funds and ETFs holding a stock, including their reported positions, ownership percentages, and estimated values.
 
 ## Asset Type Compatibility
 This endpoint is primarily relevant for **stocks**.
@@ -36,7 +44,9 @@ For **ETFs** and **mutual funds**, the response is typically empty because insti
 - **symbol**   
      `string` *(required)* — Asset identifier (ticker symbol).
 - **limit**   
-     `integer` *(optional)* — Maximum number of matched items returned (user-defined).
+     `integer` *(optional)* — Maximum number of matched items returned (user-defined). 
+    - Default: 100
+    - Maximum: 1000
 - **offset**   
      `integer` *(optional)* — Pagination offset (0-based).
 - **filters**   
@@ -326,3 +336,11 @@ Returns an object with pagination metadata and an array of institutional holder 
     }
 }
 ```
+
+
+## Related Resources
+
+- [API Sandbox](https://developers.finimpulse.com/sandbox/)
+- [MCP Server](https://developers.finimpulse.com/model-context-protocol/)
+- [Glossary](https://finimpulse.com/glossary/)
+- [API Pricing](https://finimpulse.com/api/pricing/)

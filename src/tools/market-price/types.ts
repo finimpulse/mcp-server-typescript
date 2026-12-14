@@ -1,6 +1,7 @@
 export interface MarketPriceResponse {
 	// Identification Fields
 	symbol: string;
+	isin: string;
 	name: string | null;
 	quote_type: string;
 	currency: string | null;
