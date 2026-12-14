@@ -78,7 +78,7 @@ server.registerTool(
 - `title` — short human name shown in Claude / ChatGPT instead of the tool name. Take the endpoint `label` from `GET /api/playground/settings` (the Playground catalog), without a "— FinImpulse" suffix.
 - `annotations` — `readOnlyToolAnnotations` (all three hints set explicitly: `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`). Every current endpoint only reads data.
 
-The description is read by a model in a chat, not by a visitor of the docs site. It says: what data is returned; asset-type coverage only if it differs by type (e.g. "for ETFs and mutual funds returns an empty result"); when to use it, including related tools to call first (e.g. "Use get_options_expirations to discover valid dates"). The spec text is written for the docs site, so rewrite these parts instead of copying them:
+The description is read by a model in a chat, not by a visitor of the docs site. It says: what data is returned; asset-type coverage only if it differs by type (e.g. "for ETFs and mutual funds returns an empty result"); when to use it, including related tools to call first (e.g. "Use get_holdings_history_dates to discover valid dates"). The spec text is written for the docs site, so rewrite these parts instead of copying them:
 
 | Spec wording | Why it does not fit | Write instead |
 |---|---|---|
@@ -124,7 +124,7 @@ describe('get_analysis_analysts', () => {
 
 Assert on `result.content[0]` (the JSON). Pages with units also return the docs note in `content[1]`; do not assert the content length.
 
-Args: only required fields plus `limit: 3` on lists. `AAPL` for stocks, `SPY` for ETF/fund-only endpoints (`holdings/*`). If a required arg must come from another endpoint, fetch it first in the test (see `get_options_chain` in `tests/tools/options.test.ts`).
+Args: only required fields plus `limit: 3` on lists. `AAPL` for stocks, `SPY` for ETF/fund-only endpoints (`holdings/*`). If a required arg must come from another endpoint, fetch it first in the test (see `get_holdings_history` in `tests/tools/holdings.test.ts`).
 
 ## Step 4: Verify and refresh the manifest
 

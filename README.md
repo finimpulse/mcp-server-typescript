@@ -264,7 +264,7 @@ For clients that support stdio only, configure the client to launch the server w
 
 ## Available Tools
 
-The server exposes 40 tools across 12 functional groups.
+The server exposes 37 tools across 11 functional groups.
 
 ### Search & Discovery
 
@@ -336,14 +336,6 @@ The server exposes 40 tools across 12 functional groups.
 | `get_statistics_general` | Key statistics and performance indicators: valuation, dividends, risk, trailing returns. |
 | `get_statistics_risks` | Risk-adjusted performance metrics (Alpha, Beta, Sharpe, Treynor, R-squared) across 3y/5y/10y horizons. |
 | `get_statistics_annual_returns` | Historical annual total returns by calendar year with quarterly breakdowns. |
-
-### Options Data
-
-| Tool | Description |
-|------|-------------|
-| `get_options_expirations` | Available option expiration dates for an underlying symbol. |
-| `get_options_chain` | Full option chain for a given expiration: calls and puts with pricing, bid/ask, volume, open interest, and implied volatility. |
-| `get_options_contracts` | Single option contract snapshot: pricing, bid/ask, volume, open interest, implied volatility, moneyness, and Greeks. |
 
 ### ETF & Fund Holdings
 
