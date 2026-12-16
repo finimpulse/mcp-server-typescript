@@ -264,7 +264,7 @@ For clients that support stdio only, configure the client to launch the server w
 
 ## Available Tools
 
-The server exposes 37 tools across 11 functional groups.
+The server exposes 41 tools (40 data tools plus `get_api_docs`) across 11 functional groups.
 
 ### Search & Discovery
 
@@ -279,6 +279,10 @@ The server exposes 37 tools across 11 functional groups.
 | Tool | Description |
 |------|-------------|
 | `get_market_price` | Current market price snapshot: pre-market, regular, and post-market session prices for US-listed assets, plus the latest traded price. |
+| `get_us_stocks_quotes` | Best bid and ask prices and sizes for US stocks and ETFs over the last 24 hours. |
+| `get_us_stocks_trades` | Individual trades with price, size, and initiating side when available for US stocks and ETFs over the last 24 hours. |
+| `get_us_stocks_ohlcv` | 1-second, 1-minute, and 1-hour OHLCV candles for US stocks and ETFs over the last 24 hours. |
+| `get_us_stocks_ohlcv_history` | Historical 1-second, 1-minute, 1-hour, and daily OHLCV candles for US stocks and ETFs from 2023-03-28. |
 | `get_histories` | Historical time-series: prices, dividends, splits, and capital gains with configurable date range and interval. |
 | `get_histories_currencies` | Historical forex exchange rates (OHLC) for currency pairs with configurable date range and interval. |
 
@@ -358,7 +362,7 @@ The server exposes 37 tools across 11 functional groups.
 |------|-------------|
 | `get_api_docs` | FinImpulse API documentation from [developers.finimpulse.com](https://developers.finimpulse.com) as markdown: units (fraction vs percent), field meanings, request parameters. Lists all documented pages with the tool that calls each one when called without an endpoint. Does not use API quota or a token. |
 
-Units differ between endpoints (for example, `dividend_yield` is a fraction in `get_summary` and a percent in `get_metrics`). Responses of endpoints whose docs page has a "Units and Formats" section (`get_summary`, `get_summary_lite`, `get_metrics`, `get_search`, `get_search_lite`, `get_profile`, `get_histories`, `get_sec_filings_insider_transactions`) therefore end with a short note that names the docs page and asks the model to check units with `get_api_docs` before stating percentages or ratios. Validation errors point to the request parameters section of the docs page in the same way.
+Units differ between endpoints (for example, `dividend_yield` is a fraction in `get_summary` and a percent in `get_metrics`). Responses of endpoints whose docs page has a "Units and Formats" section (`get_summary`, `get_summary_lite`, `get_metrics`, `get_search`, `get_search_lite`, `get_profile`, `get_histories`, `get_sec_filings_insider_transactions`, `get_us_stocks_quotes`, `get_us_stocks_trades`, `get_us_stocks_ohlcv`, `get_us_stocks_ohlcv_history`) therefore end with a short note that names the docs page and asks the model to check units with `get_api_docs` before stating percentages or ratios. Validation errors point to the request parameters section of the docs page in the same way.
 
 ## Configuration
 

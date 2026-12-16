@@ -39,6 +39,7 @@ SANDBOX_API_TOKEN=your-token npm run test:watch
 | `search-summary-profile-news.test.ts` | `get_search`, `get_summary`, `get_profile`, `get_news` |
 | `general-lite.test.ts` | `get_search_lite`, `get_summary_lite`, `get_market_price`, `get_metrics` |
 | `historical.test.ts` | `get_histories`, `get_histories_currencies` |
+| `us-stocks.test.ts` | `get_us_stocks_quotes`, `get_us_stocks_trades`, `get_us_stocks_ohlcv`, `get_us_stocks_ohlcv_history` |
 | `analysis.test.ts` | `get_analysis_analysts`, `get_analysis_earnings`, `get_analysis_recommendations`, `get_analysis_upgrades_downgrades` |
 | `holders.test.ts` | `get_holders_general`, `get_holders_institutional`, `get_holders_mutual_funds`, `get_holders_insiders`, `get_holders_insiders_transactions` |
 | `financials.test.ts` | `get_financials_income_statement`, `get_financials_balance_sheet`, `get_financials_cash_flow`, `get_financials_valuation_measures` |

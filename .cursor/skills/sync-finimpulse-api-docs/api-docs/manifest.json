@@ -1,14 +1,14 @@
 {
   "counts": {
-    "doc_endpoints": 43,
-    "implemented": 36,
+    "doc_endpoints": 47,
+    "implemented": 40,
     "missing": 5,
     "skipped": 2,
     "orphaned_tools": 0,
     "no_response_section": 0,
     "no_units_section": 32,
     "docs_pages_missing": 0,
-    "units_flags_set": 1,
+    "units_flags_set": 4,
     "units_flags_dropped": 0
   },
   "missing": [
@@ -84,7 +84,10 @@
   ],
   "docs_pages_missing": [],
   "units_flags_set": [
-    "v1-statistics-general"
+    "v1-us-stocks-quotes",
+    "v1-us-stocks-trades",
+    "v1-us-stocks-ohlcv",
+    "v1-us-stocks-ohlcv-history"
   ],
   "units_flags_dropped": [],
   "implemented": [
@@ -123,6 +126,10 @@
     "statistics/general",
     "statistics/risks",
     "summary",
-    "summary-lite"
+    "summary-lite",
+    "us-stocks/ohlcv",
+    "us-stocks/ohlcv/history",
+    "us-stocks/quotes",
+    "us-stocks/trades"
   ]
 }
