@@ -51,6 +51,11 @@ export const TOOL_DOCS_PAGES: readonly ToolDocsPage[] = [
 	{tool: 'get_market_index', path: 'v1/market/index'},
 	{tool: 'get_sec_filings_events', path: 'v1/sec-filings/events'},
 	{tool: 'get_sec_filings_insider_transactions', path: 'v1/sec-filings/insider-transactions', units: true},
+	{tool: 'get_sec_filings_cik', path: 'v1/sec-filings/cik'},
+	{tool: 'get_sec_filings_current_reports', path: 'v1/sec-filings/current-reports'},
+	{tool: 'get_sec_filings_institutional_holdings', path: 'v1/sec-filings/institutional-holdings', units: true},
+	{tool: 'get_sec_filings_revenue_segments', path: 'v1/sec-filings/revenue-segments', units: true},
+	{tool: 'get_sec_filings_beneficial_ownership', path: 'v1/sec-filings/beneficial-ownership'},
 ];
 
 export function toolDocsPage(docsPath: string): ToolDocsPage | undefined {

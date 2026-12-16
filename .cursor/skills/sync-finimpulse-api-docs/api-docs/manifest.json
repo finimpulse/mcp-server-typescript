@@ -1,38 +1,17 @@
 {
   "counts": {
     "doc_endpoints": 47,
-    "implemented": 40,
-    "missing": 5,
+    "implemented": 45,
+    "missing": 0,
     "skipped": 2,
     "orphaned_tools": 0,
     "no_response_section": 0,
     "no_units_section": 32,
     "docs_pages_missing": 0,
-    "units_flags_set": 4,
+    "units_flags_set": 0,
     "units_flags_dropped": 0
   },
-  "missing": [
-    {
-      "slug": "v1-sec-filings-beneficial-ownership",
-      "endpoint": "POST v1/sec-filings/beneficial-ownership"
-    },
-    {
-      "slug": "v1-sec-filings-cik",
-      "endpoint": "POST v1/sec-filings/cik"
-    },
-    {
-      "slug": "v1-sec-filings-current-reports",
-      "endpoint": "POST v1/sec-filings/current-reports"
-    },
-    {
-      "slug": "v1-sec-filings-institutional-holdings",
-      "endpoint": "POST v1/sec-filings/institutional-holdings"
-    },
-    {
-      "slug": "v1-sec-filings-revenue-segments",
-      "endpoint": "POST v1/sec-filings/revenue-segments"
-    }
-  ],
+  "missing": [],
   "orphaned_tools": [],
   "skipped": [
     "GET v1/errors",
@@ -83,12 +62,7 @@
     "v1-statistics-risks"
   ],
   "docs_pages_missing": [],
-  "units_flags_set": [
-    "v1-us-stocks-quotes",
-    "v1-us-stocks-trades",
-    "v1-us-stocks-ohlcv",
-    "v1-us-stocks-ohlcv-history"
-  ],
+  "units_flags_set": [],
   "units_flags_dropped": [],
   "implemented": [
     "analysis/analysts",
@@ -120,8 +94,13 @@
     "profile",
     "search",
     "search-lite",
+    "sec-filings/beneficial-ownership",
+    "sec-filings/cik",
+    "sec-filings/current-reports",
     "sec-filings/events",
     "sec-filings/insider-transactions",
+    "sec-filings/institutional-holdings",
+    "sec-filings/revenue-segments",
     "statistics/annual-returns",
     "statistics/general",
     "statistics/risks",

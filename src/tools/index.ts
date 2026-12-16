@@ -40,6 +40,11 @@ import {registerMarketCalendarsTool} from './market/calendars/index.js';
 import {registerMarketIndexTool} from './market/index/index.js';
 import {registerSecFilingsEventsTool} from './sec-filings/events/index.js';
 import {registerSecFilingsInsiderTransactionsTool} from './sec-filings/insider-transactions/index.js';
+import {registerSecFilingsCikTool} from './sec-filings/cik/index.js';
+import {registerSecFilingsCurrentReportsTool} from './sec-filings/current-reports/index.js';
+import {registerSecFilingsInstitutionalHoldingsTool} from './sec-filings/institutional-holdings/index.js';
+import {registerSecFilingsRevenueSegmentsTool} from './sec-filings/revenue-segments/index.js';
+import {registerSecFilingsBeneficialOwnershipTool} from './sec-filings/beneficial-ownership/index.js';
 import {registerApiDocsTool} from './docs/index.js';
 
 export function registerAllTools(server: McpServer, client: ApiClient): void {
@@ -83,5 +88,10 @@ export function registerAllTools(server: McpServer, client: ApiClient): void {
 	registerMarketIndexTool(server, client);
 	registerSecFilingsEventsTool(server, client);
 	registerSecFilingsInsiderTransactionsTool(server, client);
+	registerSecFilingsCikTool(server, client);
+	registerSecFilingsCurrentReportsTool(server, client);
+	registerSecFilingsInstitutionalHoldingsTool(server, client);
+	registerSecFilingsRevenueSegmentsTool(server, client);
+	registerSecFilingsBeneficialOwnershipTool(server, client);
 	registerApiDocsTool(server);
 }

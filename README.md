@@ -264,7 +264,7 @@ For clients that support stdio only, configure the client to launch the server w
 
 ## Available Tools
 
-The server exposes 41 tools (40 data tools plus `get_api_docs`) across 11 functional groups.
+The server exposes 46 tools (45 data tools plus `get_api_docs`) across 11 functional groups.
 
 ### Search & Discovery
 
@@ -273,6 +273,7 @@ The server exposes 41 tools (40 data tools plus `get_api_docs`) across 11 functi
 | `get_search` | Cross-asset search for stocks, ETFs, and mutual funds. Powers ticker autocomplete and discovery flows. |
 | `get_search_lite` | Lightweight cross-asset search with a focused field set: core identification, current pricing, and key performance metrics. |
 | `get_market_index` | Search ~39,000 global market indices with latest close, daily change, 52-week range, and one-year return. |
+| `get_sec_filings_cik` | Look up the SEC CIK, official name, tickers, and EDGAR link for a filer by name, ticker, or CIK. |
 
 ### Price Data & Exchange Rates
 
@@ -300,6 +301,7 @@ The server exposes 41 tools (40 data tools plus `get_api_docs`) across 11 functi
 |------|-------------|
 | `get_news` | Latest news and press releases with headlines, descriptions, related tickers, and provider info. |
 | `get_sec_filings_events` | SEC filing events: filing dates, form types (10-K, 8-K, ...), document metadata, and source URLs. |
+| `get_sec_filings_current_reports` | Item text and exhibit descriptions from one SEC Form 8-K or 8-K/A filing. |
 | `get_events_tickers` | Past and upcoming corporate events: earnings (EPS estimate/actual/surprise) and IPOs. |
 | `get_market_calendars` | Macroeconomic release calendar: indicator releases by country with actual, prior, and originally reported values. |
 
@@ -322,12 +324,15 @@ The server exposes 41 tools (40 data tools plus `get_api_docs`) across 11 functi
 | `get_holders_insiders` | Insider transaction records: actions, roles, and reported positions. |
 | `get_holders_insiders_transactions` | Detailed insider transactions with share counts, values, and filer identity. |
 | `get_sec_filings_insider_transactions` | Record-level SEC Form 4 / 4/A data for one filing: insider transactions and holdings, transaction codes, ownership after the transaction, footnotes. |
+| `get_sec_filings_institutional_holdings` | Portfolio positions and underlying filing rows from one investment manager's SEC Form 13F filing. |
+| `get_sec_filings_beneficial_ownership` | Reporting persons, beneficial ownership, and voting and dispositive power from one SEC Schedule 13D or 13G filing. |
 
 ### Financial Statements & Valuation
 
 | Tool | Description |
 |------|-------------|
 | `get_financials_income_statement` | Detailed Income Statement: revenue, expenses, net income (annual/quarterly/trailing). |
+| `get_sec_filings_revenue_segments` | Revenue and operating income by product, operating segment, and region from one SEC Form 10-K or 10-Q filing. |
 | `get_financials_balance_sheet` | Balance Sheet: financial position and capital structure snapshot. |
 | `get_financials_cash_flow` | Cash Flow Statement: operating, investing, and financing cash flows. |
 | `get_financials_valuation_measures` | Valuation Measures: P/E, EV/EBITDA, P/B, and related metrics. |
@@ -362,7 +367,7 @@ The server exposes 41 tools (40 data tools plus `get_api_docs`) across 11 functi
 |------|-------------|
 | `get_api_docs` | FinImpulse API documentation from [developers.finimpulse.com](https://developers.finimpulse.com) as markdown: units (fraction vs percent), field meanings, request parameters. Lists all documented pages with the tool that calls each one when called without an endpoint. Does not use API quota or a token. |
 
-Units differ between endpoints (for example, `dividend_yield` is a fraction in `get_summary` and a percent in `get_metrics`). Responses of endpoints whose docs page has a "Units and Formats" section (`get_summary`, `get_summary_lite`, `get_metrics`, `get_search`, `get_search_lite`, `get_profile`, `get_histories`, `get_sec_filings_insider_transactions`, `get_us_stocks_quotes`, `get_us_stocks_trades`, `get_us_stocks_ohlcv`, `get_us_stocks_ohlcv_history`) therefore end with a short note that names the docs page and asks the model to check units with `get_api_docs` before stating percentages or ratios. Validation errors point to the request parameters section of the docs page in the same way.
+Units differ between endpoints (for example, `dividend_yield` is a fraction in `get_summary` and a percent in `get_metrics`). Responses of endpoints whose docs page has a "Units and Formats" section (`get_summary`, `get_summary_lite`, `get_metrics`, `get_search`, `get_search_lite`, `get_profile`, `get_histories`, `get_sec_filings_insider_transactions`, `get_sec_filings_institutional_holdings`, `get_sec_filings_revenue_segments`, `get_us_stocks_quotes`, `get_us_stocks_trades`, `get_us_stocks_ohlcv`, `get_us_stocks_ohlcv_history`) therefore end with a short note that names the docs page and asks the model to check units with `get_api_docs` before stating percentages or ratios. Validation errors point to the request parameters section of the docs page in the same way.
 
 ## Configuration
 

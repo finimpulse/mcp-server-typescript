@@ -47,7 +47,7 @@ SANDBOX_API_TOKEN=your-token npm run test:watch
 | `holdings.test.ts` | `get_holdings_general`, `get_holdings_top_holdings`, `get_holdings_history_dates`, `get_holdings_history` |
 | `events.test.ts` | `get_events_tickers` |
 | `market.test.ts` | `get_market_index`, `get_market_calendars`, `get_macro_economics` |
-| `sec-filings.test.ts` | `get_sec_filings_events`, `get_sec_filings_insider_transactions` |
+| `sec-filings.test.ts` | `get_sec_filings_events`, `get_sec_filings_insider_transactions`, `get_sec_filings_cik`, `get_sec_filings_current_reports`, `get_sec_filings_institutional_holdings`, `get_sec_filings_revenue_segments`, `get_sec_filings_beneficial_ownership` |
 | `docs.test.ts` | `get_api_docs` (live docs site), the tool ↔ docs page list, and the docs notes in data tool responses and errors (mocked API); no token needed |
 
 > `get_holdings_*` (including the history tools) use ticker `SPY` (ETF) — holdings data is only available for ETFs and mutual funds.
