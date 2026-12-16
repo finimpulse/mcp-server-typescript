@@ -1,7 +1,7 @@
 ---
 title: Summary Data API for Stocks, ETFs &amp; Mutual Funds
 created: 2026-01-15
-updated: 2026-12-11
+updated: 2026-12-15
 endpoint: POST v1/summary
 auth: Bearer Token
 ---
@@ -13,6 +13,8 @@ Returns a combined snapshot of profile, market, fundamental, ownership, analyst,
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 This endpoint retrieves a comprehensive snapshot for a single stock, ETF, or mutual fund, including profile, pricing, valuation, financial highlights, ownership, analyst coverage, and fund performance and holdings.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. All accounts include 500 free API requests per month. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other Asset Summary &amp; Profile APIs
 

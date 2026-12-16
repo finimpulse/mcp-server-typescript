@@ -1,7 +1,7 @@
 ---
 title: Top 10 Holdings API for ETFs &amp; Mutual Funds
 created: 2026-01-12
-updated: 2026-12-02
+updated: 2026-12-15
 endpoint: POST v1/holdings/top-holdings
 auth: Bearer Token
 ---
@@ -13,6 +13,8 @@ Returns the list of top 10 holdings for a fund-like asset, including ETFs and mu
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
 This endpoint provides a ranked breakdown of the 10 most significant underlying positions in a fund portfolio, expressed as a percentage of total net assets. It is typically used to show portfolio concentration and exposure to individual securities.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other ETF &amp; Fund Holdings APIs
 

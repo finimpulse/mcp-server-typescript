@@ -1,7 +1,7 @@
 ---
 title: Historical Forex Rates API for Currency Pairs
 created: 2026-11-17
-updated: 2026-11-27
+updated: 2026-12-15
 endpoint: POST v1/histories/currencies
 auth: Bearer Token
 ---
@@ -10,11 +10,13 @@ auth: Bearer Token
 
 Returns historical OHLC exchange rates for a currency pair.
 
-**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
+**Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
 This endpoint returns historical forex exchange rates for currency pairs as open, high, low, close, and adjusted close values. You can set the date range and interval (from daily to yearly), filter and sort records, and page through long histories.
 
-## Other Price &amp; Exchange Rate APIs  
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. All accounts include 500 free API requests per month. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
+
+## Other Price &amp; Exchange Rate APIs 
 
 For current market prices and historical data across other asset classes, see these related endpoints:
 
@@ -23,9 +25,7 @@ For current market prices and historical data across other asset classes, see th
 
 ## Coverage
 
-Asset TypesCurrency pairsCurrencies~150Currency Pairs~1,500Historical Depth1996 to present (varies by currency pair)IntervalsDaily, weekly, monthly, quarterly, semiannual, yearly
-
-Coverage figures are approximate and may change over time.
+Asset TypesCurrency pairsCurrencies~150Currency Pairs~1,500Historical Depth1996 to present (varies by currency pair)IntervalsDaily, weekly, monthly, quarterly, semiannual, yearlyCoverage figures are approximate and may change over time.
 
 ## Data Freshness
 
@@ -498,7 +498,7 @@ Exchange rates show how many units of `currency_to` equal one unit of `currency_
 ```
 
 
-## Pagination &amp; Limits 
+## Pagination &amp; Limits 
 
 You can control how many records a response returns and page through large result sets using the **limit** and **offset** parameters or the **search_after_token** value.
 
@@ -510,7 +510,7 @@ You can control how many records a response returns and page through large resul
 ## Related APIs
 
 - [Country Macroeconomic Indicators API](https://developers.finimpulse.com/v1/macro-economics/)
-- [Macroeconomic Release Calendar API ](https://developers.finimpulse.com/v1/market/calendars/)
+- [Macroeconomic Release Calendar API ](https://developers.finimpulse.com/v1/market/calendars/)
 
 ## Related Resources
 

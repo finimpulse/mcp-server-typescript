@@ -1,7 +1,7 @@
 ---
 title: Historical Prices API for Stocks, ETFs, Mutual Funds &amp; Indices
 created: 2026-01-28
-updated: 2026-12-10
+updated: 2026-12-15
 endpoint: POST v1/histories
 auth: Bearer Token
 ---
@@ -13,6 +13,8 @@ Returns historical price data for an asset, including dividends, splits, and cap
 **Available via:** [REST API ](https://developers.finimpulse.com/)· [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 This endpoint returns historical price data for stocks, ETFs, mutual funds, and indices, along with dividends, stock splits, and capital gains where available. It is a configurable endpoint that lets you control the date range, interval (from daily to yearly), and included record types, and optionally convert all values to USD.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. All accounts include 500 free API requests per month. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other Price &amp; Exchange Rate APIs 
 

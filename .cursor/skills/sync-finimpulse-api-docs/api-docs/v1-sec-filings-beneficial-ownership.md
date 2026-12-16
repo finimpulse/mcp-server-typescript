@@ -1,7 +1,7 @@
 ---
 title: SEC Schedules 13D &amp; 13G Beneficial Ownership API
 created: 2026-12-09
-updated: 2026-12-14
+updated: 2026-12-16
 endpoint: POST v1/sec-filings/beneficial-ownership
 auth: Bearer Token
 ---
@@ -10,7 +10,7 @@ auth: Bearer Token
 
 Returns ownership records of holders of more than 5% of a company's shares from SEC Schedule 13D and Schedule 13G filings, including ownership percentages, share counts, and voting and dispositive power.
 
-**COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND NOT YET AVAILABLE.**
+**COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND WILL BE AVAILABLE ON DECEMBER 18, 2026.**
 
 This endpoint provides beneficial ownership data from SEC Schedule 13D and Schedule 13G filings and their amendments for stocks. Each record represents one reporting person named in the filing, with the number of shares beneficially owned, the percentage of the class, voting and dispositive power, and amendment details. Each request returns the records of a single filing, identified by its accession number.
 

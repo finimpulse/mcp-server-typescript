@@ -1,7 +1,7 @@
 ---
 title: Risk &amp; Risk-Adjusted Performance Metrics API
 created: 2025-12-15
-updated: 2026-11-30
+updated: 2026-12-15
 endpoint: POST v1/statistics/risks
 auth: Bearer Token
 ---
@@ -16,6 +16,8 @@ The returned dataset depends on the asset type and the availability of benchmark
 
 - For **mutual funds**, all risk and risk-adjusted performance metrics are available.
 - For **Stocks** and **ETFs**, the response may be empty if risk metrics are not available for the requested asset. In this case, the total count will be **zero**, and the list of items will be **empty**.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other Statistics, Performance &amp; Risk APIs
 

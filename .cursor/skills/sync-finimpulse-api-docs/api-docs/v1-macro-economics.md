@@ -1,7 +1,7 @@
 ---
 title: Macroeconomic Indicators API by Country
 created: 2026-09-29
-updated: 2026-11-19
+updated: 2026-12-15
 endpoint: POST v1/macro-economics
 auth: Bearer Token
 ---
@@ -14,6 +14,8 @@ Returns annual macroeconomic indicators by country, including GDP, inflation, em
 
 This endpoint provides country-level macroeconomic data from 1970 to the current year. Each record covers one country for one calendar year and contains 38 indicators grouped by category.
 
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
+
 ## Other Macroeconomic Data APIs
 
 For scheduled economic releases and recently reported indicator values, see this related endpoint:
@@ -22,9 +24,7 @@ For scheduled economic releases and recently reported indicator values, see this
 
 ## Coverage
 
-Countries50+, including all OECD and G20 countries, plus Bulgaria, Croatia, Peru, Romania, and Thailand Indicators38Historical Depth1970 to the current year (current-year values are forecasts). The start year varies by country ([download the list of countries with start years](https://finimpulse.com/wp-content/uploads/2026/09/macro_countries_start_years.txt)).FrequencyAnnual
-
-## Data Freshness
+Countries50+, including all OECD and G20 countries, plus Bulgaria, Croatia, Peru, Romania, and Thailand Indicators38Historical Depth1970 to the current year (current-year values are forecasts). The start year varies by country ([download the list of countries with start years](https://finimpulse.com/wp-content/uploads/2026/09/macro_countries_start_years.txt)).FrequencyAnnual## Data Freshness
 
 Macroeconomic indicators are updated quarterly.
 

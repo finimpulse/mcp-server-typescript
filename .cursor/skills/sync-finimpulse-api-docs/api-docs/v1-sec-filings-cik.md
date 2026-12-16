@@ -1,7 +1,7 @@
 ---
 title: SEC CIK Search API
 created: 2026-12-09
-updated: 2026-12-14
+updated: 2026-12-16
 endpoint: POST v1/sec-filings/cik
 auth: Bearer Token
 ---
@@ -10,11 +10,13 @@ auth: Bearer Token
 
 Returns SEC Central Index Key (CIK) records that match a ticker, a company or filer name, or a CIK, with the filer's official name and associated tickers.
 
-**COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND NOT YET AVAILABLE.**
+**COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND WILL BE AVAILABLE ON DECEMBER 18, 2026.**
 
 This endpoint provides a directory of SEC filers identified by CIK. Each record contains the CIK, the filer's official name, its associated tickers, and a link to its filing list on SEC EDGAR. The directory includes companies, institutional investment managers, funds, and other SEC filers.
 
 Use the returned CIK to request filings from other SEC EDGAR endpoints.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 Data source: SEC EDGAR, ingested directly.
 

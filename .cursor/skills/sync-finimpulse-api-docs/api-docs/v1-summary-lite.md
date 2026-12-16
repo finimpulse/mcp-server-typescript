@@ -1,7 +1,7 @@
 ---
 title: Lightweight Summary API for Stocks, ETFs &amp; Mutual Funds
 created: 2026-06-18
-updated: 2026-12-11
+updated: 2026-12-15
 endpoint: POST v1/summary-lite
 auth: Bearer Token
 ---
@@ -13,6 +13,8 @@ Returns a compact snapshot of profile, price, and key valuation data for one ass
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 This endpoint retrieves a focused snapshot for a single stock, ETF, or mutual fund, including basic profile details, current price, the 52-week range, dividends, average volume, market capitalization, and key valuation ratios. You can limit the returned fields using the **select_identifiers** parameter to reduce response size.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. All accounts include 500 free API requests per month. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other Asset Summary &amp; Profile APIs
 

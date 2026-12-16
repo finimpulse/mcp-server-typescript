@@ -1,7 +1,7 @@
 ---
 title: Global Market Prices API for Stocks, ETFs &amp; Mutual Funds
 created: 2026-06-12
-updated: 2026-12-09
+updated: 2026-12-16
 endpoint: GET v1/market-price/{symbol}
 auth: Bearer Token
 ---
@@ -13,6 +13,8 @@ Returns a current market price snapshot for a single asset symbol.
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 This endpoint returns current market price data for stocks, ETFs, and mutual funds, including the most recent traded price, session prices and changes, trading volume, and market capitalization where applicable.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. All accounts include 500 free API requests per month. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 For assets listed on US exchanges, the response includes prices for three trading sessions:
 
@@ -26,15 +28,25 @@ For assets listed on non-US exchanges, only the regular session price and curren
 
 ## Other Price &amp; Exchange Rate APIs 
 
-For ticker discovery, historical asset prices, and currency exchange rates, see these related endpoints:
+For ticker discovery, real-time US prices, historical prices, and currency exchange rates, see these related endpoints:
 
 - [**Lightweight Asset Search API**](https://developers.finimpulse.com/v1/search-lite/) — Find ticker symbols and retrieve essential identification, pricing, and performance data across asset classes.
-- [**Historical Prices API**](https://developers.finimpulse.com/v1/histories/) — Retrieve historical prices, dividends, stock splits, and capital gains for stocks, ETFs, mutual funds, and indices.
-- [**Historical Forex Rates API**](https://developers.finimpulse.com/v1/histories/currencies/) — Access historical OHLC exchange rates for currency pairs across configurable date ranges and intervals.
+- [**US Real-Time OHLCV API for Stocks &amp; ETFs**](https://developers.finimpulse.com/v1/us-stocks/ohlcv/) — Retrieve real-time OHLCV bars for US-listed stocks and ETFs.
+- [**Historical Prices API for Stocks, ETFs, Mutual Funds &amp; Indices**](https://developers.finimpulse.com/v1/histories/) — Retrieve historical prices, dividends, stock splits, and capital gains for stocks, ETFs, mutual funds, and indices.
+- [**Historical Forex Rates API for Currency Pairs**](https://developers.finimpulse.com/v1/histories/currencies/) — Access historical OHLC exchange rates for currency pairs across configurable date ranges and intervals.
 
 ## Data Freshness 
 
-Price data is updated once per hour. For assets listed on **HKSE**, **LSE**, **NasdaqGS**, **NYSE**, **Tokyo**, and **XETRA**, prices are updated every 30 minutes. To check when a specific price was last updated, use the **current_price_update_time** field.
+Price data is updated once per hour, except for the following exchanges:
+
+- LSE, XETRA, and Tokyo: every 30 minutes.
+- Toronto Stock Exchange (TSX, listed as Toronto in FinImpulse) and TSX Venture Exchange (TSXV): every 10–20 minutes.
+
+For real-time prices of US-listed stocks and ETFs, use the [US Real-Time OHLCV API](https://developers.finimpulse.com/v1/us-stocks/ohlcv/).
+
+For mutual funds, more frequent price updates are available on request.
+
+To check when a specific price was last updated, use the **current_price_update_time** field.
 
 ## Asset Type Compatibility
 

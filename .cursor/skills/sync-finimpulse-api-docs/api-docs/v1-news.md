@@ -1,7 +1,7 @@
 ---
 title: Financial News API for Stocks, ETFs, Mutual Funds &amp; Indices
 created: 2026-02-09
-updated: 2026-12-09
+updated: 2026-12-15
 endpoint: POST v1/news
 auth: Bearer Token
 ---
@@ -13,6 +13,8 @@ Returns news articles and press releases for one asset symbol.
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 This endpoint retrieves news articles and press releases related to a single stock, ETF, mutual fund, or index, with headlines, short descriptions, publication dates, and links to the original sources.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. All accounts include 500 free API requests per month. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other News, Event &amp; Calendar APIs
 

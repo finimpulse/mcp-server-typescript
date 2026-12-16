@@ -1,7 +1,7 @@
 ---
 title: Global Market Index Search API
 created: 2026-09-29
-updated: 2026-11-19
+updated: 2026-12-15
 endpoint: POST v1/market/index
 auth: Bearer Token
 ---
@@ -16,7 +16,9 @@ This endpoint allows searching across ~39,000 global market indices, including e
 
 It is possible to control which fields are included in the response through the **select_identifiers** parameter. This reduces response size and is useful when only a subset of data is needed.
 
-## Other Search &amp; Discovery APIs 
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. All accounts include 500 free API requests per month. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
+
+## Other Search &amp; Discovery APIs 
 
 For broader asset discovery and search across stocks, ETFs, mutual funds, and indices, see these related endpoints:
 
@@ -25,9 +27,7 @@ For broader asset discovery and search across stocks, ETFs, mutual funds, and in
 
 ## Coverage
 
-Indices~39,000 Markets~50 ([download the full list](https://finimpulse.com/wp-content/uploads/2026/09/indices_markets.txt)) Exchanges and index data sources ~70 ([download the full list](https://finimpulse.com/wp-content/uploads/2026/09/indices_exchanges.txt)) 
-
-Coverage figures are approximate and may change over time.
+Indices~39,000 Markets~50 ([download the full list](https://finimpulse.com/wp-content/uploads/2026/09/indices_markets.txt)) Exchanges and index data sources ~70 ([download the full list](https://finimpulse.com/wp-content/uploads/2026/09/indices_exchanges.txt)) Coverage figures are approximate and may change over time.
 
 ## Data Freshness
 
@@ -582,7 +582,7 @@ Note that the returned fields depend on whether **select_identifiers** is provid
 - Fields with the **_usd** suffix are normalized to USD using the same methodology as other FinImpulse market data.
 - **regular_market_price_change_percent** and **one_year_return** are expressed as percentages (e.g., 4.35 represents 4.35%).
 
-## Pagination &amp; Limits 
+## Pagination &amp; Limits 
 
 You can control how many records a response returns and page through large result sets using the **limit** and **offset** parameters or the **search_after_token** value.
 
@@ -595,7 +595,7 @@ You can control how many records a response returns and page through large resul
 ## Related APIs
 
 - [Historical Price Data API](https://developers.finimpulse.com/v1/histories/)
-- [Country Macroeconomic Indicators API ](https://developers.finimpulse.com/v1/macro-economics/)
+- [Country Macroeconomic Indicators API ](https://developers.finimpulse.com/v1/macro-economics/)
 - [Macroeconomic Release Calendar API](https://developers.finimpulse.com/v1/market/calendars/)
 
 ## Related Resources

@@ -1,7 +1,7 @@
 ---
 title: Financial Metrics &amp; Dividends API
 created: 2026-06-18
-updated: 2026-11-19
+updated: 2026-12-15
 endpoint: POST v1/metrics
 auth: Bearer Token
 ---
@@ -14,6 +14,8 @@ Returns dividend, performance, technical, profitability, growth, and risk metric
 
 This endpoint retrieves a focused set of financial and market metrics for a single asset, including dividends, historical returns, technical indicators, and key profitability, growth, and risk measures.
 
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
+
 ## Other Financial Statements &amp; Valuation APIs
 
 For historical valuation multiples and detailed financial statement data, see these related endpoints:
@@ -23,9 +25,7 @@ For historical valuation multiples and detailed financial statement data, see th
 
 ## Coverage
 
-Asset TypesStocks, ETFs, mutual funds, indicesMarket Regions~54Listings~370,000Metrics20
-
-Coverage figures are approximate and may change over time.
+Asset TypesStocks, ETFs, mutual funds, indicesMarket Regions~54Listings~370,000Metrics20Coverage figures are approximate and may change over time.
 
 ## Data Freshness
 

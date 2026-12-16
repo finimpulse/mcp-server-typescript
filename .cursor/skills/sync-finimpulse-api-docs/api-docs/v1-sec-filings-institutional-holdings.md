@@ -1,7 +1,7 @@
 ---
 title: SEC Form 13F Institutional Holdings API
 created: 2026-12-09
-updated: 2026-12-14
+updated: 2026-12-16
 endpoint: POST v1/sec-filings/institutional-holdings
 auth: Bearer Token
 ---
@@ -10,7 +10,7 @@ auth: Bearer Token
 
 Returns the portfolio positions of institutional investment managers from SEC Form 13F-HR and Form 13F-HR/A filings, including market values, share counts, and voting authority.
 
-**COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND NOT YET AVAILABLE.**
+**COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND WILL BE AVAILABLE ON DECEMBER 18, 2026.**
 
 This endpoint provides the holdings reported by institutional investment managers in SEC Form 13F-HR and Form 13F-HR/A filings. Each record represents one portfolio position as of the end of the reporting quarter, with the issuer, CUSIP, share count, market value, option type, and the filing rows that make up the position. Each request returns the records of a single filing, identified by its accession number.
 

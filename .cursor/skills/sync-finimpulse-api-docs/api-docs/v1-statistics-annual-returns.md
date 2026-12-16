@@ -1,7 +1,7 @@
 ---
 title: Annual Returns API for ETFs &amp; Mutual Funds
 created: 2025-12-19
-updated: 2026-12-09
+updated: 2026-12-15
 endpoint: POST v1/statistics/annual-returns
 auth: Bearer Token
 ---
@@ -19,6 +19,8 @@ The returned dataset depends on the asset type and the availability of historica
 - **Stocks:** This endpoint returns an empty result. Annual total return history is not provided for individual stocks.
 
 An empty result indicates that annual return data does not exist for the requested asset; this is expected behavior.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other Statistics, Performance &amp; Risk APIs
 

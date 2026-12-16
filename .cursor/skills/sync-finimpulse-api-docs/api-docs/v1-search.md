@@ -1,7 +1,7 @@
 ---
 title: Asset Search API for Stocks, ETFs, Mutual Funds &amp; Indices
 created: 2026-01-23
-updated: 2026-12-09
+updated: 2026-12-15
 endpoint: POST v1/search
 auth: Bearer Token
 ---
@@ -13,6 +13,8 @@ Returns a unified, cross-asset search result for stocks, ETFs, mutual funds, and
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 This endpoint returns a broad, normalized set of price, liquidity, performance, and classification fields for stocks, ETFs (including sector ETFs, e.g., XLK, XLF), mutual funds, and indices, so different asset types can be ranked and compared in a single response.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. All accounts include 500 free API requests per month. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other Search &amp; Discovery APIs 
 

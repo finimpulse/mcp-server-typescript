@@ -1,7 +1,7 @@
 ---
 title: Statistics API for Stocks, ETFs &amp; Mutual Funds
 created: 2026-01-28
-updated: 2026-12-11
+updated: 2026-12-15
 endpoint: POST v1/statistics/general
 auth: Bearer Token
 ---
@@ -13,6 +13,8 @@ Returns a consolidated set of key statistics and performance indicators for an a
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/) · [n8n](https://n8n.io/integrations/finimpulse/) · [Make](https://www.make.com/en/integrations/finimpulse)
 
 This endpoint acts as a **unified statistics snapshot**, combining price data, valuation metrics, dividends, risk indicators, and trailing performance where applicable.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other Statistics, Performance &amp; Risk APIs
 

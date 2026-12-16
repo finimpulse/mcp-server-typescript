@@ -1,7 +1,7 @@
 ---
 title: SEC Forms 10-K &amp; 10-Q Revenue Segments API
 created: 2026-12-09
-updated: 2026-12-14
+updated: 2026-12-16
 endpoint: POST v1/sec-filings/revenue-segments
 auth: Bearer Token
 ---
@@ -10,7 +10,7 @@ auth: Bearer Token
 
 Returns revenue by product, operating segment, and geographic region, and operating income by operating segment, from SEC Form 10-K and Form 10-Q filings. 
 
-**COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND NOT YET AVAILABLE.**
+**COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND WILL BE AVAILABLE ON DECEMBER 18, 2026.**
 
 This endpoint provides segment-level financial data from SEC 10-K and 10-Q filings and their amendments for stocks. The data includes revenue by product line, operating segment, and geographic region, and operating income by operating segment, as reported by the company for each period covered in the filing. Each request returns the records of a single filing, identified by its accession number.
 

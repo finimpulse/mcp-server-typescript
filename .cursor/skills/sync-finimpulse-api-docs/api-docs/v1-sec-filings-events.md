@@ -1,7 +1,7 @@
 ---
 title: SEC Filings &amp; Events API for Stocks, ETFs &amp; Mutual Funds
 created: 2026-08-04
-updated: 2026-12-14
+updated: 2026-12-15
 endpoint: POST v1/sec-filings/events
 auth: Bearer Token
 ---
@@ -13,6 +13,8 @@ Returns filing events for an asset, including filing dates, form types, document
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
 This endpoint provides SEC filing event data for stocks, ETFs, and mutual funds. The response contains pagination fields and a list of filing event records, including accession numbers, form types, and document metadata for each filing.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 Data source: SEC EDGAR, ingested directly.
 

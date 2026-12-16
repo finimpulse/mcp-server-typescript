@@ -1,7 +1,7 @@
 ---
 title: Profiles API for Companies, ETFs &amp; Mutual Funds
 created: 2026-01-13
-updated: 2026-11-19
+updated: 2026-12-15
 endpoint: POST v1/profile
 auth: Bearer Token
 ---
@@ -14,6 +14,8 @@ Returns company or fund profile data for one asset symbol, including description
 
 This endpoint retrieves descriptive profile data for a single stock, ETF, or mutual fund, including contact details, sector and industry, business or fund description, key officers and governance scores for companies, and style, size, and fee details for funds.
 
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. All accounts include 500 free API requests per month. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
+
 ## Other Asset Summary &amp; Profile APIs
 
 For asset pricing, valuation, financial highlights, and performance data, see these related endpoints:
@@ -21,11 +23,9 @@ For asset pricing, valuation, financial highlights, and performance data, see th
 - [**Lightweight Summary API**](https://developers.finimpulse.com/v1/summary-lite/) — Access essential asset information, prices, market capitalization, and key valuation metrics.
 - [**Summary Data API**](https://developers.finimpulse.com/v1/summary/) — Retrieve comprehensive asset snapshots, including pricing, financial highlights, ownership, analyst coverage, and fund performance.
 
-## Coverage 
+## Coverage 
 
-Asset TypesStocks, ETFs, mutual fundsMarket Regions~54Listings~360,000
-
-Coverage figures are approximate and may change over time.
+Asset TypesStocks, ETFs, mutual fundsMarket Regions~54Listings~360,000Coverage figures are approximate and may change over time.
 
 ## Data Freshness
 

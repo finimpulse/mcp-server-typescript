@@ -1,7 +1,7 @@
 ---
 title: Historical Valuation Metrics API
 created: 2026-01-23
-updated: 2026-11-19
+updated: 2026-12-15
 endpoint: POST v1/financials/valuation_measures
 auth: Bearer Token
 ---
@@ -64,7 +64,7 @@ curl --location "https://api.finimpulse.com/v1/financials/valuation_measures" \
       ],
       "start_date": "2021-10-01",
       "end_date": "2026-08-11",
-      "tag": "just_tag"
+      "tag": "just tag"
   }'
 ```
 
@@ -89,7 +89,7 @@ var json = @"{
     ],
     ""start_date"": ""2021-10-01"",
     ""end_date"": ""2026-08-11"",
-    ""tag"": ""just_tag""
+    ""tag"": ""just tag""
 }";
 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
@@ -121,7 +121,7 @@ curl_setopt_array($curl, [
       ],
       "start_date" => "2021-10-01",
       "end_date" => "2026-08-11",
-      "tag" => "just_tag"
+      "tag" => "just tag"
     ]
   )
 ]);
@@ -151,7 +151,7 @@ data = {
     ],
     "start_date": "2021-10-01",
     "end_date": "2026-08-11",
-    "tag": "just_tag"
+    "tag": "just tag"
 }
 
 req = urllib.request.Request(url,
@@ -177,7 +177,7 @@ const data = JSON.stringify({
     ],
     "start_date": "2021-10-01",
     "end_date": "2026-08-11",
-    "tag": "just_tag"
+    "tag": "just tag"
 });
 
 const options = {

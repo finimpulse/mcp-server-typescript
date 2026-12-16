@@ -1,7 +1,7 @@
 ---
 title: Historical ETF Holdings API
 created: 2026-05-27
-updated: 2026-11-30
+updated: 2026-12-15
 endpoint: POST v1/holdings/history
 auth: Bearer Token
 ---
@@ -15,6 +15,8 @@ Returns the full holdings composition for a selected ETF on a specific historica
 This is the primary endpoint in the historical holdings workflow. Use it to retrieve the complete portfolio composition as recorded on that date.
 
 Historical holdings coverage begins on **January 1, 2026**, for most ETFs (~10,000 symbols). A subset of ~500 ETFs includes records dating back to 2023-2025. The full list of covered symbols with individual start and end dates is available for download [here](https://developers.finimpulse.com/wp-content/uploads/2026/09/etf-holdings.txt).
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 **Note:** Historical holdings snapshots are not updated on a fixed schedule. Update frequency depends on the ETF and may range from several times per week to once per month.
 

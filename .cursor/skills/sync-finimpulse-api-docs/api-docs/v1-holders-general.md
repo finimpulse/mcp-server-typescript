@@ -1,7 +1,7 @@
 ---
 title: Institutional &amp; Insider Ownership API for Stocks
 created: 2026-01-13
-updated: 2026-11-19
+updated: 2026-12-15
 endpoint: POST v1/holders/general
 auth: Bearer Token
 ---
@@ -15,6 +15,8 @@ Returns a high-level ownership snapshot for an asset, focused on institutional a
 This endpoint is primarily relevant for **stocks** and returns insider and institutional ownership percentages, the number of institutions, and aggregated insider transaction flow metrics.
 
 For **ETFs** and **mutual funds**, most ownership fields are not applicable and are returned as *null*.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other Ownership &amp; Insider Data APIs
 

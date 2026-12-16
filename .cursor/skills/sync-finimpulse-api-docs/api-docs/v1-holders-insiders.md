@@ -1,7 +1,7 @@
 ---
 title: Company Insider Roster &amp; Activity API
 created: 2026-01-13
-updated: 2026-11-30
+updated: 2026-12-15
 endpoint: POST v1/holders/insiders
 auth: Bearer Token
 ---
@@ -12,7 +12,7 @@ Returns a paginated list of insider transaction records for an asset, including 
 
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
-This endpoint is **applicable only to stocks**. For **ETFs** and **mutual funds**, insider transactions do not exist in this model, so the endpoint returns an empty result:
+This endpoint is **applicable only to stocks**. For **ETFs** and **mutual funds**, insider transactions do not exist in this model, so the endpoint returns an empty result:
 
 ```
 "result": {
@@ -23,6 +23,8 @@ This endpoint is **applicable only to stocks**. For **ETFs** and **mutual funds
 ```
 
 This is expected behavior, as insider ownership and insider trading disclosures apply only to operating companies (stocks).
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other Ownership &amp; Insider Data APIs
 

@@ -1,7 +1,7 @@
 ---
 title: SEC Form 8-K Current Reports API
 created: 2026-12-09
-updated: 2026-12-14
+updated: 2026-12-16
 endpoint: POST v1/sec-filings/current-reports
 auth: Bearer Token
 ---
@@ -10,7 +10,7 @@ auth: Bearer Token
 
 Returns the item text and exhibit list of SEC Form 8-K and Form 8-K/A filings, which report material corporate events. 
 
-**COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND NOT YET AVAILABLE.**
+**COMING SOON: THIS ENDPOINT IS IN DEVELOPMENT AND WILL BE AVAILABLE ON DECEMBER 18, 2026.**
 
 This endpoint provides the contents of SEC Form 8-K and Form 8-K/A current reports for stocks. The data includes the item numbers reported in the filing, the title and text of each item, and the list of exhibits with their descriptions. Each request returns a single filing, identified by its accession number.
 

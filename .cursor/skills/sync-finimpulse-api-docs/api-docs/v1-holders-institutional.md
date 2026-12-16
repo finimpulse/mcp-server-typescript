@@ -1,7 +1,7 @@
 ---
 title: Institutional Holders API for Stocks
 created: 2026-01-13
-updated: 2026-11-30
+updated: 2026-12-15
 endpoint: POST v1/holders/institutional
 auth: Bearer Token
 ---
@@ -13,6 +13,8 @@ Returns a paginated list of institutional holders for an asset.
 **Available via:** [REST API](https://developers.finimpulse.com/) · [MCP](https://developers.finimpulse.com/model-context-protocol/)
 
 This endpoint returns a list of **institutional holders**, including each holder’s reported position, percent held, and estimated value. Supports filtering and sorting.
+
+Access this endpoint directly via the REST API using an API key, or through the [MCP server](https://finimpulse.com/mcp-server/?utm_source=chatgpt.com) in Claude, ChatGPT, Cursor, and other compatible AI applications. Paid [plans](https://finimpulse.com/api/pricing/) start at $20/month with annual billing.
 
 ## Other Ownership &amp; Insider Data APIs
 
