@@ -47,7 +47,18 @@ import {registerSecFilingsRevenueSegmentsTool} from './sec-filings/revenue-segme
 import {registerSecFilingsBeneficialOwnershipTool} from './sec-filings/beneficial-ownership/index.js';
 import {registerApiDocsTool} from './docs/index.js';
 
+// Directory listings (e.g. the Claude Connectors Directory) show annotations.title, not the top-level title.
+function copyTitleToAnnotations(server: McpServer): void {
+	const register = server.registerTool.bind(server) as (...args: unknown[]) => unknown;
+	server.registerTool = ((name: string, config: {title?: string; annotations?: object}, callback: unknown) => register(
+		name,
+		{...config, annotations: {title: config.title, ...config.annotations}},
+		callback,
+	)) as McpServer['registerTool'];
+}
+
 export function registerAllTools(server: McpServer, client: ApiClient): void {
+	copyTitleToAnnotations(server);
 	registerSearchTool(server, client);
 	registerSearchLiteTool(server, client);
 	registerHistoriesTool(server, client);

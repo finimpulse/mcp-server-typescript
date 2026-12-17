@@ -183,3 +183,16 @@ describe('docs notes in data tool responses', () => {
 		expect(result.content).toHaveLength(1);
 	});
 });
+
+describe('tool annotations', () => {
+	it('copies every tool title into annotations.title', () => {
+		const configs: { title?: string; annotations?: { title?: string } }[] = [];
+		const server = { registerTool: (_name: string, config: (typeof configs)[number]) => configs.push(config) };
+		registerAllTools(server as never, new ApiClient('test-token'));
+		expect(configs.length).toBeGreaterThan(0);
+		for (const config of configs) {
+			expect(config.title).toBeTruthy();
+			expect(config.annotations?.title).toBe(config.title);
+		}
+	});
+});
