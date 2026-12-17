@@ -2,6 +2,7 @@ import express, { Request, Response, NextFunction } from 'express';
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { createServer } from '../server.js';
 import { version } from '../utils/version.js';
+import {ICON_PNG} from './icon.js';
 
 const AUTH_SERVER_URL = process.env.AUTH_SERVER_URL ?? 'https://data.finimpulse.com';
 const STATIC_API_TOKEN = process.env.API_TOKEN ?? '';
@@ -89,6 +90,12 @@ export async function runHttp(): Promise<void> {
 	app.get('/health', (_req, res) => {
 		res.json({ status: 'ok', version });
 	});
+
+	for (const path of ['/favicon.ico', '/icon.png']) {
+		app.get(path, (_req, res) => {
+			res.type('image/png').set('Cache-Control', 'public, max-age=86400').send(ICON_PNG);
+		});
+	}
 
 	// Domain ownership proofs for MCPRush and Glama: keep them public and served, Glama re-checks daily.
 	app.get('/.well-known/mcprush.com-claim.txt', (_req, res) => {
