@@ -9,7 +9,7 @@ export function registerAnalysisAnalystsTool(server: McpServer, client: ApiClien
 		'get_analysis_analysts',
 		{
 			title: 'Analyst coverage, ratings & price targets',
-			description: 'Returns a paginated list of analyst-level coverage records for an asset, including per-analyst scores, current rating, sentiment, price target, and latest announcement date. Primarily intended for stocks — ETFs and mutual funds may return empty results. Use to list individual analysts covering a stock, filter them by sentiment, or sort them by announcement date.',
+			description: 'Returns analyst coverage by ticker with scores, current ratings, sentiment, price targets and the latest announcement_date per analyst. Primarily covers stocks. ETFs and mutual funds may have no records.',
 			inputSchema: analysisAnalystsInputSchema,
 			annotations: readOnlyToolAnnotations,
 		},

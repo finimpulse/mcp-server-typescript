@@ -2,17 +2,17 @@ import {z} from 'zod';
 import {getFilterDescription, getFilterExpression, getSortBySchema} from '../../../utils/filters.js';
 
 export const secFilingsInstitutionalHoldingsInputSchema = z.object({
-	filer_cik: z.string().min(1).describe('Central Index Key (CIK) of the filing manager. Up to 10 digits, with shorter values padded with leading zeros. Find it with get_sec_filings_cik.'),
+	filer_cik: z.string().min(1).describe('Central Index Key of the filing manager, returned as cik in SEC CIK search results and 13F filing events. Up to 10 digits, zero-padded on the left.'),
 	accession_number: z.string().min(1).describe(
-		'Unique SEC accession number of the 13F-HR or 13F-HR/A filing. Get it from get_sec_filings_events filtered by form.'
+		'SEC accession number of the filing. Available as accession_number in SEC filing event records with form 13F-HR or 13F-HR/A.'
 	),
 	filters: getFilterExpression().optional().describe(
-		getFilterDescription('"filters": ["value_usd", ">=", 10000000000]') + '\nSupported on fields in items.'
+		getFilterDescription('["value_usd", ">=", 10000000000]') + ' Supported on fields in items.'
 	),
 	sort_by: getSortBySchema('value_usd', 'Results are sorted by value_usd in descending order, then by cusip and title_of_class in ascending order by default.'),
-	limit: z.number().int().min(1).max(1000).optional().describe('Maximum number of matched items returned. Default: 100, maximum: 1000.'),
+	limit: z.number().int().min(1).max(1000).optional().describe('Page size, default 100, maximum 1000.'),
 	offset: z.number().int().min(0).optional().describe('Pagination offset (0-based).'),
-	tag: z.string().max(255).optional().describe('User-defined request identifier (max 255 characters). Returned in the response without affecting processing.'),
+	tag: z.string().max(255).optional().describe('Request ID echoed in the response (max 255 characters). No effect on processing.'),
 });
 
 export type SecFilingsInstitutionalHoldingsInput = z.infer<typeof secFilingsInstitutionalHoldingsInputSchema>;

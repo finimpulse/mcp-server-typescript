@@ -1,7 +1,7 @@
 import {z} from 'zod';
 
 export const metricsInputSchema = z.object({
-	symbol: z.string().describe('Asset identifier (ticker symbol).'),
+	symbol: z.string().describe('Ticker, available as symbol in asset search results.'),
 	tag: z.string().max(255).optional().describe('User-defined request identifier.'),
 });
 

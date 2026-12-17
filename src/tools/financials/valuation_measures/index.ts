@@ -5,5 +5,5 @@ import {ApiClient} from '../../../http/client.js';
 import {readOnlyToolAnnotations} from '../../../config/tool-annotations.js';
 
 export function registerFinancialsValuationMeasuresTool(server: McpServer, client: ApiClient): void {
-	server.registerTool('get_financials_valuation_measures', { title: 'Historical valuation metrics', description: 'Provides key Valuation Measures for stocks and some funds, including P/E, EV/EBITDA, P/B, and other metrics. Supports filtering by interval (annual, quarterly, trailing). Valuation metrics use the same date grid as the financial statements, so they can be compared period by period.', inputSchema: financialsValuationMeasuresInputSchema, annotations: readOnlyToolAnnotations }, (input) => financialsValuationMeasuresHandler(input, client));
+	server.registerTool('get_financials_valuation_measures', { title: 'Historical valuation metrics', description: 'Returns historical valuation multiples including P/E, EV/EBITDA and P/B on annual, quarterly and trailing financial reporting dates. Covers stocks and some funds from 2021-09-30, subject to availability.', inputSchema: financialsValuationMeasuresInputSchema, annotations: readOnlyToolAnnotations }, (input) => financialsValuationMeasuresHandler(input, client));
 }

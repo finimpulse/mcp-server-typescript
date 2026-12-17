@@ -1,32 +1,19 @@
 import {z} from 'zod';
+import {dateSortBySchema} from '../../utils/filters.js';
 
 export const historiesInputSchema = z.object({
-	symbol: z.string().min(1).describe('Asset identifier (ticker symbol).'),
-	types: z.array(z.enum(['historical_price','dividends','splits','capital_gains'])).optional().describe('Record types to include.\n' + '\n' + 'Supported values:\n' + '\n' + 'historical_price\n' + 'dividends\n' + 'splits\n' + 'capital_gains\n' + 'All parameters are of type string and are optional. If none are provided, all supported types are returned.'),
+	symbol: z.string().min(1).describe('Stock, ETF, mutual fund or index ticker. Available as symbol in asset and index search results.'),
+	types: z.array(z.enum(['historical_price','dividends','splits','capital_gains'])).optional().describe('Record types to include. Defaults to all available types.'),
 	interval: z.enum(['1d', '1wk', '1mo', '3mo', '6mo', '1y']).optional().describe(
-		`Granularity for returned history records.
-    Available values:
-    * 1d  - 1 day
-    * 1wk - 1 week
-    * 1mo - 1 month
-    * 3mo - 3 months
-    * 6mo - 6 months
-    * 1y  - 1 year`
+		'Price interval from daily (1d, default) to yearly (1y).'
 	),
 	start_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe(
-		'Date range filter (YYYY-MM-DD). Records returned fall within the requested period.'
+		'Start date (YYYY-MM-DD). Defaults to the earliest available date.'
 	),
 	end_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe(
-		'Date range filter (YYYY-MM-DD). Records returned fall within the requested period.'
+		'End date (YYYY-MM-DD). Defaults to the latest available date.'
 	),
-	sort_by: z.array(
-		z.object({
-			selector: z.enum(['date']).describe('Field used for sorting. The only supported value is date.'),
-			desc: z.boolean().describe('Sorting direction (true for descending, false for ascending).'),
-		}),
-	).optional().describe(
-		'Optional sorting configuration. Records can be sorted by date only: [{"selector": "date", "desc": false}]. By default, records are sorted by date in descending order.'
-	),
+	sort_by: dateSortBySchema,
 	limit: z.number().min(1).max(1000).default(10).optional().describe("Maximum number of matched items returned."),
 	offset: z.number().min(0).optional().describe(
 		`Pagination offset (0-based).`

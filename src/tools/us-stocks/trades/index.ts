@@ -9,7 +9,7 @@ export function registerUsStocksTradesTool(server: McpServer, client: ApiClient)
 		'get_us_stocks_trades',
 		{
 			title: 'US real-time trades',
-			description: 'Returns individual trades with price, size, and initiating side when available for US stocks and ETFs only over the last 24 hours. Use it to inspect executions, and pass search_after_token to fetch the next page. Use get_market_price for a single current price snapshot, get_us_stocks_ohlcv_history for candles for older periods from 2023-03-28, or get_histories for daily or weekly history across all markets.',
+			description: 'Returns individual real-time trades for US stocks and ETFs over the last 24 hours. Each trade includes symbol, timestamp, price, size and the initiating side when available. Pages include search_after_token and replay_completed.',
 			inputSchema: usStocksTradesInputSchema,
 			annotations: readOnlyToolAnnotations,
 		},

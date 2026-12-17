@@ -5,5 +5,5 @@ import {ApiClient} from '../../../http/client.js';
 import {readOnlyToolAnnotations} from '../../../config/tool-annotations.js';
 
 export function registerFinancialsCashFlowTool(server: McpServer, client: ApiClient): void {
-	server.registerTool('get_financials_cash_flow', { title: 'Cash flow statements', description: 'Returns detailed Cash Flow Statement data, including operating, investing, and financing cash flows for the selected period. Supports filtering by interval (annual, quarterly, trailing). Use for multi-period cash flow series in liquidity analysis, forecasting, or charts.', inputSchema: financialsCashFlowInputSchema, annotations: readOnlyToolAnnotations }, (input) => financialsCashFlowHandler(input, client));
+	server.registerTool('get_financials_cash_flow', { title: 'Cash flow statements', description: 'Returns operating, investing and financing cash flows by annual, quarterly or trailing period. Coverage starts on 2021-09-30 and varies by company.', inputSchema: financialsCashFlowInputSchema, annotations: readOnlyToolAnnotations }, (input) => financialsCashFlowHandler(input, client));
 }

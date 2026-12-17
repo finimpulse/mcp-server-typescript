@@ -36,7 +36,11 @@ export class ApiClient {
 				return this.formatUnauthorizedResponse();
 			}
 			if (!response.ok) {
-				return this.formatHttpErrorResponse(response.status, await this.readErrorBody(response), docsPath);
+				const error = await this.readErrorBody(response);
+				if (url === '/v1/news' && response.status === 404 && error?.status_code === 40400) {
+					return {content: [{type: "text", text: `No news found for ${body.symbol} with the given filters.`}]};
+				}
+				return this.formatHttpErrorResponse(response.status, error, docsPath);
 			}
 			return this.validateAndFormatResponse<T>(await response.json() as FinImpulseFullResponse<T>, docsPath)
 		} catch (error) {

@@ -5,5 +5,5 @@ import {ApiClient} from '../../../http/client.js';
 import {readOnlyToolAnnotations} from '../../../config/tool-annotations.js';
 
 export function registerFinancialsIncomeStatementTool(server: McpServer, client: ApiClient): void {
-	server.registerTool('get_financials_income_statement', { title: 'Income statements', description: 'Returns detailed Income Statement data for stocks and some funds, including revenue, expenses, and net income for the selected period. Supports filtering by interval (annual, quarterly, trailing). Use for revenue, expense, and earnings time series in financial modeling and charts.', inputSchema: financialsIncomeStatementInputSchema, annotations: readOnlyToolAnnotations }, (input) => financialsIncomeStatementHandler(input, client));
+	server.registerTool('get_financials_income_statement', { title: 'Income statements', description: 'Returns company-wide revenue, expenses and net income by annual, quarterly or trailing period. Covers stocks and some funds from 2021-09-30, subject to availability.', inputSchema: financialsIncomeStatementInputSchema, annotations: readOnlyToolAnnotations }, (input) => financialsIncomeStatementHandler(input, client));
 }

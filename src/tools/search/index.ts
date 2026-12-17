@@ -5,5 +5,5 @@ import {ApiClient} from '../../http/client.js';
 import {readOnlyToolAnnotations} from '../../config/tool-annotations.js';
 
 export function registerSearchTool(server: McpServer, client: ApiClient): void {
-	server.registerTool('get_search', { title: 'Asset search', description: 'Returns a unified, cross-asset search result for financial instruments, including stocks, ETFs, and mutual funds. Use it to find instruments by name or ticker, or to screen assets with filters and sorting. It returns a normalized set of price, liquidity, performance, and classification fields, allowing different asset types to be ranked and compared in a single response.', inputSchema: searchInputSchema, annotations: readOnlyToolAnnotations }, (input) => searchHandler(input, client));
+	server.registerTool('get_search', { title: 'Asset search', description: 'Searches stocks, ETFs and mutual funds by name, ticker or screening criteria. Each match includes symbol, display_name, quote_type, exchange, sector, industry, prices, liquidity, moving averages and multi-year returns. Prices update hourly.', inputSchema: searchInputSchema, annotations: readOnlyToolAnnotations }, (input) => searchHandler(input, client));
 }

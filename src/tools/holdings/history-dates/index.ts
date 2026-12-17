@@ -5,5 +5,5 @@ import {ApiClient} from '../../../http/client.js';
 import {readOnlyToolAnnotations} from '../../../config/tool-annotations.js';
 
 export function registerHoldingsHistoryDatesTool(server: McpServer, client: ApiClient): void {
-	server.registerTool('get_holdings_history_dates', { title: 'Historical holdings reporting dates', description: 'Returns the list of available historical holdings reporting dates for an ETF. ETFs only (stocks and mutual funds are not supported); returns an empty result if no data exists. Call this first to get a valid date, then pass it to get_holdings_history.', inputSchema: holdingsHistoryDatesInputSchema, annotations: readOnlyToolAnnotations }, (input) => holdingsHistoryDatesHandler(input, client));
+	server.registerTool('get_holdings_history_dates', { title: 'Historical holdings reporting dates', description: 'Lists available reporting dates for one ETF as history_date (YYYY-MM-DD) in each item. Most ETFs start on 2026-01-01, with ~500 going back to 2023–2025. Updates range from several times a week to monthly. No coverage yields empty items.', inputSchema: holdingsHistoryDatesInputSchema, annotations: readOnlyToolAnnotations }, (input) => holdingsHistoryDatesHandler(input, client));
 }

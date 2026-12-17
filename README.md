@@ -352,7 +352,7 @@ The server exposes 46 tools (45 data tools plus `get_api_docs`) across 11 functi
 |------|-------------|
 | `get_holdings_general` | Portfolio composition and holdings-level aggregates: asset allocation, sector exposure. |
 | `get_holdings_top_holdings` | Top holdings list with ticker, name, and weight as % of total net assets. |
-| `get_holdings_history_dates` | Available historical holdings reporting dates for an ETF. Use before `get_holdings_history`. |
+| `get_holdings_history_dates` | Available reporting dates for one ETF, returned as `history_date` (YYYY-MM-DD). |
 | `get_holdings_history` | Full ETF holdings composition (shares, weight, market value) on a historical reporting date. |
 
 ### Macroeconomic Data
@@ -367,7 +367,7 @@ The server exposes 46 tools (45 data tools plus `get_api_docs`) across 11 functi
 |------|-------------|
 | `get_api_docs` | FinImpulse API documentation from [developers.finimpulse.com](https://developers.finimpulse.com) as markdown: units (fraction vs percent), field meanings, request parameters. Lists all documented pages with the tool that calls each one when called without an endpoint. Does not use API quota or a token. |
 
-Units differ between endpoints (for example, `dividend_yield` is a fraction in `get_summary` and a percent in `get_metrics`). Responses of endpoints whose docs page has a "Units and Formats" section (`get_summary`, `get_summary_lite`, `get_metrics`, `get_search`, `get_search_lite`, `get_profile`, `get_histories`, `get_sec_filings_insider_transactions`, `get_sec_filings_institutional_holdings`, `get_sec_filings_revenue_segments`, `get_us_stocks_quotes`, `get_us_stocks_trades`, `get_us_stocks_ohlcv`, `get_us_stocks_ohlcv_history`) therefore end with a short note that names the docs page and asks the model to check units with `get_api_docs` before stating percentages or ratios. Validation errors point to the request parameters section of the docs page in the same way.
+Units vary by endpoint. For example, `dividend_yield` is a fraction in `get_summary` and a percent in `get_metrics`. When an endpoint has a "Units and Formats" section, successful responses include a note with the endpoint, the `get_api_docs` parameters and a link to that section. Validation errors include a similar reference to the request parameters.
 
 ## Configuration
 

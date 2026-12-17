@@ -7,7 +7,7 @@ import {readOnlyToolAnnotations} from '../../../config/tool-annotations.js';
 export function registerSecFilingsCurrentReportsTool(server: McpServer, client: ApiClient): void {
 	server.registerTool('get_sec_filings_current_reports', {
 		title: 'SEC Form 8-K current reports',
-		description: 'Returns the item titles and text, exhibit numbers and descriptions, and EDGAR link for one 8-K or 8-K/A filing. Call get_sec_filings_events first and filter by form (8-K, 8-K/A) to get the required accession_number and either symbol or cik. Use the events tool to find filings and this tool to read their report text.',
+		description: 'Returns item_sections with titles and text, exhibits with numbers and descriptions, and filing_url for one SEC Form 8-K or 8-K/A. Excludes exhibit contents. Covers US-listed stocks from 2015 and updates daily with a one-day delay.',
 		inputSchema: secFilingsCurrentReportsInputSchema,
 		annotations: readOnlyToolAnnotations,
 	}, (input) => secFilingsCurrentReportsHandler(input, client));

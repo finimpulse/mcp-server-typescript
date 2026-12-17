@@ -5,5 +5,5 @@ import {ApiClient} from '../../http/client.js';
 import {readOnlyToolAnnotations} from '../../config/tool-annotations.js';
 
 export function registerNewsTool(server: McpServer, client: ApiClient): void {
-	server.registerTool('get_news', { title: 'Financial news', description: 'Returns news articles and press releases for one asset symbol (stock, ETF, mutual fund, or index): headline, short description, publication date, related tickers, provider, and link to the source. News may appear with a delay of up to 3 days. If no news matches the request, the API returns status code 40400 (Not Found), which is expected and not an error.', inputSchema: newsInputSchema, annotations: readOnlyToolAnnotations }, (input) => newsHandler(input, client));
+	server.registerTool('get_news', { title: 'Financial news', description: 'Returns news and press releases for one stock, ETF, mutual fund or index, including title, description, pub_date, related_tickers, provider_display_name and canonical_url. Coverage starts in 2025 with delays of up to 3 days. An empty search returns a "No news found" message.', inputSchema: newsInputSchema, annotations: readOnlyToolAnnotations }, (input) => newsHandler(input, client));
 }

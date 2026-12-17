@@ -27,9 +27,9 @@ describe('docs paths', () => {
 
 	it('builds the notes from the API path', () => {
 		expect(docsPathFromApiPath('/v1/financials/balance_sheet')).toBe('v1/financials/balance_sheet');
-		expect(unitsNote('v1/metrics')).toContain('{"endpoint": "v1/metrics", "section": "units"}');
+		expect(unitsNote('v1/metrics')).toContain('Unit definitions: get_api_docs {"endpoint": "v1/metrics", "section": "units"}');
 		expect(unitsNote('v1/metrics')).toContain('https://developers.finimpulse.com/v1/metrics/#units-and-formats');
-		expect(requestNote('v1/news')).toContain('{"endpoint": "v1/news", "section": "request"}');
+		expect(requestNote('v1/news')).toBe('Valid parameters and values: get_api_docs {"endpoint": "v1/news", "section": "request"} or https://developers.finimpulse.com/v1/news/');
 	});
 
 	it('adds the units note only for pages with a units section', () => {

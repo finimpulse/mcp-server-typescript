@@ -54,18 +54,16 @@ export function docsPageUrl(docsPath: string): string {
 	return `${DOCS_BASE_URL}/${docsPath}/`;
 }
 
-/** Note for responses of pages with a "Units and Formats" section, so agents check units instead of guessing. null for other pages. */
+/** Only endpoints with a "Units and Formats" section have a units note. */
 export function unitsNote(docsPath: string): string | null {
 	if (!toolDocsPage(docsPath)?.units) return null;
-	return `Units differ between FinImpulse endpoints (for example, a dividend yield is a fraction in one endpoint and a percent in another). `
-		+ `Before stating percentages, ratios or growth values from this response, call ${DOCS_TOOL_NAME} with {"endpoint": "${docsPath}", "section": "units"}. `
-		+ `Docs: ${docsPageUrl(docsPath)}#units-and-formats`;
+	return `Units vary by endpoint. The same field can be a fraction in one and a percent in another. `
+		+ `Unit definitions: ${DOCS_TOOL_NAME} {"endpoint": "${docsPath}", "section": "units"} or ${docsPageUrl(docsPath)}#units-and-formats`;
 }
 
 /** Note for responses where the API rejected the request parameters. */
 export function requestNote(docsPath: string): string {
-	return `To check the valid parameters and values, call ${DOCS_TOOL_NAME} with {"endpoint": "${docsPath}", "section": "request"}. `
-		+ `Docs: ${docsPageUrl(docsPath)}`;
+	return `Valid parameters and values: ${DOCS_TOOL_NAME} {"endpoint": "${docsPath}", "section": "request"} or ${docsPageUrl(docsPath)}`;
 }
 
 /** Header line naming the MCP tool of a docs page, so the agent knows how to call what it reads. */

@@ -9,7 +9,7 @@ export function registerAnalysisRecommendationsTool(server: McpServer, client: A
 		'get_analysis_recommendations',
 		{
 			title: 'Analyst recommendations',
-			description: 'Returns analyst recommendation breakdown for a ticker over time (periodic snapshots), including counts for Strong Buy, Buy, Hold, Sell, and Strong Sell. Primarily intended for stocks — ETFs and mutual funds may return empty results. Use for building Recommendations charts or tracking sentiment changes over time.',
+			description: 'Returns periodic counts of Strong Buy, Buy, Hold, Sell and Strong Sell recommendations for one ticker. Primarily covers stocks. ETFs and mutual funds may have no records.',
 			inputSchema: analysisRecommendationsInputSchema,
 			annotations: readOnlyToolAnnotations,
 		},

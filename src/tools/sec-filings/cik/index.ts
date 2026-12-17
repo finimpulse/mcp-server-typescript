@@ -7,7 +7,7 @@ import {readOnlyToolAnnotations} from '../../../config/tool-annotations.js';
 export function registerSecFilingsCikTool(server: McpServer, client: ApiClient): void {
 	server.registerTool('get_sec_filings_cik', {
 		title: 'SEC CIK lookup',
-		description: 'Finds a company or fund manager by name, ticker, or CIK number and returns its CIK, official name, tickers, and SEC EDGAR link. Use it to find a CIK for get_sec_filings_events or a filer_cik for get_sec_filings_institutional_holdings.',
+		description: 'Finds SEC filers including companies and investment managers by name, ticker or CIK. Each match includes cik, name, symbols and the EDGAR link sec_filings_url. Updates daily.',
 		inputSchema: secFilingsCikInputSchema,
 		annotations: readOnlyToolAnnotations,
 	}, (input) => secFilingsCikHandler(input, client));

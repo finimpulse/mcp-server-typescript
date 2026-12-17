@@ -5,5 +5,5 @@ import {ApiClient} from '../../../http/client.js';
 import {readOnlyToolAnnotations} from '../../../config/tool-annotations.js';
 
 export function registerFinancialsBalanceSheetTool(server: McpServer, client: ApiClient): void {
-	server.registerTool('get_financials_balance_sheet', { title: 'Balance sheets', description: 'Returns comprehensive Balance Sheet data for stocks and some funds, providing a snapshot of a company\'s financial position and capital structure. Supports filtering by interval (annual, quarterly, trailing). Use for historical balance sheet data in solvency analysis, ratios, and modeling.', inputSchema: financialsBalanceSheetInputSchema, annotations: readOnlyToolAnnotations }, (input) => financialsBalanceSheetHandler(input, client));
+	server.registerTool('get_financials_balance_sheet', { title: 'Balance sheets', description: 'Returns assets, liabilities and equity by annual, quarterly or trailing period. Covers stocks and some funds from 2021-09-30, subject to availability.', inputSchema: financialsBalanceSheetInputSchema, annotations: readOnlyToolAnnotations }, (input) => financialsBalanceSheetHandler(input, client));
 }

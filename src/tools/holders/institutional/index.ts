@@ -5,5 +5,5 @@ import {ApiClient} from '../../../http/client.js';
 import {readOnlyToolAnnotations} from '../../../config/tool-annotations.js';
 
 export function registerHoldersInstitutionalTool(server: McpServer, client: ApiClient): void {
-	server.registerTool('get_holders_institutional', { title: 'Institutional holders', description: 'Returns a paginated list of institutional holders for an asset. Includes each holder\'s reported position, percent held, and estimated value. Supports filtering and sorting. Primarily relevant for stocks; for ETFs and mutual funds the response is typically empty.', inputSchema: holdersInstitutionalInputSchema, annotations: readOnlyToolAnnotations }, (input) => holdersInstitutionalHandler(input, client));
+	server.registerTool('get_holders_institutional', { title: 'Institutional holders', description: 'Lists institutional holders of one stock with name, position_direct, position_report_date, pct_held and estimated value. ETF and mutual fund symbols typically return no records.', inputSchema: holdersInstitutionalInputSchema, annotations: readOnlyToolAnnotations }, (input) => holdersInstitutionalHandler(input, client));
 }

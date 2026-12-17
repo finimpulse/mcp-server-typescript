@@ -7,7 +7,7 @@ import {readOnlyToolAnnotations} from '../../../config/tool-annotations.js';
 export function registerSecFilingsBeneficialOwnershipTool(server: McpServer, client: ApiClient): void {
 	server.registerTool('get_sec_filings_beneficial_ownership', {
 		title: 'SEC Schedule 13D / 13G beneficial ownership',
-		description: 'Returns the reporting persons, beneficial ownership, and voting and dispositive power disclosed in one Schedule 13D or 13G filing. Call get_sec_filings_events for the issuer and filter by form (SCHEDULE 13D, SCHEDULE 13D/A, SCHEDULE 13G, SCHEDULE 13G/A) to get the required accession_number and either symbol or cik. Use get_holders_general for aggregate ownership and get_holders_insiders for insider holdings.',
+		description: 'Returns beneficial ownership and voting and dispositive power per reporting person in one SEC Schedule 13D or 13G filing or amendment. Covers US-listed stocks. Earlier SC 13D and SC 13G filings are excluded. Updates daily with a one-day delay.',
 		inputSchema: secFilingsBeneficialOwnershipInputSchema,
 		annotations: readOnlyToolAnnotations,
 	}, (input) => secFilingsBeneficialOwnershipHandler(input, client));

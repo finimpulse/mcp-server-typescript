@@ -1,17 +1,17 @@
 import {z} from 'zod';
 
 export const usStocksTradesInputSchema = z.object({
-	symbols: z.array(z.string().min(1)).min(1).max(10).describe('US stock or ETF ticker symbols (e.g., ["AAPL", "MSFT"]). Maximum: 10.'),
+	symbols: z.array(z.string().min(1)).min(1).max(10).describe('Up to 10 US stock or ETF tickers, available as symbol in asset search results (e.g., ["AAPL", "MSFT"]).'),
 	start: z.string().optional()
-		.describe('Start of the time range as an ISO 8601 date-time (e.g., 2026-12-16T13:00:00Z). Must be within the last 24 hours and not in the future. Required unless search_after_token is passed.'),
+		.describe('ISO 8601 start within the past 24 hours (e.g., 2026-12-16T13:00:00Z). Required without search_after_token.'),
 	end: z.string().optional()
-		.describe('Exclusive end of the time range as an ISO 8601 date-time (e.g., 2026-12-16T14:00:00Z). Must be later than start. Defaults to the current time when omitted.'),
+		.describe('Exclusive ISO 8601 end after start (e.g., 2026-12-16T14:00:00Z). Defaults to now.'),
 	limit: z.number().int().min(1).max(1000).optional()
-		.describe('Maximum number of trades to return. Default: 100, maximum: 1000.'),
+		.describe('Page size, default 100, maximum 1000.'),
 	search_after_token: z.string().optional()
-		.describe('Pass the token from the previous response instead of start to fetch the next page. Keep the same symbols and end. replay_completed: true means all matching records have been returned. It can still be false on the last page when end is specified. A null search_after_token means there are no more pages.'),
+		.describe('Next-page cursor from search_after_token in the previous response. Replaces start with unchanged symbols and end. A null cursor ends pagination. replay_completed=true indicates all matches were returned. With an explicit end, replay_completed can still be false on the last page.'),
 	tag: z.string().max(255).optional()
-		.describe('User-defined request identifier returned in the response (max 255 characters).'),
+		.describe('Request ID echoed in the response (max 255 characters).'),
 });
 
 export type UsStocksTradesInput = z.infer<typeof usStocksTradesInputSchema>;

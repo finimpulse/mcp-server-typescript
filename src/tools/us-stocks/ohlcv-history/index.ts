@@ -9,7 +9,7 @@ export function registerUsStocksOhlcvHistoryTool(server: McpServer, client: ApiC
 		'get_us_stocks_ohlcv_history',
 		{
 			title: 'US historical intraday OHLCV',
-			description: 'Returns 1-second, 1-minute, 1-hour, and daily candles with open, high, low, close, and volume for US stocks and ETFs only, with history from 2023-03-28 and a one-day update delay. Use it for historical intraday charts or backtests, and pass search_after_token to fetch the next page. Use get_us_stocks_ohlcv for real-time candles over the last 24 hours, get_market_price for a single current price snapshot, or get_histories for daily or weekly history across all markets.',
+			description: 'Returns 1-second, 1-minute, 1-hour or daily candles for US stocks and ETFs from 2023-03-28 with a one-day delay. Each candle includes symbol, timestamp, open, high, low, close and volume. Pages include search_after_token and replay_completed.',
 			inputSchema: usStocksOhlcvHistoryInputSchema,
 			annotations: readOnlyToolAnnotations,
 		},

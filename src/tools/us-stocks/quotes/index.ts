@@ -9,7 +9,7 @@ export function registerUsStocksQuotesTool(server: McpServer, client: ApiClient)
 		'get_us_stocks_quotes',
 		{
 			title: 'US real-time quotes',
-			description: 'Returns top-of-book bid and ask prices and sizes for US stocks and ETFs only over the last 24 hours. Use it to track quotes or spreads over time, and pass search_after_token to fetch the next page. Use get_market_price for a single current price snapshot, get_us_stocks_ohlcv_history for candles for older periods from 2023-03-28, or get_histories for daily or weekly history across all markets.',
+			description: 'Returns real-time top-of-book quotes for US stocks and ETFs over the last 24 hours. Each quote includes symbol, timestamp, bid_price, bid_size, ask_price and ask_size. Pages include search_after_token and replay_completed.',
 			inputSchema: usStocksQuotesInputSchema,
 			annotations: readOnlyToolAnnotations,
 		},
